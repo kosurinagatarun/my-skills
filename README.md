@@ -1,6 +1,6 @@
 # My skills
 
-Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (73 skills).
+Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (74 skills).
 
 ## Install
 
@@ -55,6 +55,7 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 | [blog-write](skills/blog-write/SKILL.md) | Write a new blog article from scratch for Google rankings and AI citations, then take it through the delivery gates. |
 | [hallmark](skills/hallmark/SKILL.md) | Design skill for websites and new pages that look designed, not generated. |
 | [healthcare-platform-design](skills/healthcare-platform-design/SKILL.md) | Design and build ultra-modern, distinctive, mobile-responsive healthcare websites and platforms - hospital and clinic sites, doctor/appointment booking, telemed |
+| [lead-reach](skills/lead-reach/SKILL.md) | Find and qualify web-design client leads: intent posts (Reddit/X via Agent Reach), local businesses from OpenStreetMap with a website audit, hiring signals; scored lead CSV, pitch angle, matching template and drafted outreach. Based on Agent Reach (MIT). |
 | [reverse-engineer-anything](skills/reverse-engineer-anything/SKILL.md) | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web  |
 | [seo](skills/seo/SKILL.md) | Comprehensive SEO analysis for any website or business type. |
 | [seo-agentic](skills/seo-agentic/SKILL.md) | Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatme |
