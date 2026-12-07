@@ -37,7 +37,7 @@ This is the home page style the MediSlash owner shaped and approved step by step
   - Put soft blurred colour orbs behind it (`filter: blur(110-140px)`, inside an `isolation: isolate` panel, at `z-index: -1`).
 - **Stats:** a small icon tile plus a number plus a label.
 - **Offer pill:** green fill with white text ("50% off OPD"), or mint fill with green text.
-- **Icons:** one line icon family at stroke 2.2 to 2.6. Phone, WhatsApp, user and location icons go next to those actions in the header and footer.
+- **Icons: Tabler icons only (outline, MIT, https://tabler.io/icons), across the whole site** (owner decision 2026-12-07). Use the official path data, viewBox 24, `fill="none" stroke="currentColor" stroke-width="2"` (1.75 at 24px and up), round caps and joins. Sizes: 18 to 24, 16 in chips. No emoji, no other sets, no hand-drawn paths. Phone, WhatsApp, user and location icons go next to those actions in the header and footer. Common picks: phone, brand-whatsapp, user, map-pin, search, arrow-up-right, chevron-right, check, calendar-event, stethoscope, building-hospital, microscope, test-pipe, ambulance, report-medical, rosette-discount, currency-rupee.
 
 ## Section patterns that were approved
 
