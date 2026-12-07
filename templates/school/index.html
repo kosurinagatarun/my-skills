@@ -1,58 +1,51 @@
 <!--
 ==========================================================================
-TEMPLATE: School / education homepage  ("Greenfield Public School", K-12 day school, Pune)
-Built with the showcase-web-design skill. One self-contained file, no build step.
+TEMPLATE: School / education website  ("Greenfield Public School", K-12 day school, Pune)
+Built with the showcase-web-design skill. Static multi-page HTML, no build step.
 
 DIRECTION : Playful Pop (2px ink borders, hard offset shadows, pill buttons, tilted stickers)
-HERO      : Recipe H5 - big left type + shape visual (pupils bursting out of coloured shapes,
-            chip stack, cursor tags, hard-shadow stat sticker)
+HERO      : Recipe H5 - big left type + shape visual (pupils bursting out of coloured shapes)
 PALETTE   : "Sunshine and Cobalt" (palettes.md no. 21). Also works in "Green and Yellow Pop"
-            or "Aqua Punch" - swap the nine colour tokens in the THEME :root block.
-FONTS     : Urbanist only (500, 600, 700, 800) from Google Fonts
-PHOTOS    : Unsplash stock from the skill library, one treatment everywhere (.tone-warm)
-ICONS     : Tabler Icons webfont
-PRIMARY ACTION  : "Apply for admission"  -> opens dialog #apply-form
-SECONDARY ACTION: "Book a campus visit"  -> opens dialog #visit-form
+            or "Aqua Punch" - swap the colour tokens in the first :root block of theme.css.
+FONTS     : Urbanist only (Google Fonts).   ICONS: Tabler Icons webfont.
+FOOTER    : "Campus map" - one coloured tile per page, a bell-times strip, stickers.
+PRIMARY ACTION  : "Apply for admission"  -> dialog #apply-form  (fallback admissions.html#application)
+SECONDARY ACTION: "Book a campus visit"  -> dialog #visit-form  (fallback contact.html#visit)
 
-SECTIONS IN ORDER (search for "SECTION:")
-   1. announcement   (admissions open bar, closable)
-   2. nav            (<header>, sticky)
-   3. hero           (H5)
-   4. facts          (quick facts strip)
-   5. programmes     (programmes by stage, tabs)
-   6. why            (why this school, brand island)
-   7. campus         (campus and facilities gallery)
-   8. day            (a day at school, swipe rail)
-   9. results        (results and numbers, dark island + chart)
-  10. faculty        (pop-out portraits)
-  11. admissions     (admission steps with dates)
-  12. fees           (fees table and scholarships note)
-  13. stories        (parent stories)
-  14. news           (news and events)
-  15. faq
-  16. apply          (visit or apply CTA, accent island)
-  17. footer         (<footer>)
-  Pop-ups: #apply-form (action form), #visit-form (campus visit), #more (shared read-more,
-  filled from the <template> elements), #scholarships (read-more), #menu (mobile drawer),
-  plus the phone sticky action bar, back-to-top button and toast zone.
+PAGES
+  index.html       home: hero, facts, stages, why us, campus peek, results, key dates, stories, news
+  about.html       story and timeline, principal's note, faculty, school houses, parent stories
+  academics.html   five stages (tabs), a day at school (tabs), subjects and clubs, results, FAQ
+  campus.html      facilities gallery (filters), lunch week, bus route finder, safety and care
+  admissions.html  dated steps, age chart, documents checklist, full application form, FAQ
+  fees.html        fee table, fee estimator, scholarships, payment calendar and refunds
+  news.html        stories (filters, read more), events, term dates, newsletter
+  contact.html     visit form, who to ask, message form, getting here, privacy and terms
+  404.html         signpost back to the main pages
+
+FILES
+  assets/base.css   shared skill stylesheet (do not edit)
+  assets/ui.js      shared skill script: pop-ups, tabs, forms, calendar, dropdowns (do not edit)
+  assets/theme.css  this site's tokens, themed controls and page styles
+  assets/page.js    this site's behaviour: tabs, filters, calendar rules, estimator, bell times
+  Header, footer, pop-ups, drawer and action bar are repeated in every page: change them everywhere.
 
 WHAT TO REPLACE BEFORE LAUNCH
-  - Brand name "Greenfield Public School" / "Greenfield" (title, meta, logo, footer, modals, favicon letter)
+  - Brand name "Greenfield Public School" / "Greenfield" (titles, meta, logo, footer, favicon letter)
   - Phone +91 20 5550 0142 (every tel: link), email admissions@greenfieldpune.example (mailto: links)
-  - Address "Survey No. 14, Baner Road, Baner, Pune 411045" and the map link
-  - Board / affiliation wording (CBSE), founding year, school hours, bus routes
-  - ALL photos: they are hot-linked Unsplash stock (search for "images.unsplash.com"). Faculty
-    and parent portraits are stock faces, not real people.
-  - ALL sample content, marked on the page with the dashed "Sample" tag: review score and
-    count, stats and results, chart figures, faculty names and bios, parent stories, fees,
-    scholarship percentages, news items, event dates, admission dates.
-  - Form endpoint: forms are front-end only. Search for "TODO: send new FormData(form)" in
-    the script and post to the real endpoint. The newsletter form uses the same handler.
-  - News links (href="#news") should point to real article pages; Privacy / Terms links too.
-  - Pin the Tabler Icons CDN link to a fixed version instead of @latest.
-  - og:image should be a real 1200x630 image hosted with the site.
-
-RE-THEMING: every colour, font and radius is a token in the THEME :root block (after base.css).
+  - Address "Survey No. 14, Baner Road, Baner, Pune 411045", the map link, and the map placeholder
+    on contact.html
+  - Board wording (CBSE), founding year, school hours and bell times, bus areas, routes and timings
+  - ALL photos: hot-linked Unsplash stock (search "images.unsplash.com"). Staff and parent
+    portraits are stock faces, not real people.
+  - ALL sample content, marked with the dashed "Sample" tag: ratings, stats, results, staff names
+    and bios, history, parent stories, fees, scholarships, menus, routes, news, event and term
+    dates, admission dates and seat numbers, privacy and terms wording.
+  - Dates written into the code: admissions deadline and age cut-off (assets/page.js, top), the
+    date-of-birth limits on admissions.html, the Saturday tour start date on the visit forms.
+  - Form endpoints: every form is front-end only. See "TODO: send new FormData(form)" in
+    assets/ui.js and post to the real endpoint.
+  - Pin the Tabler Icons CDN link to a fixed version; use a real 1200x630 og:image.
 ==========================================================================
 -->
 <!doctype html>
@@ -65,1004 +58,40 @@ RE-THEMING: every colour, font and radius is a token in the THEME :root block (a
   <meta name="theme-color" content="#131a33">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Greenfield Public School, Pune | Nursery to Grade 12">
-  <meta property="og:description" content="A CBSE day school in Baner, Pune. Small classes, big playgrounds. Admissions open for 2027-28.">
+  <meta property="og:description" content="Greenfield Public School is a CBSE day school in Baner, Pune, from Nursery to Grade 12. Small classes, big playgrounds. Admissions open for 2027-28.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f44e0'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffcf1a'%3EG%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-  <style>
-/* ==========================================================================
-   SHOWCASE WEB DESIGN - base.css
-   Paste this whole file into a <style> tag (or import it), then override the
-   tokens in :root with the chosen style direction. Every class below is
-   documented in references/css-toolkit.md.
-   ========================================================================== */
-
-/* ---------- 1. TOKENS (override per style direction) ---------- */
-:root {
-  /* colour */
-  --bg: #ffffff;            /* page background */
-  --surface: #f6f6f4;       /* cards, soft panels */
-  --ink: #111312;           /* headings, primary text */
-  --muted: #6b716e;         /* body copy, captions */
-  --line: #e4e6e3;          /* hairlines, card borders */
-  --brand: #255c43;         /* the one dominant brand colour */
-  --on-brand: #ffffff;      /* text on brand */
-  --field: #ffffff;         /* form fields, dropdown menus, white cards. Dark themes: set to var(--surface) */
-  --accent: #ffcc00;        /* the single spark colour, used rarely */
-  --on-accent: #111312;
-
-  /* type */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-hand: "Caveat", "Segoe Script", cursive;
-  --fs-mega: clamp(4rem, 1rem + 15vw, 15rem);
-  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 6rem);
-  --fs-h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
-  --fs-body: 1rem;
-  --fs-sm: 0.875rem;
-  --fs-xs: 0.75rem;
-  --track-tight: -0.035em;  /* headings */
-  --weight-display: 600;
-
-  /* shape and space */
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 28px;
-  --r-xl: 40px;
-  --r-pill: 999px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);      /* page side padding */
-  --section: clamp(4.5rem, 9vw, 9rem);      /* vertical gap between sections */
-  --maxw: 1240px;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.28);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------- 2. RESET + BASE ---------- */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-[hidden] { display: none !important; }
-img, svg, video { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--track-tight);
-  line-height: 1.04;
-  text-wrap: balance;
-}
-p { text-wrap: pretty; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
-
-/* ---------- 3. LAYOUT ---------- */
-.wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
-.section { padding-block: calc(var(--section) / 2); }
-.section-lg { padding-block: var(--section); }
-.stack > * + * { margin-top: var(--gap, 1rem); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 1rem); }
-.grid { display: grid; gap: var(--gap, 1.25rem); }
-/* MOBILE FIRST: every grid is one column by default and gains columns in section 14 */
-.grid > *, .split > *, .bento > * { min-width: 0; }
-/* heading on the left, supporting copy on the right (see Axion / Talk To Wes) */
-.split { display: grid; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
-/* big rounded colour block inset from the page edges ("island") */
-.island { border-radius: var(--r-lg); padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--surface); position: relative; }
-.island.brand { background: var(--brand); color: var(--on-brand); }
-.island.accent { background: var(--accent); color: var(--on-accent); }
-.island.dark { background: var(--ink); color: var(--bg); }
-.center { text-align: center; }
-.center > * { margin-inline: auto; }
-.measure { max-width: 34rem; }
-.measure-sm { max-width: 24rem; }
-
-/* ---------- 4. TYPE ---------- */
-.mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.05em; }
-.display { font-size: var(--fs-display); line-height: 0.98; }
-.h1 { font-size: var(--fs-h1); }
-.h2 { font-size: var(--fs-h2); line-height: 1.06; }
-.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
-.lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.55; }
-.small { font-size: var(--fs-sm); }
-.muted { color: var(--muted); }
-.island.brand .muted, .island.dark .muted, .island.accent .muted, .on-dark .muted, .on-brand .muted,
-.island.brand .lead, .island.dark .lead, .island.accent .lead, .on-dark .lead, .on-brand .lead, .has-photo .lead, .has-photo .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
-/* two-tone heading: wrap the quieter half in <span class="tone"> */
-.tone { color: color-mix(in srgb, currentColor 55%, transparent); }
-.hl { color: var(--brand); }                       /* coloured key words */
-.hl-grad { background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; transform: rotate(-6deg); display: inline-block; }
-/* small uppercase label. Add data-prefix="/" for the slash style */
-.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.label[data-prefix]::before { content: attr(data-prefix); margin-right: 0.15em; color: var(--brand); }
-/* eyebrow pill with a dot */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.4rem 0.85rem; border-radius: var(--r-pill);
-  font-size: var(--fs-sm); font-weight: 500;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-}
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
-.eyebrow.plain::before { display: none; }
-
-/* ---------- 5. BUTTONS ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 48px; padding: 0.8rem 1.4rem;
-  border-radius: var(--r-pill); border: 1.5px solid transparent;
-  background: var(--brand); color: var(--on-brand);
-  font-weight: 600; font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-.btn:active { transform: translateY(0); }
-.btn.ink { background: var(--ink); color: var(--bg); }
-.btn.accent { background: var(--accent); color: var(--on-accent); }
-.btn.light { background: #fff; color: #111; }
-.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
-.btn.square { border-radius: var(--r-sm); }
-/* text link with arrow */
-.link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
-.link::after { content: "\2192"; transition: transform 0.3s var(--ease); }
-.link:hover::after { transform: translateX(4px); }
-@media (pointer: coarse) { .link { min-height: 44px; } }   /* finger-sized on touch screens */
-/* button with a circle icon nested at the end: <a class="btn has-dot">Book <span class="dot">&#8599;</span></a> */
-.btn.has-dot { padding-right: 0.4rem; }
-.btn .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--on-brand); color: var(--brand); font-size: 0.95rem; transition: transform 0.4s var(--ease); }
-.btn:hover .dot { transform: rotate(45deg); }
-/* round icon button (arrows, carousel controls) */
-.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s; }
-.icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.icon-btn.square { border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); border-color: transparent; }
-/* dashed ring (spa / craft feel) */
-.btn.ring { outline: 1.5px dashed var(--brand); outline-offset: 5px; }
-/* hard offset shadow (playful pop) */
-.btn.pop { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-.btn.pop:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-
-/* ---------- 6. CARDS + SMALL PARTS ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 2.2vw, 2rem); }
-.card.white { background: var(--field); box-shadow: var(--shadow-soft); }
-.card.hover { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.card.hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.sticker { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--ink); padding: 1rem 1.15rem; transform: rotate(var(--tilt, -3deg)); }
-.glass { background: color-mix(in srgb, #fff 14%, transparent); border: 1px solid color-mix(in srgb, #fff 26%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-radius: var(--r-md); }
-.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid currentColor; font-size: var(--fs-sm); font-weight: 500; }
-.chip.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-.icon-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); font-size: 1.3rem; }
-.avatars { display: inline-flex; }
-.avatars > * { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; overflow: hidden; margin-left: -10px; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
-.avatars > *:first-child { margin-left: 0; }
-.stars { color: var(--star, #f59e0b); letter-spacing: 0.1em; font-size: 0.95rem; }
-.divider { height: 1px; background: var(--line); border: 0; }
-/* stat: big number + caption. Put several in .stats to get vertical rules */
-.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); font-weight: var(--weight-display); letter-spacing: -0.04em; line-height: 1; }
-.stat span { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 14rem; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
-.stats > .stat { padding: 0.25rem clamp(1rem, 2.5vw, 2.25rem); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-.stats > .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
-
-/* ---------- 7. MEDIA ---------- */
-.media { position: relative; overflow: hidden; border-radius: var(--r-lg);
-  /* soft brand gradient shows while a photo loads, or if it fails */
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, var(--surface)), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 26%, var(--surface)), transparent 55%), var(--surface); }
-/* one photo treatment per page, so mixed stock photos look like one shoot */
-.tone-soft > img { filter: saturate(0.85) contrast(0.96) brightness(1.03); }
-.tone-warm > img { filter: saturate(0.9) sepia(0.14) contrast(0.97) brightness(1.03); }
-.tone-cool > img { filter: saturate(0.82) hue-rotate(-6deg) contrast(1.03) brightness(1.02); }
-.tone-mono > img { filter: grayscale(1) contrast(1.08); }
-.media.tint > img { filter: grayscale(1) contrast(1.1); }
-.media.tint::after { content: ""; position: absolute; inset: 0; background: var(--brand); mix-blend-mode: multiply; opacity: 0.72; pointer-events: none; }
-.media.tint.light::after { mix-blend-mode: screen; opacity: 0.5; }
-.media.scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.12) 55%, transparent); pointer-events: none; }
-.media.scrim > *:not(img):not(video) { z-index: 2; }
-/* full-bleed photo behind a section: <section class="has-photo"><img class="bg-photo" ...> */
-.has-photo { position: relative; isolation: isolate; color: #fff; }
-.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.has-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3)); }
-.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
-.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
-.ratio-portrait { aspect-ratio: 4 / 5; }
-.ratio-tall { aspect-ratio: 3 / 4.4; }
-.ratio-wide { aspect-ratio: 16 / 9; }
-.ratio-square { aspect-ratio: 1; }
-.media.zoom > img { transition: transform 0.9s var(--ease); }
-.media.zoom:hover > img { transform: scale(1.05); }
-/* caption on a dark gradient at the bottom of a photo */
-.media .caption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent); }
-/* small floating label on top of a photo: style="--x:20%;--y:65%" */
-.pin { position: absolute; left: var(--x, 50%); top: var(--y, 50%); padding: 0.4rem 0.8rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; color: #fff; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
-/* labelled placeholder, only for things stock cannot supply (product shots, app screens, maps) */
-.ph { display: grid; place-items: center; text-align: center; padding: 1rem; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 45%, #fff), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 40%, #fff), transparent 55%), var(--surface); }
-
-/* ---------- 8. SIGNATURE MOVES ---------- */
-
-/* 8.1 NOTCH - a tab in the page colour carved out of a panel's corner, with
-   smooth inverted corners. Put <div class="notch tl">...</div> inside any
-   position:relative panel (.island, .media). Variants: tl, tr, bl, br, tc.
-   --notch-bg must equal the colour BEHIND the panel. */
-.notch { position: absolute; z-index: 2; background: var(--notch-bg, var(--bg)); color: var(--ink); padding: var(--notch-pad, 0.75rem 1.25rem); --nr: var(--r-md); }
-.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
-.notch.tl { top: 0; left: 0; border-bottom-right-radius: var(--nr); padding-top: 0; padding-left: 0; }
-.notch.tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tl::after { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr { top: 0; right: 0; border-bottom-left-radius: var(--nr); padding-top: 0; padding-right: 0; }
-.notch.tr::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr::after { right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl { bottom: 0; left: 0; border-top-right-radius: var(--nr); padding-bottom: 0; padding-left: 0; }
-.notch.bl::before { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl::after { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br { bottom: 0; right: 0; border-top-left-radius: var(--nr); padding-bottom: 0; padding-right: 0; }
-/* the two sides touching the panel edge have no padding by design; pad the content inside the notch if needed */
-.notch.br::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br::after { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-/* top-centre notch that holds a floating nav */
-.notch.tc { top: 0; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 4 * var(--nr)); border-radius: 0 0 var(--nr) var(--nr); padding-top: 0; }
-.notch.tc::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tc::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-
-/* 8.2 MARQUEE - duplicate the children once so the loop is seamless.
-   Horizontal: <div class="marquee"><div class="marquee-track">A B C A B C</div></div>
-   Vertical wall: <div class="marquee vertical" style="height:560px"> ... */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { display: flex; align-items: center; gap: var(--gap, 3rem); width: max-content; padding-right: var(--gap, 3rem); animation: marquee-x var(--speed, 32s) linear infinite; }
-.marquee.vertical { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-.marquee.vertical .marquee-track { flex-direction: column; align-items: stretch; width: auto; padding-right: 0; padding-bottom: var(--gap, 1.25rem); gap: var(--gap, 1.25rem); animation-name: marquee-y; }
-.marquee.reverse .marquee-track { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee.plain { -webkit-mask-image: none; mask-image: none; }
-@keyframes marquee-x { to { transform: translateX(-50%); } }
-@keyframes marquee-y { to { transform: translateY(-50%); } }
-
-/* 8.3 RIBBONS - two crossing diagonal bands of repeating text */
-.ribbons { position: relative; height: clamp(110px, 14vw, 170px); overflow: hidden; }
-.ribbon { position: absolute; left: -5%; width: 110%; top: 50%; padding: 0.7rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.04em; text-transform: uppercase; transform: translateY(-50%) rotate(var(--rot, -2.5deg)); }
-.ribbon + .ribbon { --rot: 2deg; background: color-mix(in srgb, var(--brand) 62%, #fff); }
-
-/* 8.4 FAN - a row of cards curved in 3D like a coverflow.
-   <div class="fan"><div class="fan-item" style="--i:-3">...</div> ... --i from -3 to 3 */
-.fan { display: flex; justify-content: center; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); perspective: 1400px; padding-block: 2rem; }
-.fan-item { --i: 0; flex: 0 0 clamp(120px, 14vw, 215px); aspect-ratio: 3 / 4.3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lift);
-  transform: rotateY(calc(var(--i) * -13deg)) translateZ(calc(max(var(--i), -1 * var(--i)) * 46px)) scale(calc(1 + max(var(--i), -1 * var(--i)) * 0.045));
-  transition: transform 0.6s var(--ease); }
-.fan-item:hover { transform: rotateY(0) translateZ(60px) scale(1.04); z-index: 2; }
-.fan-item > img { width: 100%; height: 100%; object-fit: cover; }
-
-/* 8.5 HANG - portraits at staggered heights hanging from thin lines.
-   <div class="hang"><figure style="--drop:60px">...</figure> ... */
-.hang { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.5rem, 1.4vw, 1.1rem); }
-.hang > * { position: relative; flex: 0 1 150px; aspect-ratio: 4 / 5; margin-top: calc(var(--drop, 0px) * var(--dk, 0.5)); border-radius: var(--r-md); overflow: visible; }
-.hang > * > img, .hang > * > .ph { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.hang > *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: var(--line); }
-/* faint vertical column lines behind a section */
-.col-lines { background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); }
-
-/* 8.6 POP-OUT - a cut-out person rising out of a coloured shape. The image
-   must be a transparent PNG; it overflows the top and is clipped at the bottom.
-   <div class="popout" style="--shape:#ff5a1f"><img src="person.png" alt=""></div> */
-.popout { position: relative; aspect-ratio: 1; }
-.popout::before { content: ""; position: absolute; inset: 22% 0 0 0; background: var(--shape, var(--brand)); border-radius: var(--shape-r, 46% 46% 12% 12% / 40% 40% 12% 12%); }
-.popout > img { position: absolute; inset: auto 0 0 0; width: 100%; height: 118%; object-fit: contain; object-position: bottom; clip-path: inset(-30% 0 0 0 round 0 0 12% 12%); }
-/* organic blob with a hard offset shadow behind a cut-out */
-.blob { position: relative; aspect-ratio: 1; }
-.blob::before, .blob::after { content: ""; position: absolute; inset: 8%; border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%; }
-.blob::before { background: var(--ink); transform: translate(10px, 10px); }
-.blob::after { background: radial-gradient(circle at 30% 30%, var(--accent) 0 58%, transparent 58.5%), var(--brand); }
-.blob > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-
-/* 8.7 GHOST WORD - giant faint word behind a hero subject. The parent needs .has-ghost
-   (positioned + clipped). Not related to .btn.ghost, which is the outline button. */
-.has-ghost { position: relative; overflow: hidden; }
-.has-ghost > *:not(.ghost-word):not(.glow):not(.float) { position: relative; z-index: 1; }
-.ghost-word { position: absolute; inset-inline: 0; z-index: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, currentColor 9%, transparent); pointer-events: none; user-select: none; }
-.ghost-word.outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 22%, transparent); }
-
-/* 8.8 TAG ON MEGA TYPE - small label overlapping a giant word */
-.mega-wrap { position: relative; display: inline-block; }
-.mega-tag { position: absolute; left: 9%; top: 46%; padding: 0.35rem 0.9rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; border-radius: 4px; }
-
-/* 8.9 SPIN BADGE - circular rotating text. See css-toolkit.md for the SVG */
-.spin-badge { width: 110px; height: 110px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; position: relative; }
-.spin-badge svg { position: absolute; inset: 6px; animation: spin 16s linear infinite; }
-.spin-badge svg text { fill: currentColor; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* 8.10 CURSOR TAG + SELECTION BOX - design-tool motif */
-.cursor-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); display: inline-flex; align-items: flex-start; gap: 2px; font-size: var(--fs-xs); font-weight: 600; z-index: 3; pointer-events: none; }
-.cursor-tag::before { content: ""; width: 14px; height: 14px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 38%, 52% 52%, 38% 100%); }
-.cursor-tag span { margin-top: 10px; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--c, var(--accent)); color: var(--on-accent); }
-.select-box { position: relative; display: inline-block; padding: 0.05em 0.25em; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.select-box::before, .select-box::after { content: ""; position: absolute; width: 8px; height: 8px; background: #fff; border: 1px solid var(--accent); }
-.select-box::before { top: -5px; left: -5px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
-.select-box::after { bottom: -5px; right: -5px; }
-
-/* 8.11 CALLOUT - product annotation with a leader line: style="--x:62%;--y:30%" */
-.callout { position: absolute; left: var(--x); top: var(--y); padding: 0.25rem 0.5rem; background: color-mix(in srgb, var(--brand) 14%, #fff); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; }
-.callout::before { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 1px; background: var(--ink); }
-.callout::after { content: ""; position: absolute; right: calc(100% + 44px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-
-/* 8.12 GLOW - soft colour light behind content: style="--c:#ff7a3d;--x:0%;--y:60%" */
-.glow { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--size, 42vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--brand)) 55%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; z-index: 0; }
-/* pastel sky gradient for SaaS heroes */
-.sky { background: radial-gradient(60% 55% at 15% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%), radial-gradient(60% 60% at 85% 10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), linear-gradient(var(--bg), var(--bg)); }
-/* float decoration (emoji circles, sparkles): style="--x:8%;--y:20%;--d:1.2s" */
-.float { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / 0.38); font-size: 1.4rem; animation: bob 5s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes bob { to { transform: translateY(-14px) rotate(6deg); } }
-
-/* ---------- 9. COMPONENT PATTERNS ---------- */
-/* floating pill nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
-.nav-links { display: none; gap: clamp(1rem, 2.5vw, 2.25rem); font-size: var(--fs-sm); font-weight: 500; }
-.nav-links a { opacity: 0.72; transition: opacity 0.2s; }
-.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
-.nav.pill { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0.5rem 0.5rem 0.5rem 1.25rem; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
-/* numbered list where one row is active and the rest are dimmed */
-.steps > * { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: 0.42; transition: opacity 0.3s; }
-.steps > *:hover, .steps > .is-active { opacity: 1; }
-.steps .num { font-size: var(--fs-sm); font-weight: 600; opacity: 0.8; }
-/* accordion built on <details> so it works without JavaScript */
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-weight: 600; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 400; transition: transform 0.3s var(--ease); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 44rem; }
-.faq.boxed details { border: 1px solid var(--line); border-radius: var(--r-md); padding-inline: 1.25rem; background: var(--surface); margin-bottom: 0.75rem; }
-/* bento grid: 6 columns, children choose span */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
-.bento > * { grid-column: span 6; }
-/* horizontal snap carousel that peeks the next card */
-.rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
-/* heading followed by a long arrow line that fills the space */
-.arrow-line { flex: 1; min-width: 60px; height: 1px; background: currentColor; position: relative; }
-.arrow-line::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
-/* logo row */
-.logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 32%, transparent); }
-.logos > *:hover { color: var(--ink); }
-
-/* ---------- 10. MOTION ---------- */
-/* Add class "js" to <html> with the script in css-toolkit.md. Without JS, content stays visible. */
-.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-}
-
-/* ---------- 11. ICONS (Tabler Icons webfont: <i class="ti ti-arrow-up-right"></i>) ---------- */
-.ti { font-size: 1.25em; line-height: 1; vertical-align: -0.15em; }
-.btn .ti, .link .ti, .chip .ti { font-size: 1.15em; }
-.icon-tile .ti { font-size: 1.5rem; color: var(--brand); }
-.icon-btn .ti { font-size: 1.25rem; }
-.link.no-arrow::after { display: none; }
-
-/* ---------- 12. FORMS ---------- */
-.field { display: grid; gap: 0.4rem; }
-.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: 600; }
-.field .hint { font-size: var(--fs-xs); color: var(--muted); }
-.field .error { font-size: var(--fs-xs); color: #c62828; display: none; }
-.input, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
-  width: 100%; min-height: 52px; padding: 0.8rem 1rem;
-  font: inherit; font-size: 1rem; /* 16px stops iOS zooming on focus */ color: var(--ink);
-  background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-sm);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.field textarea { min-height: 120px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.field input:focus, .field select:focus, .field textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #c62828; }
-.field.is-invalid .error { display: block; }
-/* input with a leading icon: <div class="input-icon"><i class="ti ti-mail"></i><input ...></div> */
-.input-icon { position: relative; }
-.input-icon > .ti { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.input-icon > input { padding-left: 2.9rem !important; }
-.input-icon > .peek { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
-.form { display: grid; gap: 1rem; }
-.form-row { display: grid; gap: 1rem; }
-.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
-.check input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
-.btn.block { width: 100%; }
-.btn[disabled], .btn.is-loading { opacity: 0.6; pointer-events: none; }
-.btn.is-loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
-.or { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-/* inline email capture: <form class="subscribe"><input ...><button class="btn">Join</button></form> */
-.subscribe { display: flex; gap: 0.4rem; padding: 0.35rem; background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-pill); max-width: 28rem; }
-.subscribe input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 0.9rem; font: inherit; font-size: 1rem; color: var(--ink); outline: none; }
-/* CUSTOM DROPDOWN - write a normal <select>; the script in components.md replaces it with
-   this themed menu and keeps the real select (hidden) for the form value. */
-.select { position: relative; }
-.select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 52px; padding: 0.8rem 1rem; text-align: left; font-size: 1rem; color: var(--ink); background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
-.select-btn .ti { color: var(--muted); transition: transform 0.3s var(--ease); }
-.select-btn.is-placeholder > span { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.select.is-open .select-btn, .select-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.select.is-open .select-btn .ti { transform: rotate(180deg); }
-.select-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow: auto; padding: 0.35rem; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s; }
-.select.is-open .select-menu { opacity: 1; visibility: visible; transform: none; }
-.select.drop-up .select-menu { top: auto; bottom: calc(100% + 6px); }
-.select-menu > li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0.6rem 0.8rem; border-radius: calc(var(--r-md) - 6px); font-size: 0.95rem; cursor: pointer; }
-.select-menu > li.is-active { background: var(--surface); }
-.select-menu > li[aria-selected="true"] { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font-weight: 600; }
-.select-menu > li[aria-selected="true"]::after { content: "\ea5e"; font-family: "tabler-icons"; font-weight: 400; }
-.field.is-invalid .select-btn { border-color: #c62828; }
-/* CHOICE CHIPS - for five options or fewer use these instead of a dropdown:
-   <div class="choices"><label><input type="radio" name="time" value="am" checked><span>Morning</span></label> ... */
-.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.choices label { position: relative; cursor: pointer; }
-.choices input { position: absolute; opacity: 0; inset: 0; }
-.choices span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--field); font-size: var(--fs-sm); font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
-.choices input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.choices input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
-/* date and time fields: themed, with a Tabler icon instead of the browser's glyph */
-.field input[type="date"], .field input[type="time"] { accent-color: var(--brand); }
-.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-/* segmented tabs (login / sign up, monthly / yearly) */
-.tabs { display: inline-flex; padding: 0.3rem; gap: 0.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
-.tabs > button { min-height: 40px; padding: 0.5rem 1.1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
-.tabs > button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
-[data-tab-panel][hidden] { display: none; }
-
-/* ---------- 13. OVERLAYS + SMALL SITE PARTS ---------- */
-/* 13.1 MODAL - native <dialog class="modal">. Bottom sheet on phones, centred card on larger screens. */
-.modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0 0; padding: 0; border: 0; color: var(--ink); background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-lift); overflow: auto; overscroll-behavior: contain; }
-.modal::backdrop { background: rgb(10 12 11 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.modal[open] { animation: sheet-up 0.45s var(--ease); }
-.modal[open]::backdrop { animation: fade-in 0.3s ease; }
-.modal-body { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
-.modal-body::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: -0.5rem auto 1rem; } /* sheet grabber */
-.modal-close { position: sticky; float: right; top: 0.75rem; margin: 0.75rem 0.75rem 0 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
-.modal-close:hover { background: var(--ink); color: var(--bg); }
-.modal h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; }
-@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
-@keyframes pop-in { from { transform: translateY(16px) scale(0.97); opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; } }
-html:has(dialog[open]) { overflow: hidden; }
-
-/* 13.2 MOBILE MENU - a full-height drawer, also a <dialog> */
-.nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.3rem; }
-.drawer { width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
-.drawer::backdrop { background: rgb(10 12 11 / 0.5); }
-.drawer[open] { animation: drawer-in 0.45s var(--ease); }
-@keyframes drawer-in { from { transform: translateX(100%); } }
-.drawer-body { display: flex; flex-direction: column; min-height: 100%; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
-.drawer-links { display: grid; margin-block: 1.5rem auto; }
-.drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.6rem; font-weight: var(--weight-display); letter-spacing: var(--track-tight); }
-
-/* 13.3 STICKY ACTION BAR - phones only; keeps the primary action under the thumb */
-.action-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; gap: 0.6rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.45s var(--ease); }
-.action-bar.is-shown { transform: none; }
-.action-bar .btn { flex: 1; }
-.action-bar .btn.icon-only { flex: 0 0 50px; padding: 0; }
-body:has(.action-bar) { padding-bottom: 76px; }
-
-/* 13.4 TOAST */
-.toast-zone { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: grid; gap: 0.5rem; width: min(100% - 2rem, 380px); pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); box-shadow: var(--shadow-lift); animation: pop-in 0.4s var(--ease); }
-
-/* 13.5 COOKIE NOTICE */
-.cookie { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 420px; padding: 1.1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); font-size: var(--fs-sm); }
-.cookie[hidden] { display: none; }
-.cookie .row { margin-top: 0.9rem; --gap: 0.5rem; }
-.cookie .btn { min-height: 42px; padding: 0.6rem 1rem; flex: 1; }
-
-/* 13.6 BACK TO TOP + FLOATING CHAT / WHATSAPP */
-.to-top, .fab { position: fixed; right: 1rem; z-index: 35; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--shadow-soft); font-size: 1.3rem; }
-.to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); transform: translateY(10px); }
-.to-top.is-shown { opacity: 1; pointer-events: auto; transform: none; }
-.fab { bottom: calc(1rem + env(safe-area-inset-bottom)); background: var(--brand); color: var(--on-brand); }
-
-/* 13.7 OTHER SMALL PARTS */
-.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: 0.7rem 1rem; background: var(--ink); color: var(--bg); border-radius: var(--r-sm); }
-.skip-link:focus { top: 1rem; }
-.announce { display: flex; justify-content: center; align-items: center; gap: 0.6rem; padding: 0.6rem var(--gutter); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); text-align: center; }
-.badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
-.badge.solid { background: var(--brand); color: var(--on-brand); }
-.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
-.crumbs a:hover { color: var(--ink); }
-.crumbs > * + *::before { content: "/"; margin-right: 0.4rem; opacity: 0.5; }
-.pager { display: flex; justify-content: center; gap: 0.4rem; }
-.pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
-.pager > [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.dots { display: flex; gap: 0.4rem; }
-.dots > * { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.3s var(--ease); }
-.dots > .is-active { width: 26px; border-radius: 8px; background: currentColor; }
-.skeleton { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, color-mix(in srgb, var(--surface) 60%, #fff) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
-.empty { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding: 3rem 1rem; color: var(--muted); }
-.empty .ti { font-size: 2.5rem; }
-.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); }
-/* text that is clamped until "Read more" opens the full version in a modal */
-.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
-::selection { background: var(--brand); color: var(--on-brand); }
-.only-desktop { display: none !important; }
-/* slim themed scrollbars inside pop-ups, menus and rails instead of the chunky system ones */
-.modal, .drawer, .select-menu { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
-/* small visible marker for sample reviews, numbers and logos the owner must replace */
-.sample { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px dashed currentColor; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; vertical-align: middle; }
-/* let a block inside .wrap run to the right / left edge of the screen */
-.bleed-r { margin-right: calc(50% - 50vw); }
-.bleed-l { margin-left: calc(50% - 50vw); }
-section[id] { scroll-margin-top: 90px; }
-
-/* ---------- 14. RESPONSIVE - MOBILE FIRST ----------
-   Everything above is the phone layout (from 320px). The steps below only ADD
-   columns and size as the screen grows. Breakpoints: 480 large phone,
-   640 small tablet, 960 laptop, 1280 desktop, 1600 wide. */
-.fan-item:nth-child(-n + 2), .fan-item:nth-last-child(-n + 2) { display: none; }
-.hang > *:nth-child(n + 6) { display: none; }
-.rail > * { flex-basis: 82%; }
-.btn-row { display: grid; gap: 0.6rem; }             /* buttons stack and fill the width on phones */
-.btn-row > .btn { width: 100%; }
-
-@media (min-width: 480px) {
-  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-  .btn-row > .btn { width: auto; }
-  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 640px) {
-  .cols-2, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento > .w2, .bento > .w3, .bento > .w4 { grid-column: span 3; }
-  .island { border-radius: var(--r-xl); }
-  .notch { --nr: var(--r-lg); }
-  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .stats > .stat:nth-child(odd) { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: clamp(1rem, 2.5vw, 2.25rem); }
-  .stats > .stat:first-child { border-left: 0; padding-left: 0; }
-  .fan-item:nth-child(2), .fan-item:nth-last-child(2) { display: block; }
-  .hang > *:nth-child(n + 6) { display: block; }
-  .hang { --dk: 1; }                                  /* full drop lengths from tablet up; halved on phones */
-  .rail > * { flex-basis: clamp(280px, 42vw, 380px); }
-  /* modal becomes a centred card */
-  .modal { width: min(100% - 2rem, var(--modal-w, 480px)); margin: auto; border-radius: var(--r-lg); max-height: 88dvh; }
-  .modal.wide { --modal-w: 860px; }
-  .modal[open] { animation-name: pop-in; }
-  .modal-body { padding: 2rem; }
-  .modal-body::before { display: none; }
-  .toast-zone { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; }
-  .cookie { right: auto; left: 1.5rem; bottom: 1.5rem; }
-}
-@media (min-width: 960px) {
-  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
-  .bento > .w2 { grid-column: span 2; }
-  .bento > .w3 { grid-column: span 3; }
-  .bento > .w4 { grid-column: span 4; }
-  .nav-links { display: flex; }
-  .nav-toggle { display: none; }
-  .fan-item:nth-child(1), .fan-item:nth-last-child(1) { display: block; }
-  .rail > * { flex-basis: clamp(280px, 30vw, 380px); }
-  .action-bar { display: none; }
-  body:has(.action-bar) { padding-bottom: 0; }
-  .to-top { bottom: 1.5rem; right: 1.5rem; }
-  .fab { right: 1.5rem; bottom: 1.5rem; }
-  .fab ~ .to-top, .to-top:has(~ .fab) { bottom: 5.5rem; }
-  .only-desktop { display: revert !important; }
-  .only-mobile { display: none !important; }
-}
-@media (min-width: 1600px) {
-  :root { --maxw: 1360px; }
-}
-/* touch devices: no hover lift, so nothing sticks after a tap */
-@media (hover: none) {
-  .btn:hover, .card.hover:hover { transform: none; box-shadow: none; }
-  .media.zoom:hover > img { transform: none; }
-}
-
-/* ==========================================================================
-   THEME - Playful Pop direction + "Sunshine and Cobalt" palette.
-   Re-theme the whole template from this one block.
-   ========================================================================== */
-:root {
-  /* palette: Sunshine and Cobalt */
-  --bg: #fffdf2; --surface: #fff6cf; --ink: #131a33; --muted: #575d77; --line: #efe4b0;
-  --brand: #1f44e0; --on-brand: #ffffff; --accent: #ffcf1a; --on-accent: #131a33;
-  --field: #ffffff;
-  /* direction: Playful Pop */
-  --font-display: "Urbanist", system-ui, sans-serif;
-  --font-body: "Urbanist", system-ui, sans-serif;
-  --weight-display: 800; --track-tight: -0.045em;
-  --r-md: 18px; --r-lg: 26px; --r-xl: 40px;
-  /* playful pop: hard offset shadows instead of soft blur */
-  --bw: 2px;
-  --hard: 5px 5px 0 var(--ink);
-  --shadow-soft: 4px 4px 0 var(--ink);
-  --shadow-lift: 6px 6px 0 var(--ink);
-  /* shape colours for pop-out people (palettes.md multi-colour set) */
-  --s1: #ff5a26; --s2: #16b78a; --s3: #7a6cf0; --s4: #b877d9; --s5: #ffc233; --s6: #2f6bff;
-  /* cursor tag colours (palettes.md) */
-  --c1: #93c5fd; --c2: #86efac; --c3: #fda4af;
-  --star: #f59e0b; --err: #c62828;
-}
-
-/* ==========================================================================
-   PAGE CSS - mobile first (phone styles, then min-width steps)
-   ========================================================================== */
-body { font-weight: 500; }
-b, strong { font-weight: 800; }
-
-/* shared playful parts */
-.pop-card { background: var(--field); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: var(--r-lg); box-shadow: var(--hard); padding: clamp(1.25rem, 2.4vw, 2rem); }
-.media { border: var(--bw) solid var(--ink); }
-.chip { border-width: var(--bw); background: var(--field); color: var(--ink); font-weight: 700; }
-.eyebrow { border: var(--bw) solid var(--ink); background: var(--field); font-weight: 700; }
-.btn { font-weight: 800; font-size: 0.95rem; }
-.btn.ghost { border-width: var(--bw); }
-.btn.pop.light { background: var(--field); color: var(--ink); }
-.on-dark .btn.pop, .island.dark .btn.pop { box-shadow: 4px 4px 0 var(--bg); border-color: var(--bg); }
-.on-dark .btn.pop:hover, .island.dark .btn.pop:hover { box-shadow: 2px 2px 0 var(--bg); }
-.icon-btn { border-width: var(--bw); background: var(--field); }
-.icon-tile { border: var(--bw) solid var(--ink); }
-.nav-toggle, .to-top, .modal-close { border: var(--bw) solid var(--ink); }
-.modal { border: var(--bw) solid var(--ink); }
-.select-menu { border: var(--bw) solid var(--ink); }
-.num { font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.04em; color: var(--brand); }
-.checks { display: grid; gap: 0.55rem; }
-.checks li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0.5rem; align-items: start; }
-.checks .ti { color: var(--brand); margin-top: 0.15rem; }
-.tone-warm.av { display: inline-flex; flex: none; }
-
-/* form controls: 2px ink borders to match the direction */
-.field input:not([type="checkbox"]):not([type="radio"]), .field textarea, .select-btn, .choices span, .subscribe { border: var(--bw) solid var(--ink); }
-.field input:not([type="checkbox"]):not([type="radio"]):focus, .field textarea:focus { border-color: var(--brand); }
-.field.is-invalid input:not([type="checkbox"]):not([type="radio"]), .field.is-invalid .select-btn { border-color: var(--err); }
-.field .error { color: var(--err); }
-
-/* ----- announcement ----- */
-.announce { position: relative; padding-right: 3.25rem; flex-wrap: wrap; row-gap: 0.15rem; font-weight: 600; }
-.announce a { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
-.announce-close { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
-
-/* ----- nav ----- */
-.site-head { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: var(--bw) solid transparent; transition: border-color 0.3s, background 0.3s; }
-.site-head.is-stuck { background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: var(--ink); }
-.site-head .nav { padding-block: 0.75rem; }
-.brand-logo { display: inline-flex; align-items: center; gap: 0.6rem; }
-.logo-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--brand); color: var(--on-brand); border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-6deg); font-size: 1.2rem; }
-.brand-logo small { display: block; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
-.brand-logo .logo { line-height: 1; }
-.nav-links a { font-weight: 700; }
-.nav-side { display: flex; align-items: center; gap: 0.75rem; }
-.nav-side .btn { display: none; min-height: 44px; }
-.nav-phone { display: none; font-weight: 800; font-size: var(--fs-sm); white-space: nowrap; }
-
-/* ----- hero (H5) ----- */
-.hero { position: relative; overflow: hidden; padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
-.hero-grid { display: grid; gap: 2.75rem; }
-.hero-grid > * { min-width: 0; }
-.hero h1 { font-size: clamp(2.75rem, 1rem + 7vw, 5.5rem); line-height: 0.95; }
-.deco { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
-.deco span { display: block; height: 22px; border: var(--bw) solid var(--ink); border-radius: var(--r-pill); }
-.deco .p1 { width: 64px; background: var(--brand); }
-.deco .p2 { width: 22px; background: var(--s1); }
-.deco .p3 { width: 44px; background: var(--s2); }
-.deco .p4 { width: 22px; background: var(--field); }
-.deco .p5 { width: 22px; background: var(--s3); }
-.hero .lead { margin-top: 1.25rem; max-width: 33rem; color: var(--muted); }
-.hero .btn-row { margin-top: 1.75rem; }
-.hero-proof { margin-top: 1.5rem; --gap: 0.75rem; font-size: var(--fs-sm); font-weight: 600; }
-.hero-proof .avatars > * { border-color: var(--ink); background: var(--field); }
-.hero-proof .avatars > *:nth-child(2) { background: var(--c2); }
-.hero-proof .avatars > *:nth-child(3) { background: var(--c3); }
-.hero-proof .avatars > *:nth-child(4) { background: var(--c1); }
-.hero .stats { margin-top: 2rem; padding-top: 1.5rem; border-top: var(--bw) solid var(--ink); max-width: 30rem; }
-.hero .stat b { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
-
-.hero-art { position: relative; width: 100%; max-width: 540px; margin-inline: auto; padding: 5% 3% 2%; }
-/* stock photos are not cut-outs, so each pupil sits in an arch frame that rises above its coloured shape */
-.blob.framed > img { inset: auto; left: 17%; top: -7%; width: 66%; height: 98%; object-fit: cover; object-position: center 20%; border: var(--bw) solid var(--ink); border-radius: 50% 50% 44% 44% / 34% 34% 26% 26%; }
-.blob.framed::before, .blob.framed::after { border: var(--bw) solid var(--ink); }
-.popout.framed::before { border: var(--bw) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-.popout.framed > img { inset: auto; left: 14%; bottom: 0; top: 0; width: 72%; height: 100%; object-fit: cover; object-position: center 25%; clip-path: none; border: var(--bw) solid var(--ink); border-radius: 50% 50% 12% 12% / 38% 38% 10% 10%; }
-.hero-art .popout { position: absolute; z-index: 2; }
-.hero-art .pop-a { width: 33%; left: -1%; bottom: 3%; --shape: var(--s1); }
-.hero-art .pop-b { width: 27%; right: 0; top: 1%; --shape: var(--s2); --shape-r: 50%; }
-.chip-stack { display: none; position: absolute; left: -1%; top: 7%; z-index: 3; gap: 0.4rem; justify-items: start; transform: rotate(-5deg); }
-.chip-stack .chip { box-shadow: 3px 3px 0 var(--ink); }
-.hero-sticker { position: absolute; right: -1%; bottom: 5%; z-index: 3; --tilt: 4deg; max-width: 11.5rem; background: var(--field); color: var(--ink); }
-.hero-sticker b { display: block; font-family: var(--font-display); font-size: 2.25rem; letter-spacing: -0.04em; line-height: 1; color: var(--brand); }
-.hero-sticker span { display: block; font-size: var(--fs-xs); font-weight: 700; line-height: 1.35; margin-top: 0.3rem; }
-.hero-art .cursor-tag { font-weight: 800; }
-.hero-art .cursor-tag.t2 { display: none; }
-.spark { position: absolute; z-index: 0; width: 34px; height: 34px; background: var(--s3); border: var(--bw) solid var(--ink); border-radius: 50%; right: 9%; top: 43%; }
-.spark.sq { width: 26px; height: 26px; border-radius: 8px; background: var(--s4); left: 6%; right: auto; top: 46%; transform: rotate(18deg); }
-
-/* ----- quick facts strip ----- */
-.facts { background: var(--surface); border-block: var(--bw) solid var(--ink); padding-block: 1.5rem; }
-.facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
-.fact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem; align-items: center; }
-.fact .icon-tile { background: var(--field); width: 44px; height: 44px; }
-.fact b { display: block; font-size: 1.05rem; line-height: 1.15; letter-spacing: -0.02em; }
-.fact span { display: block; font-size: var(--fs-xs); color: var(--muted); font-weight: 600; line-height: 1.3; margin-top: 0.15rem; }
-
-/* ----- programmes by stage ----- */
-.stage-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-top: 2.5rem; background: var(--field); border: var(--bw) solid var(--ink); width: max-content; }
-.stage-tabs::-webkit-scrollbar { display: none; }
-.stage-tabs > button { flex: none; white-space: nowrap; min-height: 44px; color: var(--ink); font-weight: 700; }
-.stage-panel { margin-top: 1.5rem; display: grid; gap: 1.5rem; padding: 1rem; }
-.stage-panel .media { aspect-ratio: 4 / 3; border-radius: calc(var(--r-lg) - 8px); }
-.stage-body { display: grid; gap: 1rem; align-content: start; padding: 0.25rem 0.25rem 0.5rem; }
-.stage-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.stage-meta .chip { font-size: var(--fs-xs); padding: 0.35rem 0.75rem; }
-.stage-next { font-size: var(--fs-sm); font-weight: 700; }
-.stage-next .ti { color: var(--brand); }
-
-/* ----- why this school ----- */
-.why .island { border: var(--bw) solid var(--ink); box-shadow: var(--hard); }
-.why-grid { display: grid; gap: 2.5rem; }
-.why-photo { position: relative; }
-.why-photo .media { aspect-ratio: 4 / 5; }
-.why-photo .sticker { position: absolute; right: -0.5rem; bottom: 1.25rem; z-index: 2; --tilt: -4deg; max-width: 12rem; font-weight: 800; font-size: var(--fs-sm); line-height: 1.3; }
-.why-points { display: grid; gap: 0; margin-top: 2rem; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
-.why-points li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.5rem; padding: 1.1rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
-.why-points .num { color: inherit; opacity: 0.75; padding-top: 0.2rem; }
-.why-points p { color: color-mix(in srgb, currentColor 76%, transparent); font-size: var(--fs-sm); margin-top: 0.25rem; }
-.why .btn-row { margin-top: 2rem; }
-.why .link { color: inherit; }
-
-/* ----- campus gallery ----- */
-.campus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 2.5rem; }
-.campus-grid .media { aspect-ratio: 1; border-radius: var(--r-md); }
-.campus-grid .g-wide { grid-column: span 2; aspect-ratio: 16 / 10; }
-.campus-grid .caption { padding: 2.5rem 0.9rem 0.8rem; font-size: var(--fs-sm); line-height: 1.3; }
-.campus-grid .caption small { display: block; font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.1em; opacity: 0.8; }
-
-/* ----- a day at school ----- */
-.day { background: var(--surface); }
-.day .rail { margin-top: 2.5rem; padding-top: 4px; padding-left: 2px; align-items: stretch; }
-.day .rail > * { flex-basis: clamp(220px, 70%, 270px); }
-.time-card { display: grid; gap: 0.75rem; align-content: start; padding: 1.25rem; }
-.time-card time { font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.time-card time small { font-size: 0.9rem; letter-spacing: 0; margin-left: 0.15rem; }
-.time-card .icon-tile { background: var(--tile, var(--c1)); }
-.time-card .icon-tile .ti { color: var(--ink); }
-.day .rail > .media { border-radius: var(--r-lg); box-shadow: var(--hard); min-height: 260px; }
-.rail-ctrl { display: flex; gap: 0.5rem; }
-
-/* ----- results and numbers ----- */
-.results .island { overflow: hidden; }
-.results-grid { display: grid; gap: 2.5rem; }
-.num-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
-.num-grid .stat span { color: color-mix(in srgb, currentColor 70%, transparent); }
-.chart { align-self: end; }
-.island.dark .pop-card { box-shadow: 5px 5px 0 var(--brand); }
-.island.dark .label[data-prefix]::before { color: var(--c1); }
-.bars { display: flex; align-items: flex-end; gap: 0.6rem; height: 190px; margin-top: 1.5rem; }
-.bars > div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.35rem; }
-.bars i { display: block; width: 100%; height: var(--h); background: var(--brand); border: var(--bw) solid var(--ink); border-radius: 10px 10px 4px 4px; }
-.bars .is-top i { background: var(--s2); }
-.bars b { font-size: var(--fs-sm); }
-.bars span { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; }
-
-/* ----- faculty ----- */
-.faculty-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; margin-top: 3rem; }
-.teacher { display: grid; gap: 0.35rem; align-content: start; text-align: center; justify-items: center; }
-.teacher .popout { width: 100%; max-width: 230px; margin-bottom: 0.75rem; }
-.teacher .role { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; line-height: 1.35; }
-
-/* ----- admissions steps ----- */
-.adm-list { margin-top: 2.5rem; border-top: var(--bw) solid var(--ink); }
-.adm-list > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-bottom: var(--bw) solid var(--ink); align-items: start; }
-.adm-date { display: grid; justify-items: center; text-align: center; padding: 0.6rem 0.25rem; background: var(--field); border: var(--bw) solid var(--ink); border-radius: var(--r-md); box-shadow: 3px 3px 0 var(--ink); line-height: 1; }
-.adm-date b { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: -0.04em; }
-.adm-date span { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
-.adm-list .is-now .adm-date { background: var(--brand); color: var(--on-brand); }
-.adm-body { display: grid; gap: 0.4rem; justify-items: start; }
-.adm-body p { color: var(--muted); font-size: var(--fs-sm); }
-.adm-foot { margin-top: 2rem; display: grid; gap: 1rem; }
-.adm-foot p { font-weight: 700; }
-
-/* ----- fees and scholarships ----- */
-.fees { background: var(--surface); border-block: var(--bw) solid var(--ink); }
-.fees-grid { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-.fees-grid > * { min-width: 0; }
-.table-card { padding: 0; overflow: hidden; }
-.table-scroll { overflow-x: auto; scrollbar-width: thin; }
-.fee-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: var(--fs-sm); }
-.fee-table caption { text-align: left; padding: 1.1rem 1.25rem; font-weight: 800; font-size: 1rem; border-bottom: var(--bw) solid var(--ink); }
-.fee-table th, .fee-table td { text-align: left; padding: 0.95rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-.fee-table thead th { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
-.fee-table tbody th { font-weight: 800; }
-.fee-table tbody th small { display: block; font-weight: 600; color: var(--muted); }
-.fee-table td.amt { font-weight: 800; white-space: nowrap; }
-.fee-table tbody tr:last-child > * { border-bottom: 0; }
-.fee-extras { display: grid; gap: 0.6rem; padding: 1.1rem 1.25rem; border-top: var(--bw) solid var(--ink); font-size: var(--fs-sm); background: var(--bg); }
-.fee-extras li { display: flex; justify-content: space-between; gap: 1rem; }
-.fee-extras b { white-space: nowrap; }
-.scholar-note { --tilt: 2deg; background: var(--accent); color: var(--on-accent); padding: 1.5rem; display: grid; gap: 0.9rem; align-content: start; border-radius: var(--r-lg); }
-.scholar-note .icon-tile { background: var(--field); }
-.scholar-note .checks .ti { color: var(--ink); }
-.fee-side { display: grid; gap: 1.75rem; align-content: start; }
-.fee-side .small { color: var(--muted); }
-
-/* ----- parent stories ----- */
-.stories-grid { display: grid; gap: 2rem; }
-.stories-grid > * { min-width: 0; }
-.quote-mark { font-family: var(--font-display); font-size: 120px; font-weight: 800; line-height: 0.7; height: 56px; color: color-mix(in srgb, var(--ink) 12%, transparent); }
-.stories .rail { padding-top: 4px; padding-left: 2px; align-items: stretch; }
-.stories .rail > * { flex-basis: 86%; }
-.story { display: grid; gap: 1rem; align-content: space-between; }
-.story blockquote { font-size: 1.05rem; line-height: 1.5; font-weight: 600; }
-.story .who { --gap: 0.75rem; flex-wrap: nowrap; }
-.story .who b { display: block; line-height: 1.2; }
-.story .who span.role { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
-.story .avatar { border: var(--bw) solid var(--ink); }
-
-/* ----- news and events ----- */
-.news .island { border: var(--bw) solid var(--ink); }
-.news-grid { display: grid; gap: 2rem; margin-top: 2rem; }
-.news-grid > * { min-width: 0; }
-.post-lead .media { aspect-ratio: 16 / 10; }
-.post-lead h3 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; margin-top: 0.75rem; }
-.post-meta { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
-.post-mini { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; align-items: center; padding-bottom: 1.25rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-.post-mini .media { aspect-ratio: 1; border-radius: var(--r-md); }
-.post-mini h3 { font-size: 1.1rem; line-height: 1.2; letter-spacing: -0.02em; margin-top: 0.3rem; }
-.news-side { display: grid; gap: 1.25rem; align-content: start; }
-.events { display: grid; gap: 0.75rem; }
-.events li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: center; }
-.events .adm-date { min-width: 60px; padding: 0.45rem 0.4rem; box-shadow: none; }
-.events .adm-date b { font-size: 1.3rem; }
-.events p { font-weight: 700; line-height: 1.3; }
-.events p small { display: block; font-weight: 600; color: var(--muted); }
-
-/* ----- FAQ ----- */
-.faq.boxed details { background: var(--field); border: var(--bw) solid var(--ink); }
-.faq.boxed details[open] { box-shadow: 4px 4px 0 var(--ink); }
-.faq summary { font-weight: 800; }
-.faq summary::after { border: var(--bw) solid var(--ink); }
-.faq-cols { display: grid; gap: 0; margin-top: 2.5rem; }
-
-/* ----- CTA ----- */
-.cta .island { overflow: hidden; border: var(--bw) solid var(--ink); box-shadow: var(--hard); padding-block: clamp(3rem, 8vw, 6rem); }
-.cta .island > *:not(.float) { position: relative; z-index: 1; }
-.cta .btn-row { margin-top: 2rem; justify-content: center; }
-.cta .float { background: var(--field); border: var(--bw) solid var(--ink); }
-.cta .float:nth-of-type(n + 3) { display: none; }
-.cta-contact { margin-top: 1.75rem; justify-content: center; --gap: 0.5rem 1.5rem; font-weight: 800; font-size: var(--fs-sm); }
-
-/* ----- footer ----- */
-.site-foot { background: var(--ink); color: var(--bg); padding-block: clamp(3rem, 6vw, 5rem) calc(76px + 2rem); }
-body:has(.action-bar) { padding-bottom: 0; }
-.site-foot .brand-logo small { color: color-mix(in srgb, currentColor 65%, transparent); }
-.site-foot .logo-mark { border-color: var(--bg); box-shadow: 3px 3px 0 var(--bg); }
-.foot-top { display: grid; gap: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-.foot-top .subscribe { color: var(--ink); border-color: var(--bg); }
-.foot-grid { display: grid; gap: 2.25rem; padding-block: 2.5rem; }
-.foot-grid h3 { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; opacity: 0.7; margin-bottom: 0.9rem; }
-.foot-links { display: grid; gap: 0.15rem; font-size: var(--fs-sm); font-weight: 600; }
-.foot-links a { display: inline-flex; align-items: center; min-height: 40px; opacity: 0.85; }
-.foot-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.foot-contact { display: grid; gap: 0.6rem; font-size: var(--fs-sm); font-weight: 600; margin-top: 1.25rem; }
-.foot-contact a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.4rem; min-height: 32px; align-items: start; }
-.socials { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
-.socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: var(--bw) solid color-mix(in srgb, currentColor 45%, transparent); }
-.socials a:hover { background: var(--bg); color: var(--ink); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-top: 1.75rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: var(--fs-xs); font-weight: 600; }
-.foot-bottom a { text-decoration: underline; text-underline-offset: 3px; }
-
-/* ----- pop-ups ----- */
-.action-bar { border-top: var(--bw) solid var(--ink); }
-.action-bar .btn.icon-only { border-width: var(--bw); }
-.drawer { border-left: var(--bw) solid var(--ink); }
-.drawer .btn + .btn { margin-top: 0.6rem; }
-.modal .badge { justify-self: start; }
-
-/* ---------- 480px ---------- */
-@media (min-width: 480px) {
-  .chip-stack { display: grid; }
-  .hero-art .cursor-tag.t2 { display: inline-flex; }
-  .faculty-grid { gap: 2.5rem 1.5rem; }
-  .adm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-}
-/* ---------- 640px ---------- */
-@media (min-width: 640px) {
-  .nav-side .btn { display: inline-flex; }
-  .facts-grid { gap: 1.5rem 2rem; }
-  .stage-panel { padding: 1.25rem; }
-  .campus-grid { gap: 1rem; }
-  .day .rail > * { flex-basis: 270px; }
-  .stories .rail > * { flex-basis: 360px; }
-  .cta .float:nth-of-type(n + 3) { display: grid; }
-  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .foot-top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .foot-top .subscribe { min-width: 22rem; }
-  .faq-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; align-items: start; }
-}
-/* ---------- 960px ---------- */
-@media (min-width: 960px) {
-  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; align-items: center; }
-  .hero { min-height: min(86dvh, 860px); display: grid; align-items: center; }
-  .hero-art { max-width: none; }
-  .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-  .fact { padding-inline: 1.5rem; border-left: var(--bw) solid color-mix(in srgb, var(--ink) 16%, transparent); }
-  .fact:first-child { padding-left: 0; border-left: 0; }
-  .stage-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; padding: 1.5rem; align-items: center; }
-  .stage-panel .media { aspect-ratio: 5 / 4; }
-  .stage-body { padding: 0.5rem 1rem 0.5rem 0; }
-  .why { padding-top: calc(var(--section) + 3rem); }
-  .why-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
-  .why-photo { margin-top: calc(-3rem - clamp(1.5rem, 5vw, 4.5rem)); }   /* photo breaks out of the top of the island */
-  .why-photo .sticker { right: -1.5rem; bottom: 2rem; }
-  .campus-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; }
-  .campus-grid .media, .campus-grid .g-wide { aspect-ratio: auto; grid-column: auto; }
-  .campus-grid .g1 { grid-column: span 2; grid-row: span 2; }
-  .campus-grid .g3 { grid-row: span 2; }
-  .campus-grid .g5, .campus-grid .g6 { grid-column: span 2; }
-  .results-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: end; }
-  .faculty-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .adm-list > li { grid-template-columns: 92px 4.5rem minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 2rem; align-items: center; padding: 1.5rem 0; }
-  .adm-body { display: contents; }
-  .fees-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
-  .stories-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); gap: 3.5rem; align-items: center; }
-  .news-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; }
-  .foot-grid { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 3rem; }
-  .site-foot { padding-bottom: 2.5rem; }
-}
-/* ---------- 1200px ---------- */
-@media (min-width: 1200px) {
-  .nav-phone { display: inline-flex; align-items: center; gap: 0.4rem; }
-}
-  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
-<body>
+<body class="page-index">
+
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== SECTION: announcement (admissions open) ===== -->
-  <section class="announce" id="announcement" aria-label="Admissions announcement">
+  <section class="announce" aria-label="Admissions announcement">
     <i class="ti ti-bell" aria-hidden="true"></i>
     <span>Admissions are open for 2027-28. Applications close 31 January 2027.</span>
-    <a href="#apply" data-modal-open="#apply-form">Apply for admission</a>
+    <a href="admissions.html#application" data-modal-open="#apply-form">Apply for admission</a>
     <button class="announce-close" type="button" data-announce-close aria-label="Dismiss announcement"><i class="ti ti-x" aria-hidden="true"></i></button>
   </section>
 
-  <!-- ===== SECTION: nav ===== -->
   <header class="site-head" data-nav>
     <div class="wrap nav">
-      <a class="brand-logo" href="#main" aria-label="Greenfield Public School, home">
-        <span class="logo-mark" aria-hidden="true"><i class="ti ti-school"></i></span>
-        <span><b class="logo">Greenfield</b><small>Public School, Pune</small></span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#programmes">Programmes</a>
-        <a href="#campus">Campus</a>
-        <a href="#admissions">Admissions</a>
-        <a href="#fees">Fees</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      <a class="brand-logo" href="index.html" aria-label="Greenfield Public School, home"><span class="logo-mark" aria-hidden="true"><i class="ti ti-school" aria-hidden="true"></i></span><span><b class="logo">Greenfield</b><small>Public School, Pune</small></span></a>
+      <nav class="nav-links" aria-label="Main"><a href="about.html">About</a><a href="academics.html">Academics</a><a href="campus.html">Campus</a><a href="admissions.html">Admissions</a><a href="fees.html">Fees</a><a href="news.html">News</a><a href="contact.html">Contact</a></nav>
       <div class="nav-side">
         <a class="nav-phone" href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i> 020 5550 0142</a>
-        <a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-        <button class="nav-toggle" type="button" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+        <a class="btn pop" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission</a>
+        <a class="nav-toggle" href="#campus-map" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></a>
       </div>
     </div>
   </header>
 
   <main id="main">
-
     <!-- ===== SECTION: hero (H5: big left type + shape visual) ===== -->
     <section class="hero" id="hero" data-hero>
       <div class="wrap hero-grid">
@@ -1071,8 +100,8 @@ body:has(.action-bar) { padding-bottom: 0; }
           <div class="deco" aria-hidden="true"><span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p5"></span></div>
           <p class="lead">A CBSE day school in Baner, Pune, from Nursery to Grade 12: small classes, big playgrounds, and teachers who know every child by name.</p>
           <div class="btn-row">
-            <a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="btn ghost" href="#apply" data-modal-open="#visit-form"><i class="ti ti-calendar-event" aria-hidden="true"></i> Book a campus visit</a>
+            <a class="btn pop" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn ghost" href="contact.html#visit" data-modal-open="#visit-form"><i class="ti ti-calendar-event" aria-hidden="true"></i> Book a campus visit</a>
           </div>
           <div class="row hero-proof">
             <div class="avatars" aria-hidden="true"><span>PN</span><span>AS</span><span>FK</span><span>VP</span></div>
@@ -1113,7 +142,6 @@ body:has(.action-bar) { padding-bottom: 0; }
         </div>
       </div>
     </section>
-
     <!-- ===== SECTION: quick facts strip ===== -->
     <section class="facts" id="facts" aria-label="Quick facts">
       <div class="wrap facts-grid">
@@ -1123,175 +151,15 @@ body:has(.action-bar) { padding-bottom: 0; }
         <div class="fact"><span class="icon-tile"><i class="ti ti-users" aria-hidden="true"></i></span><div><b>24 pupils a class, at most</b><span>Two teachers up to Grade 2</span></div></div>
       </div>
     </section>
-
-    <!-- ===== SECTION: programmes by stage (tabs) ===== -->
-    <section class="section-lg" id="programmes" data-tabs-root>
+    <section class="section-lg" id="stages">
       <div class="wrap">
         <div class="split">
-          <div>
-            <span class="eyebrow">Programmes by stage</span>
-            <h2 class="h2" style="margin-top:1rem">Five stages, <span class="tone">one long friendship</span></h2>
-          </div>
-          <p class="lead">Most pupils join us at three and leave at eighteen. Pick a stage to see what the days look like.</p>
+          <div><span class="eyebrow">Programmes by stage</span><h2 class="h2 sec-title">Five stages, <span class="tone">one long friendship</span></h2></div>
+          <p class="lead">Most pupils join us at three and leave at eighteen. <a class="inline-link" href="academics.html">See academics and a day at school</a>.</p>
         </div>
-
-        <div class="tabs stage-tabs" role="tablist" aria-label="School stages">
-          <button type="button" role="tab" id="tab-pre" aria-controls="panel-pre" aria-selected="true" data-tab-target="pre">Pre-primary</button>
-          <button type="button" role="tab" id="tab-pri" aria-controls="panel-pri" aria-selected="false" data-tab-target="pri">Primary</button>
-          <button type="button" role="tab" id="tab-mid" aria-controls="panel-mid" aria-selected="false" data-tab-target="mid">Middle</button>
-          <button type="button" role="tab" id="tab-sec" aria-controls="panel-sec" aria-selected="false" data-tab-target="sec">Secondary</button>
-          <button type="button" role="tab" id="tab-sr" aria-controls="panel-sr" aria-selected="false" data-tab-target="sr">Senior secondary</button>
-        </div>
-
-        <!-- Pre-primary -->
-        <article class="pop-card stage-panel" role="tabpanel" id="panel-pre" aria-labelledby="tab-pre" data-tab-panel="pre">
-          <figure class="media tone-warm zoom">
-            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&amp;fit=crop&amp;w=1000&amp;h=800&amp;q=75" alt="Young children doing craft at a table" width="1000" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-pre/1000/800'">
-          </figure>
-          <div class="stage-body">
-            <span class="num">01 / AGES 3 TO 6</span>
-            <h3 class="h2" style="font-size:clamp(1.75rem,1.3rem + 1.8vw,2.6rem)">Pre-primary</h3>
-            <div class="stage-meta"><span class="chip">Nursery, Junior KG, Senior KG</span><span class="chip">20 a class</span><span class="chip">8:30 to 12:30</span></div>
-            <p class="muted">Play first. Sand, water, stories and song build the words and numbers children need, at the pace each child is ready for.</p>
-            <a class="link" href="#programmes" data-modal-open="#more" data-more="#more-pre">Read more about Pre-primary</a>
-            <p class="stage-next"><i class="ti ti-calendar" aria-hidden="true"></i> Next intake: June 2027, 60 seats <span class="sample">Sample</span></p>
-            <div class="btn-row"><a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a></div>
-          </div>
-        </article>
-
-        <!-- Primary -->
-        <article class="pop-card stage-panel" role="tabpanel" id="panel-pri" aria-labelledby="tab-pri" data-tab-panel="pri">
-          <figure class="media tone-warm zoom">
-            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&amp;fit=crop&amp;w=1000&amp;h=800&amp;q=75" alt="Primary classroom with children raising their hands" width="1000" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-pri/1000/800'">
-          </figure>
-          <div class="stage-body">
-            <span class="num">02 / AGES 6 TO 11</span>
-            <h3 class="h2" style="font-size:clamp(1.75rem,1.3rem + 1.8vw,2.6rem)">Primary</h3>
-            <div class="stage-meta"><span class="chip">Grades 1 to 5</span><span class="chip">24 a class</span><span class="chip">8:00 to 2:45</span></div>
-            <p class="muted">Reading for joy, maths with real objects, and a science garden. Three languages from Grade 1: English, Hindi and Marathi.</p>
-            <a class="link" href="#programmes" data-modal-open="#more" data-more="#more-pri">Read more about Primary</a>
-            <p class="stage-next"><i class="ti ti-calendar" aria-hidden="true"></i> Next intake: June 2027, limited seats in Grades 2 to 5 <span class="sample">Sample</span></p>
-            <div class="btn-row"><a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a></div>
-          </div>
-        </article>
-
-        <!-- Middle -->
-        <article class="pop-card stage-panel" role="tabpanel" id="panel-mid" aria-labelledby="tab-mid" data-tab-panel="mid">
-          <figure class="media tone-warm zoom">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1000&amp;h=800&amp;q=75" alt="Teacher and pupils in a classroom" width="1000" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-mid/1000/800'">
-          </figure>
-          <div class="stage-body">
-            <span class="num">03 / AGES 11 TO 14</span>
-            <h3 class="h2" style="font-size:clamp(1.75rem,1.3rem + 1.8vw,2.6rem)">Middle</h3>
-            <div class="stage-meta"><span class="chip">Grades 6 to 8</span><span class="chip">24 a class</span><span class="chip">Subject teachers</span></div>
-            <p class="muted">Specialist teachers, proper labs and a first taste of coding and robotics. Every pupil keeps a project portfolio they present each term.</p>
-            <a class="link" href="#programmes" data-modal-open="#more" data-more="#more-mid">Read more about Middle</a>
-            <p class="stage-next"><i class="ti ti-calendar" aria-hidden="true"></i> Next intake: June 2027, merit scholarships from Grade 6 <span class="sample">Sample</span></p>
-            <div class="btn-row"><a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a></div>
-          </div>
-        </article>
-
-        <!-- Secondary -->
-        <article class="pop-card stage-panel" role="tabpanel" id="panel-sec" aria-labelledby="tab-sec" data-tab-panel="sec">
-          <figure class="media tone-warm zoom">
-            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&amp;fit=crop&amp;w=1000&amp;h=800&amp;q=75" alt="Teenage students in class, one standing with books" width="1000" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-sec/1000/800'">
-          </figure>
-          <div class="stage-body">
-            <span class="num">04 / AGES 14 TO 16</span>
-            <h3 class="h2" style="font-size:clamp(1.75rem,1.3rem + 1.8vw,2.6rem)">Secondary</h3>
-            <div class="stage-meta"><span class="chip">Grades 9 and 10</span><span class="chip">CBSE board, Grade 10</span><span class="chip">Weekly mentor hour</span></div>
-            <p class="muted">Two steady years towards the Grade 10 board exams, with small revision groups, a personal mentor and sport kept firmly on the timetable.</p>
-            <a class="link" href="#programmes" data-modal-open="#more" data-more="#more-sec">Read more about Secondary</a>
-            <p class="stage-next"><i class="ti ti-calendar" aria-hidden="true"></i> Next intake: Grade 9 only, June 2027 <span class="sample">Sample</span></p>
-            <div class="btn-row"><a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a></div>
-          </div>
-        </article>
-
-        <!-- Senior secondary -->
-        <article class="pop-card stage-panel" role="tabpanel" id="panel-sr" aria-labelledby="tab-sr" data-tab-panel="sr">
-          <figure class="media tone-warm zoom">
-            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&amp;fit=crop&amp;w=1000&amp;h=800&amp;q=75" alt="Senior students in a lecture hall" width="1000" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-sr/1000/800'">
-          </figure>
-          <div class="stage-body">
-            <span class="num">05 / AGES 16 TO 18</span>
-            <h3 class="h2" style="font-size:clamp(1.75rem,1.3rem + 1.8vw,2.6rem)">Senior secondary</h3>
-            <div class="stage-meta"><span class="chip">Grades 11 and 12</span><span class="chip">Science, Commerce, Humanities</span><span class="chip">University desk</span></div>
-            <p class="muted">Three streams, eighteen subject choices and a university counsellor from the first week of Grade 11, for colleges in India and abroad.</p>
-            <a class="link" href="#programmes" data-modal-open="#more" data-more="#more-sr">Read more about Senior secondary</a>
-            <p class="stage-next"><i class="ti ti-calendar" aria-hidden="true"></i> Next intake: Grade 11, June 2027, 90 seats <span class="sample">Sample</span></p>
-            <div class="btn-row"><a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a></div>
-          </div>
-        </article>
+        <ol class="ladder"><li style="--tile:var(--c3);--step:0"><a href="academics.html#stage-pre"><span class="num">01</span><i class="ti ti-mood-happy" aria-hidden="true"></i><h3>Pre-primary</h3><small>Ages 3 to 6</small><p>Sand, stories and song. No tests, no homework.</p><span class="go">See the stage <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a></li><li style="--tile:var(--accent);--step:1"><a href="academics.html#stage-pri"><span class="num">02</span><i class="ti ti-book" aria-hidden="true"></i><h3>Primary</h3><small>Grades 1 to 5</small><p>Reading for joy and maths you can hold.</p><span class="go">See the stage <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a></li><li style="--tile:var(--c2);--step:2"><a href="academics.html#stage-mid"><span class="num">03</span><i class="ti ti-bulb" aria-hidden="true"></i><h3>Middle</h3><small>Grades 6 to 8</small><p>Real labs, robotics and a project fair each term.</p><span class="go">See the stage <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a></li><li style="--tile:var(--c1);--step:3"><a href="academics.html#stage-sec"><span class="num">04</span><i class="ti ti-pencil" aria-hidden="true"></i><h3>Secondary</h3><small>Grades 9 and 10</small><p>A weekly mentor on the road to the boards.</p><span class="go">See the stage <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a></li><li style="--tile:var(--field);--step:4"><a href="academics.html#stage-sr"><span class="num">05</span><i class="ti ti-certificate" aria-hidden="true"></i><h3>Senior secondary</h3><small>Grades 11 and 12</small><p>Three streams and a university desk.</p><span class="go">See the stage <i class="ti ti-arrow-right" aria-hidden="true"></i></span></a></li></ol>
       </div>
-
-      <!-- read-more content for the shared #more modal -->
-      <template id="more-pre">
-        <span class="badge"><i class="ti ti-school" aria-hidden="true"></i> Ages 3 to 6</span>
-        <h2>Pre-primary</h2>
-        <p class="muted">Nursery, Junior KG and Senior KG share their own wing, with a sand court, a mud kitchen and a nap room. Two adults are in every room.</p>
-        <ul class="checks">
-          <li><i class="ti ti-check" aria-hidden="true"></i> Play-based mornings: stories, phonics, counting, music and movement</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> A settling-in fortnight where a parent can stay nearby</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> A photo diary sent home every Friday</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> No tests and no homework at this stage</li>
-        </ul>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="more-pri">
-        <span class="badge"><i class="ti ti-book" aria-hidden="true"></i> Grades 1 to 5</span>
-        <h2>Primary</h2>
-        <p class="muted">One class teacher stays with the group all day in Grades 1 and 2. Specialists join from Grade 3 for art, music, sport and computing.</p>
-        <ul class="checks">
-          <li><i class="ti ti-check" aria-hidden="true"></i> Daily reading time and a library lesson every week</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Hands-on maths and a science garden the pupils plant themselves</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> English, Hindi and Marathi from Grade 1</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Swimming from Grade 2, and two club afternoons a week</li>
-        </ul>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="more-mid">
-        <span class="badge"><i class="ti ti-bulb" aria-hidden="true"></i> Grades 6 to 8</span>
-        <h2>Middle</h2>
-        <p class="muted">Pupils move between subject rooms and labs. Each term ends with a project fair where every child presents to parents.</p>
-        <ul class="checks">
-          <li><i class="ti ti-check" aria-hidden="true"></i> Physics, chemistry and biology taught in separate labs</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Coding and robotics as a timetabled subject</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> A third-language choice: Marathi, Sanskrit or French</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Merit scholarships open to pupils joining in Grade 6</li>
-        </ul>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="more-sec">
-        <span class="badge"><i class="ti ti-pencil" aria-hidden="true"></i> Grades 9 and 10</span>
-        <h2>Secondary</h2>
-        <p class="muted">The CBSE Grade 10 year is planned backwards from the exam, so the syllabus is finished by December and the rest is practice.</p>
-        <ul class="checks">
-          <li><i class="ti ti-check" aria-hidden="true"></i> Revision groups of eight for maths and science</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> A personal mentor who meets each pupil weekly</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Sport and one creative subject stay on the timetable</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Stream guidance for Grade 11, with parents, in January</li>
-        </ul>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="more-sr">
-        <span class="badge"><i class="ti ti-certificate" aria-hidden="true"></i> Grades 11 and 12</span>
-        <h2>Senior secondary</h2>
-        <p class="muted">Science, Commerce and Humanities, with eighteen subjects to combine. Seniors have their own study floor and common room.</p>
-        <ul class="checks">
-          <li><i class="ti ti-check" aria-hidden="true"></i> University counselling for India and abroad from week one</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Entrance exam support built into the school day</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Internships with Pune companies in the Grade 11 summer</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Admission by Grade 10 result and a short conversation</li>
-        </ul>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
     </section>
-
     <!-- ===== SECTION: why this school (brand island) ===== -->
     <section class="section-lg why" id="why">
       <div class="wrap">
@@ -1314,512 +182,106 @@ body:has(.action-bar) { padding-bottom: 0; }
                 <li><span class="num">04</span><div><h3 class="h3">Safe, door to door</h3><p>GPS-tracked buses with a staff attendant, and a nurse on campus all day.</p></div></li>
               </ol>
               <div class="btn-row">
-                <a class="btn pop light" href="#apply" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-                <a class="link" href="#apply" data-modal-open="#visit-form">Book a campus visit</a>
+                <a class="btn pop light" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+                <a class="link" href="contact.html#visit" data-modal-open="#visit-form">Book a campus visit</a>
+                <a class="link" href="about.html">Our story</a>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- ===== SECTION: campus and facilities gallery ===== -->
-    <section class="section-lg" id="campus" style="padding-top:0">
+    <section class="section-lg flush-top" id="campus-peek">
       <div class="wrap">
-        <div class="row" style="--gap:1.5rem">
-          <h2 class="h2">Nine acres to explore</h2>
-          <span class="arrow-line only-desktop" aria-hidden="true"></span>
-          <p class="muted measure-sm">Come on a Saturday tour and walk the whole campus. Here is a first look.</p>
-        </div>
-        <div class="campus-grid">
-          <figure class="media tone-warm zoom g1 g-wide">
-            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&amp;fit=crop&amp;w=1200&amp;h=1000&amp;q=75" alt="Library aisle lined with books" width="1200" height="1000" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-1/1200/1000'">
-            <figcaption class="caption"><small>01</small><b>The library, 18,000 books</b> <span class="sample">Sample</span></figcaption>
-          </figure>
-          <figure class="media tone-warm zoom g2">
-            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=75" alt="Bright classroom with desks and a blackboard" width="800" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-2/800/800'">
-            <figcaption class="caption"><small>02</small><b>Airy classrooms</b></figcaption>
-          </figure>
-          <figure class="media tone-warm zoom g3">
-            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&amp;fit=crop&amp;w=800&amp;h=1200&amp;q=75" alt="Coach with a group of young footballers" width="800" height="1200" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-3/800/1200'">
-            <figcaption class="caption"><small>03</small><b>Two football fields</b></figcaption>
-          </figure>
-          <figure class="media tone-warm zoom g4">
-            <img src="https://images.unsplash.com/photo-1453749024858-4bca89bd9edc?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=75" alt="Child drawing with crayons" width="800" height="800" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-4/800/800'">
-            <figcaption class="caption"><small>04</small><b>Art studios</b></figcaption>
-          </figure>
-          <figure class="media tone-warm zoom g5">
-            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=75" alt="Swimmer in a pool" width="1200" height="600" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-5/1200/600'">
-            <figcaption class="caption"><small>05</small><b>25-metre pool</b></figcaption>
-          </figure>
-          <figure class="media tone-warm zoom g6 g-wide">
-            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=75" alt="Basketball dropping through the hoop" width="1200" height="600" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-campus-6/1200/600'">
-            <figcaption class="caption"><small>06</small><b>Indoor sports hall</b></figcaption>
-          </figure>
-        </div>
+        <div class="row head-row"><h2 class="h2">Nine acres to explore</h2><span class="arrow-line only-desktop" aria-hidden="true"></span><a class="btn ghost" href="campus.html">Tour the campus <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="peek-grid"><a class="peek-card a" href="campus.html#library"><figure class="media tone-warm zoom"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&amp;fit=crop&amp;w=900&amp;h=1100&amp;q=75" alt="Library aisle lined with books" width="900" height="1100" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-peek-library/900/1100'"></figure><span class="peek-label">The library <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="peek-card b" href="campus.html#fields"><figure class="media tone-warm zoom"><img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&amp;fit=crop&amp;w=900&amp;h=700&amp;q=75" alt="Coach with a group of young footballers" width="900" height="700" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-peek-fields/900/700'"></figure><span class="peek-label">Two football fields <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="peek-card c" href="campus.html#art"><figure class="media tone-warm zoom"><img src="https://images.unsplash.com/photo-1453749024858-4bca89bd9edc?auto=format&amp;fit=crop&amp;w=900&amp;h=700&amp;q=75" alt="Child drawing with crayons" width="900" height="700" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-peek-art/900/700'"></figure><span class="peek-label">Art studios <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a></div>
       </div>
     </section>
 
-    <!-- ===== SECTION: a day at school (swipe rail) ===== -->
-    <section class="section-lg day" id="day">
-      <div class="wrap">
-        <div class="row" style="justify-content:space-between; align-items:flex-end">
-          <div>
-            <span class="label" data-prefix="/">A day at school</span>
-            <h2 class="h2" style="margin-top:0.75rem">A Tuesday in Grade 4</h2>
-          </div>
-          <div class="rail-ctrl">
-            <button class="icon-btn" type="button" data-rail-prev="#day-rail" aria-label="Earlier in the day"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-            <button class="icon-btn" type="button" data-rail-next="#day-rail" aria-label="Later in the day"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-          </div>
-        </div>
-        <div class="rail" id="day-rail" tabindex="0" aria-label="Timetable of a school day, scroll sideways">
-          <figure class="media tone-warm">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&amp;fit=crop&amp;w=600&amp;h=640&amp;q=75" alt="Books with an apple on a desk" width="600" height="640" loading="lazy"
-                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-day/600/640'">
-            <figcaption class="caption"><b>Swipe through the day</b></figcaption>
-          </figure>
-          <article class="pop-card time-card" style="--tile:var(--c1)">
-            <span class="icon-tile"><i class="ti ti-car" aria-hidden="true"></i></span>
-            <time datetime="07:45">7:45<small>am</small></time>
-            <h3 class="h3">Buses roll in</h3>
-            <p class="muted small">Class teachers meet pupils at the gate. Breakfast club is open for early arrivals.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c2)">
-            <span class="icon-tile"><i class="ti ti-users" aria-hidden="true"></i></span>
-            <time datetime="08:00">8:00<small>am</small></time>
-            <h3 class="h3">Circle time</h3>
-            <p class="muted small">Ten minutes to share news, set the day and check how everyone is feeling.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c3)">
-            <span class="icon-tile"><i class="ti ti-book" aria-hidden="true"></i></span>
-            <time datetime="08:20">8:20<small>am</small></time>
-            <h3 class="h3">English and maths</h3>
-            <p class="muted small">The two big lessons come first, while minds are fresh.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c1)">
-            <span class="icon-tile"><i class="ti ti-run" aria-hidden="true"></i></span>
-            <time datetime="10:20">10:20<small>am</small></time>
-            <h3 class="h3">Snack and field</h3>
-            <p class="muted small">Fruit from the kitchen, then thirty minutes of free play outdoors.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c2)">
-            <span class="icon-tile"><i class="ti ti-bulb" aria-hidden="true"></i></span>
-            <time datetime="11:00">11:00<small>am</small></time>
-            <h3 class="h3">Science garden</h3>
-            <p class="muted small">Measuring this week's bean plants, then Marathi with a specialist teacher.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c3)">
-            <span class="icon-tile"><i class="ti ti-tools-kitchen-2" aria-hidden="true"></i></span>
-            <time datetime="12:30">12:30<small>pm</small></time>
-            <h3 class="h3">Hot lunch</h3>
-            <p class="muted small">A vegetarian thali cooked on campus, eaten with the class teacher.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c1)">
-            <span class="icon-tile"><i class="ti ti-pencil" aria-hidden="true"></i></span>
-            <time datetime="13:15">1:15<small>pm</small></time>
-            <h3 class="h3">Art, music or swim</h3>
-            <p class="muted small">Afternoons belong to the studios, the stage and the pool.</p>
-          </article>
-          <article class="pop-card time-card" style="--tile:var(--c2)">
-            <span class="icon-tile"><i class="ti ti-home" aria-hidden="true"></i></span>
-            <time datetime="14:45">2:45<small>pm</small></time>
-            <h3 class="h3">Home, or clubs</h3>
-            <p class="muted small">Buses leave at 2:55. Chess, robotics and football run until 4:15.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION: results and numbers (dark island) ===== -->
     <section class="section-lg results" id="results">
       <div class="wrap">
-        <div class="island dark">
-          <div class="results-grid">
-            <div>
-              <span class="label" data-prefix="/">Results and numbers</span>
-              <h2 class="h2" style="margin-top:0.75rem">Happy children do <span class="tone">rather well in exams</span></h2>
-              <p class="lead measure" style="margin-top:1rem">We do not select by ability at entry. These are the results of the 2026 leaving class. <span class="sample">Sample</span></p>
-              <div class="num-grid">
-                <div class="stat"><b>98%</b><span>First class in Grade 12 boards</span></div>
-                <div class="stat"><b>91%</b><span>Average score in Grade 10 boards</span></div>
-                <div class="stat"><b>46</b><span>University offers from outside India</span></div>
-                <div class="stat"><b>31</b><span>State and national medals in sport</span></div>
-              </div>
-            </div>
-            <div class="pop-card chart" data-reveal>
-              <div class="row" style="justify-content:space-between">
-                <b>Grade 12 class average</b>
-                <span class="sample">Sample</span>
-              </div>
-              <p class="small muted">Percentage, last five leaving classes</p>
-              <div class="bars" role="img" aria-label="Grade 12 class average: 2022 81 percent, 2023 83 percent, 2024 84 percent, 2025 86 percent, 2026 88 percent">
-                <div><b>81</b><i style="--h:62%"></i><span>2022</span></div>
-                <div><b>83</b><i style="--h:68%"></i><span>2023</span></div>
-                <div><b>84</b><i style="--h:72%"></i><span>2024</span></div>
-                <div><b>86</b><i style="--h:79%"></i><span>2025</span></div>
-                <div class="is-top"><b>88</b><i style="--h:88%"></i><span>2026</span></div>
-              </div>
-            </div>
+        <div class="island dark results-short">
+          <div>
+            <span class="label" data-prefix="/">Results and numbers</span>
+            <h2 class="h2 sec-title">Happy children do <span class="tone">rather well in exams</span></h2>
+            <a class="btn pop light" href="academics.html#results">See five years of results <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="num-grid">
+            <div class="stat"><b>98%</b><span>First class in Grade 12 boards <span class="sample">Sample</span></span></div>
+            <div class="stat"><b>91%</b><span>Average score in Grade 10 boards <span class="sample">Sample</span></span></div>
+            <div class="stat"><b>31</b><span>State and national medals in sport <span class="sample">Sample</span></span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION: faculty (pop-out portraits) ===== -->
-    <section class="section-lg" id="faculty" style="padding-top:0">
-      <div class="wrap">
-        <div class="center">
-          <span class="eyebrow">Faculty</span>
-          <h2 class="h2" style="margin-top:1rem">The grown-ups <span class="tone">in the room</span></h2>
-          <p class="lead measure" style="margin-top:1rem">142 teachers, most of whom have been here longer than five years. Meet four of them. <span class="sample">Sample</span></p>
-        </div>
-        <div class="faculty-grid">
-          <article class="teacher">
-            <div class="popout framed tone-warm" style="--shape:var(--s1)">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=500&amp;h=700&amp;crop=faces&amp;q=75" alt="Portrait of the principal" width="500" height="700" loading="lazy"
-                   onerror="this.onerror=null;this.src='https://i.pravatar.cc/500?img=47'">
-            </div>
-            <h3 class="h3">Dr. Meenal Kulkarni <span class="sample">Sample</span></h3>
-            <p class="role">Principal<br>24 years in schools</p>
-            <a class="link" href="#faculty" data-modal-open="#more" data-more="#bio-1">Read more</a>
-          </article>
-          <article class="teacher">
-            <div class="popout framed tone-warm" style="--shape:var(--s2); --shape-r:50% 50% 50% 50% / 30% 30% 50% 50%">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=500&amp;h=700&amp;crop=faces&amp;q=75" alt="Portrait of the head of senior school" width="500" height="700" loading="lazy"
-                   onerror="this.onerror=null;this.src='https://i.pravatar.cc/500?img=12'">
-            </div>
-            <h3 class="h3">Rohan Deshpande <span class="sample">Sample</span></h3>
-            <p class="role">Head of Senior School<br>Physics</p>
-            <a class="link" href="#faculty" data-modal-open="#more" data-more="#bio-2">Read more</a>
-          </article>
-          <article class="teacher">
-            <div class="popout framed tone-warm" style="--shape:var(--s3); --shape-r:8% 8% 50% 50%">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=500&amp;h=700&amp;crop=faces&amp;q=75" alt="Portrait of the head of primary" width="500" height="700" loading="lazy"
-                   onerror="this.onerror=null;this.src='https://i.pravatar.cc/500?img=32'">
-            </div>
-            <h3 class="h3">Sunita Iyer <span class="sample">Sample</span></h3>
-            <p class="role">Head of Primary<br>Early literacy</p>
-            <a class="link" href="#faculty" data-modal-open="#more" data-more="#bio-3">Read more</a>
-          </article>
-          <article class="teacher">
-            <div class="popout framed tone-warm" style="--shape:var(--s5); --shape-r:50% 8% 8% 50%">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=500&amp;h=700&amp;crop=faces&amp;q=75" alt="Portrait of the director of sport" width="500" height="700" loading="lazy"
-                   onerror="this.onerror=null;this.src='https://i.pravatar.cc/500?img=15'">
-            </div>
-            <h3 class="h3">Arvind Joshi <span class="sample">Sample</span></h3>
-            <p class="role">Director of Sport<br>Former state cricketer</p>
-            <a class="link" href="#faculty" data-modal-open="#more" data-more="#bio-4">Read more</a>
-          </article>
-        </div>
-      </div>
-      <template id="bio-1">
-        <span class="badge">Principal</span>
-        <h2>Dr. Meenal Kulkarni <span class="sample">Sample</span></h2>
-        <p class="muted">Meenal taught chemistry for twelve years before leading schools in Pune and Nashik. She joined Greenfield in 2019 and still teaches one Grade 9 class a week.</p>
-        <p class="muted">She meets every new family herself during the admissions conversation, so you will have her attention for half an hour before your child's first day.</p>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="bio-2">
-        <span class="badge">Head of Senior School</span>
-        <h2>Rohan Deshpande <span class="sample">Sample</span></h2>
-        <p class="muted">Rohan runs Grades 9 to 12 and teaches physics. He set up the university desk and the summer internship scheme with local engineering firms.</p>
-        <p class="muted">Ask him about stream choices at any open day. He would rather have that conversation early than late.</p>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="bio-3">
-        <span class="badge">Head of Primary</span>
-        <h2>Sunita Iyer <span class="sample">Sample</span></h2>
-        <p class="muted">Sunita has taught children to read for nineteen years. She leads Nursery to Grade 5 and designed the settling-in fortnight for our youngest pupils.</p>
-        <p class="muted">Her Friday story assembly is the loudest half hour of the week.</p>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-      <template id="bio-4">
-        <span class="badge">Director of Sport</span>
-        <h2>Arvind Joshi <span class="sample">Sample</span></h2>
-        <p class="muted">Arvind played cricket for Maharashtra before he started coaching. He looks after eleven sports, the pool and the house competitions.</p>
-        <p class="muted">His rule is that every pupil represents the school at something, at least once a year.</p>
-        <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      </template>
-    </section>
-
-    <!-- ===== SECTION: admissions steps with dates ===== -->
-    <section class="section-lg" id="admissions" style="padding-top:0">
+    <section class="section-lg flush-top" id="dates">
       <div class="wrap">
         <div class="split">
-          <div>
-            <span class="eyebrow">Admissions 2027-28</span>
-            <h2 class="h2" style="margin-top:1rem">Five steps, <span class="tone">no entrance exam</span></h2>
-          </div>
-          <p class="lead">Places are offered in the order complete applications arrive, with priority for siblings. All dates below are for the June 2027 intake. <span class="sample">Sample</span></p>
+          <div><span class="eyebrow">Admissions 2027-28</span><h2 class="h2 sec-title">Five steps, <span class="tone">no entrance exam</span></h2></div>
+          <p class="lead">Three dates worth writing down for the June 2027 intake. <span class="sample">Sample</span></p>
         </div>
         <ol class="adm-list">
-          <li class="is-now">
-            <div class="adm-date"><b>1</b><span>Nov 2026</span></div>
-            <div class="adm-body">
-              <span class="num">STEP 01</span>
-              <h3 class="h3">Send the short form</h3>
-              <p>Five fields, two minutes. We call you back within one working day.</p>
-              <span class="badge solid"><i class="ti ti-check" aria-hidden="true"></i> Open now</span>
-            </div>
-          </li>
-          <li>
-            <div class="adm-date"><b>Sat</b><span>Till 23 Jan</span></div>
-            <div class="adm-body">
-              <span class="num">STEP 02</span>
-              <h3 class="h3">Visit the campus</h3>
-              <p>Saturday tours at 9:30 and 11:00 with a senior teacher. Bring your child.</p>
-              <span class="badge">Every Saturday</span>
-            </div>
-          </li>
-          <li>
-            <div class="adm-date"><b>31</b><span>Jan 2027</span></div>
-            <div class="adm-body">
-              <span class="num">STEP 03</span>
-              <h3 class="h3">Complete the application</h3>
-              <p>Birth certificate, last report card and two photographs. Upload or hand in at the office.</p>
-              <span class="badge">Closing date</span>
-            </div>
-          </li>
-          <li>
-            <div class="adm-date"><b>8-19</b><span>Feb 2027</span></div>
-            <div class="adm-body">
-              <span class="num">STEP 04</span>
-              <h3 class="h3">Come in for a conversation</h3>
-              <p>Half an hour with the principal. Younger children play; older ones chat and read with us.</p>
-              <span class="badge">By appointment</span>
-            </div>
-          </li>
-          <li>
-            <div class="adm-date"><b>1</b><span>Mar 2027</span></div>
-            <div class="adm-body">
-              <span class="num">STEP 05</span>
-              <h3 class="h3">Offer and welcome</h3>
-              <p>Offers go out by email. Confirm by 15 March; term begins on Monday 7 June 2027.</p>
-              <span class="badge">Offers sent</span>
-            </div>
-          </li>
+          <li class="is-now"><div class="adm-date"><b>1</b><span>Nov 2026</span></div><div class="adm-body"><span class="num">STEP 01</span><h3 class="h3">Send the short form</h3><p>Five fields, two minutes. We call you back within one working day.</p><span class="badge solid"><i class="ti ti-check" aria-hidden="true"></i> Open now</span></div></li>
+          <li><div class="adm-date"><b>31</b><span>Jan 2027</span></div><div class="adm-body"><span class="num">STEP 03</span><h3 class="h3">Complete the application</h3><p>Birth certificate, last report card and two photographs.</p><span class="badge">Closing date</span></div></li>
+          <li><div class="adm-date"><b>1</b><span>Mar 2027</span></div><div class="adm-body"><span class="num">STEP 05</span><h3 class="h3">Offer and welcome</h3><p>Offers go out by email. Term begins on Monday 7 June 2027.</p><span class="badge">Offers sent</span></div></li>
         </ol>
         <div class="adm-foot">
-          <p><i class="ti ti-clock" aria-hidden="true"></i> Applications close on 31 January 2027.</p>
-          <div class="btn-row">
-            <a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="btn ghost" href="#apply" data-modal-open="#visit-form">Book a campus visit</a>
-          </div>
+          <p><i class="ti ti-receipt" aria-hidden="true"></i> Tuition from &#8377;32,000 a term <span class="sample">Sample</span>. No capitation fee.</p>
+          <div class="btn-row"><a class="btn pop" href="admissions.html">All steps and the form <i class="ti ti-arrow-right" aria-hidden="true"></i></a><a class="btn ghost" href="fees.html">See fees</a></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION: fees and scholarships ===== -->
-    <section class="section-lg fees" id="fees">
-      <div class="wrap">
-        <span class="label" data-prefix="/">Fees and scholarships</span>
-        <h2 class="h2" style="margin-top:0.75rem; max-width:18ch">Fees, with nothing tucked away</h2>
-        <div class="fees-grid">
-          <div>
-            <div class="pop-card table-card">
-              <div class="table-scroll" tabindex="0" aria-label="Fee table, scroll sideways">
-                <table class="fee-table">
-                  <caption>Fees for 2027-28, in rupees <span class="sample">Sample</span></caption>
-                  <thead>
-                    <tr><th scope="col">Stage</th><th scope="col">Tuition per term</th><th scope="col">Per year (3 terms)</th><th scope="col">One-time admission</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Pre-primary <small>Nursery to Senior KG</small></th><td class="amt">₹32,000</td><td class="amt">₹96,000</td><td>₹40,000</td></tr>
-                    <tr><th scope="row">Primary <small>Grades 1 to 5</small></th><td class="amt">₹38,000</td><td class="amt">₹1,14,000</td><td>₹40,000</td></tr>
-                    <tr><th scope="row">Middle <small>Grades 6 to 8</small></th><td class="amt">₹44,000</td><td class="amt">₹1,32,000</td><td>₹40,000</td></tr>
-                    <tr><th scope="row">Secondary <small>Grades 9 and 10</small></th><td class="amt">₹52,000</td><td class="amt">₹1,56,000</td><td>₹40,000</td></tr>
-                    <tr><th scope="row">Senior secondary <small>Grades 11 and 12</small></th><td class="amt">₹60,000</td><td class="amt">₹1,80,000</td><td>₹40,000</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <ul class="fee-extras">
-                <li><span>School bus, by distance (optional)</span><b>₹18,000 to ₹30,000 a year</b></li>
-                <li><span>Hot lunch (optional)</span><b>₹2,400 a month</b></li>
-                <li><span>Books and uniform</span><b>At cost, about ₹9,000</b></li>
-              </ul>
-            </div>
-            <p class="small muted only-mobile" style="margin-top:0.9rem"><i class="ti ti-arrow-right" aria-hidden="true"></i> Swipe the table to see every column.</p>
-          </div>
-          <div class="fee-side">
-            <aside class="sticker scholar-note" aria-labelledby="schol-note-title">
-              <span class="icon-tile"><i class="ti ti-award" aria-hidden="true"></i></span>
-              <h3 class="h3" id="schol-note-title">Scholarships and fee support</h3>
-              <ul class="checks small">
-                <li><i class="ti ti-check" aria-hidden="true"></i> Merit awards of up to 50% of tuition from Grade 6 <span class="sample">Sample</span></li>
-                <li><i class="ti ti-check" aria-hidden="true"></i> 10% off tuition for a second child</li>
-                <li><i class="ti ti-check" aria-hidden="true"></i> Means-tested bursaries, decided in confidence</li>
-              </ul>
-              <a class="link" href="#fees" data-modal-open="#scholarships">Read more about scholarships</a>
-            </aside>
-            <p class="small"><i class="ti ti-receipt" aria-hidden="true"></i> Tuition is billed in June, October and January. There is no capitation fee, donation or building fund.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION: parent stories ===== -->
-    <section class="section-lg stories" id="stories">
+    <section class="section-lg stories tinted" id="stories">
       <div class="wrap stories-grid">
         <div>
           <div class="quote-mark" aria-hidden="true">&ldquo;</div>
-          <h2 class="h2" style="margin-top:1rem">What parents tell their friends</h2>
-          <p class="small" style="margin-top:1rem; font-weight:700"><span class="stars" aria-label="4.8 out of 5">★★★★★</span> 4.8 average from 640 reviews <span class="sample">Sample</span></p>
-          <div class="rail-ctrl" style="margin-top:1.5rem">
-            <button class="icon-btn" type="button" data-rail-prev="#story-rail" aria-label="Previous story"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-            <button class="icon-btn" type="button" data-rail-next="#story-rail" aria-label="Next story"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-          </div>
+          <h2 class="h2 sec-title">What parents tell their friends</h2>
+          <p class="small rating"><span class="stars" aria-label="4.8 out of 5">★★★★★</span> 4.8 average from 640 reviews <span class="sample">Sample</span></p>
+          <div class="rail-ctrl" style="margin-top:1.5rem"><button class="icon-btn" type="button" data-rail-prev="#story-rail" aria-label="Previous story"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><button class="icon-btn" type="button" data-rail-next="#story-rail" aria-label="Next story"><i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
         </div>
-        <div class="rail" id="story-rail" tabindex="0" aria-label="Parent stories, scroll sideways">
-          <article class="pop-card story">
-            <div class="stack" style="--gap:0.75rem">
-              <span class="stars" aria-label="5 out of 5">★★★★★</span>
-              <blockquote>Our daughter cried on day one and cried again in March when term ended. Her teacher wrote to us every single Friday in between.</blockquote>
-            </div>
-            <div class="row who">
-              <span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=5'"></span>
-              <span><b>Priya Nair <span class="sample">Sample</span></b><span class="role">Parent, Senior KG</span></span>
-            </div>
-          </article>
-          <article class="pop-card story">
-            <div class="stack" style="--gap:0.75rem">
-              <span class="stars" aria-label="5 out of 5">★★★★★</span>
-              <blockquote>Two children, nine years between them here. The older one is now at engineering college and still visits his physics teacher.</blockquote>
-            </div>
-            <div class="row who">
-              <span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=11'"></span>
-              <span><b>Amit Shah <span class="sample">Sample</span></b><span class="role">Parent, Grade 8 and alumnus</span></span>
-            </div>
-          </article>
-          <article class="pop-card story">
-            <div class="stack" style="--gap:0.75rem">
-              <span class="stars" aria-label="5 out of 5">★★★★★</span>
-              <blockquote>We moved from Mumbai mid-year. The school found our son a buddy, a bus seat and a place in the football squad within a week.</blockquote>
-            </div>
-            <div class="row who">
-              <span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=9'"></span>
-              <span><b>Farah Khan <span class="sample">Sample</span></b><span class="role">Parent, Grade 5</span></span>
-            </div>
-          </article>
-          <article class="pop-card story">
-            <div class="stack" style="--gap:0.75rem">
-              <span class="stars" aria-label="4 out of 5">★★★★☆</span>
-              <blockquote>The fee sheet was the only one we saw without surprises. The Grade 10 mentor system is the reason our daughter stayed calm.</blockquote>
-            </div>
-            <div class="row who">
-              <span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=13'"></span>
-              <span><b>Vikram Patil <span class="sample">Sample</span></b><span class="role">Parent, Grade 10</span></span>
-            </div>
-          </article>
-        </div>
+        <div class="rail" id="story-rail" tabindex="0" aria-label="Parent stories, scroll sideways"><article class="pop-card story">
+            <div class="stack" style="--gap:0.75rem"><span class="stars" aria-label="5 out of 5">★★★★★</span><blockquote>Our daughter cried on day one and cried again in March when term ended. Her teacher wrote to us every single Friday in between.</blockquote></div>
+            <div class="row who"><span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=5'"></span>
+            <span><b>Priya Nair <span class="sample">Sample</span></b><span class="role">Parent, Senior KG</span></span></div>
+          </article><article class="pop-card story">
+            <div class="stack" style="--gap:0.75rem"><span class="stars" aria-label="5 out of 5">★★★★★</span><blockquote>Two children, nine years between them here. The older one is now at engineering college and still visits his physics teacher.</blockquote></div>
+            <div class="row who"><span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=11'"></span>
+            <span><b>Amit Shah <span class="sample">Sample</span></b><span class="role">Parent, Grade 8 and alumnus</span></span></div>
+          </article><article class="pop-card story">
+            <div class="stack" style="--gap:0.75rem"><span class="stars" aria-label="5 out of 5">★★★★★</span><blockquote>We moved from Mumbai mid-year. The school found our son a buddy, a bus seat and a place in the football squad within a week.</blockquote></div>
+            <div class="row who"><span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=9'"></span>
+            <span><b>Farah Khan <span class="sample">Sample</span></b><span class="role">Parent, Grade 5</span></span></div>
+          </article><article class="pop-card story">
+            <div class="stack" style="--gap:0.75rem"><span class="stars" aria-label="4 out of 5">★★★★☆</span><blockquote>The fee sheet was the only one we saw without surprises. The Grade 10 mentor system is the reason our daughter stayed calm.</blockquote></div>
+            <div class="row who"><span class="tone-warm av"><img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="" width="44" height="44" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=13'"></span>
+            <span><b>Vikram Patil <span class="sample">Sample</span></b><span class="role">Parent, Grade 10</span></span></div>
+          </article></div>
       </div>
     </section>
-
-    <!-- ===== SECTION: news and events ===== -->
-    <section class="section-lg news" id="news" style="padding-top:0">
+    <section class="section-lg" id="news-peek">
       <div class="wrap">
-        <div class="island">
-          <div class="row" style="justify-content:space-between; align-items:flex-end">
-            <div>
-              <span class="eyebrow">News and events</span>
-              <h2 class="h2" style="margin-top:1rem">Fresh from the corridors</h2>
-            </div>
-            <span class="sample">Sample posts</span>
-          </div>
-          <div class="news-grid">
-            <!-- TODO: point each news link at its real article page -->
-            <article class="post-lead">
-              <a href="#news" aria-label="Read: 4,200 books swapped at the Greenfield book fair">
-                <figure class="media tone-warm zoom">
-                  <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&amp;fit=crop&amp;w=1200&amp;h=750&amp;q=75" alt="Stack of colourful books" width="1200" height="750" loading="lazy"
-                       onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-news-1/1200/750'">
-                </figure>
-              </a>
-              <div class="row" style="margin-top:1.1rem; --gap:0.75rem"><span class="chip">Book week</span><span class="post-meta">28 NOV 2026 · 3 MIN READ</span></div>
-              <h3><a href="#news">4,200 books swapped in five days at the Greenfield book fair</a></h3>
-              <p class="muted" style="margin-top:0.6rem">Pupils ran every stall themselves, and the Grade 5 poets sold out their first printed collection by Wednesday.</p>
-            </article>
-            <div class="news-side">
-              <article class="post-mini">
-                <figure class="media tone-warm">
-                  <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&amp;fit=crop&amp;w=300&amp;h=300&amp;q=75" alt="Sprinter in the starting blocks" width="300" height="300" loading="lazy"
-                       onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-news-2/300/300'">
-                </figure>
-                <div><span class="post-meta">21 NOV 2026 · SPORT</span><h3><a href="#news">Seven golds at the district athletics meet</a></h3></div>
-              </article>
-              <article class="post-mini">
-                <figure class="media tone-warm">
-                  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=300&amp;h=300&amp;q=75" alt="Audience in a hall" width="300" height="300" loading="lazy"
-                       onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-news-3/300/300'">
-                </figure>
-                <div><span class="post-meta">14 NOV 2026 · SENIORS</span><h3><a href="#news">Grade 11 hosts its first inter-school debate</a></h3></div>
-              </article>
-              <div>
-                <h3 class="label" style="margin-bottom:0.9rem">Coming up</h3>
-                <ul class="events">
-                  <li><div class="adm-date"><b>19</b><span>Dec</span></div><p>Winter carnival<small>4:00 pm, main field. Families welcome.</small></p></li>
-                  <li><div class="adm-date"><b>9</b><span>Jan</span></div><p>Admissions open day<small>9:30 am, tours every half hour.</small></p></li>
-                  <li><div class="adm-date"><b>6</b><span>Feb</span></div><p>Annual sports day<small>8:00 am, athletics track.</small></p></li>
-                </ul>
-              </div>
-            </div>
+        <div class="row head-row"><div><span class="eyebrow">News and events</span><h2 class="h2 sec-title">Fresh from the corridors</h2></div><a class="btn ghost" href="news.html">All news and dates <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="news-grid">
+          <article class="post-lead">
+            <a href="news.html#post-books" aria-label="Read: 4,200 books swapped at the book fair"><figure class="media tone-warm zoom"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&amp;fit=crop&amp;w=1200&amp;h=750&amp;q=75" alt="Stack of colourful books" width="1200" height="750" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/school-news-1/1200/750'"></figure></a>
+            <div class="row post-tags"><span class="chip">Book week</span><span class="post-meta">28 NOV 2026</span> <span class="sample">Sample</span></div>
+            <h3><a href="news.html#post-books">4,200 books swapped in five days at the Greenfield book fair</a></h3>
+          </article>
+          <div class="news-side">
+            <h3 class="label">Coming up <span class="sample">Sample</span></h3>
+            <ul class="events big">
+              <li><div class="adm-date"><b>19</b><span>Dec</span></div><p>Winter carnival<small>4:00 pm, main field. Families welcome.</small></p></li>
+              <li><div class="adm-date"><b>9</b><span>Jan</span></div><p>Admissions open day<small>9:30 am, tours every half hour.</small></p></li>
+              <li><div class="adm-date"><b>6</b><span>Feb</span></div><p>Annual sports day<small>8:00 am, athletics track.</small></p></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION: FAQ ===== -->
-    <section class="section-lg" id="faq" style="padding-top:0">
-      <div class="wrap">
-        <div class="center">
-          <span class="eyebrow">FAQ</span>
-          <h2 class="h2" style="margin-top:1rem">Questions parents <span class="tone">ask first</span></h2>
-        </div>
-        <div class="faq boxed faq-cols">
-          <div>
-            <details open>
-              <summary>How old must my child be for Nursery?</summary>
-              <p>Three years old by 31 May of the joining year. For Grade 1 the age is six by the same date, in line with the national guidance.</p>
-            </details>
-            <details>
-              <summary>Is there an entrance test?</summary>
-              <p>No. Up to Grade 8 there is a friendly conversation and some play or reading with a teacher. Grade 9 and Grade 11 applicants share their last report card as well.</p>
-            </details>
-            <details>
-              <summary>Which board do you follow?</summary>
-              <p>CBSE from Grade 1 to Grade 12. Pre-primary follows our own play-based programme that leads into it.</p>
-            </details>
-            <details>
-              <summary>Can we join in the middle of the year?</summary>
-              <p>Yes, when a class has space. Families relocating to Pune are welcome to apply at any time; send the short form and we will tell you the same week.</p>
-            </details>
-          </div>
-          <div>
-            <details>
-              <summary>Where do the school buses go?</summary>
-              <p>Routes cover Baner, Aundh, Balewadi, Pashan, Wakad, Hinjawadi and Kothrud. Every bus has GPS, a camera and a staff attendant.</p>
-            </details>
-            <details>
-              <summary>What do pupils eat?</summary>
-              <p>A vegetarian snack and hot lunch are cooked on campus each day. The lunch plan is optional and the menu is sent home monthly. The kitchen is nut-aware.</p>
-            </details>
-            <details>
-              <summary>How do scholarships work?</summary>
-              <p>Merit awards are decided on the Grade 5 report and a short assessment in February. Bursaries are means-tested and handled in confidence by the bursar.</p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SECTION: visit or apply CTA (accent island) ===== -->
-    <section class="section-lg cta" id="apply" data-bar-hide style="padding-top:0">
+    <section class="section-lg cta" data-bar-hide aria-label="Next step">
       <div class="wrap">
         <div class="island accent center">
           <span class="float" style="--x:6%;--y:14%" aria-hidden="true">&#9999;&#65039;</span>
@@ -1827,12 +289,9 @@ body:has(.action-bar) { padding-bottom: 0; }
           <span class="float" style="--x:10%;--y:72%;--d:0.6s" aria-hidden="true">&#128218;</span>
           <span class="float" style="--x:88%;--y:70%;--d:1.8s" aria-hidden="true">&#9917;</span>
           <span class="eyebrow">Admissions 2027-28 are open</span>
-          <h2 class="h1" style="margin-top:1.25rem; max-width:14ch">Come and see a school day for yourself</h2>
-          <p class="lead measure" style="margin-top:1.25rem">Tours run every Saturday morning. Applications for June 2027 close on 31 January.</p>
-          <div class="btn-row">
-            <a class="btn pop" href="tel:+912055500142" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="btn ghost" href="mailto:admissions@greenfieldpune.example" data-modal-open="#visit-form"><i class="ti ti-calendar-event" aria-hidden="true"></i> Book a campus visit</a>
-          </div>
+          <h2 class="h2 cta-title">Come and see a school day for yourself</h2>
+          <p class="lead measure">Tours run every Saturday morning. Applications for June 2027 close on 31 January.</p>
+          <div class="btn-row"><a class="btn pop" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a class="btn ghost" href="contact.html#visit" data-modal-open="#visit-form"><i class="ti ti-calendar-event" aria-hidden="true"></i> Book a campus visit</a></div>
           <div class="row cta-contact">
             <a href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i> 020 5550 0142</a>
             <a href="mailto:admissions@greenfieldpune.example"><i class="ti ti-mail" aria-hidden="true"></i> admissions@greenfieldpune.example</a>
@@ -1840,399 +299,170 @@ body:has(.action-bar) { padding-bottom: 0; }
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ===== SECTION: footer ===== -->
-  <footer class="site-foot on-dark" id="footer">
+  <footer class="site-foot" id="campus-map">
     <div class="wrap">
-      <div class="foot-top">
+      <div class="map-head">
         <div>
-          <h2 class="h2">Stay in the loop</h2>
-          <p class="muted" style="margin-top:0.5rem">One email a month: dates, open days and news from the classrooms.</p>
+          <span class="map-tag"><i class="ti ti-map-2" aria-hidden="true"></i> Campus map</span>
+          <h2 class="map-title">Find your way <span>around</span></h2>
+          <p>Eight stops, one friendly campus. Tap a block to walk there.</p>
         </div>
-        <form class="subscribe" data-form novalidate>
-          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
-          <button class="btn" type="submit">Subscribe</button>
-        </form>
-      </div>
-      <div class="foot-grid">
-        <div>
-          <a class="brand-logo" href="#main" aria-label="Greenfield Public School, back to top">
-            <span class="logo-mark" aria-hidden="true"><i class="ti ti-school"></i></span>
-            <span><b class="logo">Greenfield</b><small>Public School, Pune</small></span>
-          </a>
-          <p class="muted small" style="margin-top:1rem; max-width:22rem">A CBSE day school for Nursery to Grade 12 in Baner, Pune. Teaching curious children since 1998.</p>
-          <div class="foot-contact">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Baner+Road+Pune+411045" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Survey No. 14, Baner Road, Baner, Pune 411045 <i class="ti ti-external-link" aria-hidden="true"></i></span></a>
-            <a href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i><span>020 5550 0142</span></a>
-            <a href="mailto:admissions@greenfieldpune.example"><i class="ti ti-mail" aria-hidden="true"></i><span>admissions@greenfieldpune.example</span></a>
-            <span style="display:grid; grid-template-columns:1.5rem minmax(0,1fr); gap:0.4rem"><i class="ti ti-clock" aria-hidden="true"></i><span>Office: Mon to Sat, 8:00 am to 4:00 pm</span></span>
-          </div>
-        </div>
-        <nav aria-label="School">
-          <h3>School</h3>
-          <div class="foot-links"><a href="#programmes">Programmes</a><a href="#why">Why Greenfield</a><a href="#campus">Campus</a><a href="#faculty">Faculty</a><a href="#results">Results</a></div>
-        </nav>
-        <nav aria-label="Admissions">
-          <h3>Admissions</h3>
-          <div class="foot-links"><a href="#admissions">Steps and dates</a><a href="#fees">Fees and scholarships</a><a href="#apply" data-modal-open="#visit-form">Book a campus visit</a><a href="#apply" data-modal-open="#apply-form">Apply for admission</a><a href="#faq">FAQ</a></div>
-        </nav>
-        <div>
-          <h3>Parents</h3>
-          <div class="foot-links"><a href="#day">A day at school</a><a href="#stories">Parent stories</a><a href="#news">News and events</a></div>
-          <div class="socials">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
-          </div>
+        <div class="map-stickers">
+          <a class="sticker st-apply" href="admissions.html#application" data-modal-open="#apply-form"><b>Admissions open</b><span>2027-28, closes 31 Jan</span></a>
+          <a class="sticker st-visit" href="contact.html#visit" data-modal-open="#visit-form"><b>Saturday tours</b><span>9:30 and 11:00 am</span></a>
+          <span class="compass" aria-hidden="true"><b>N</b><i class="ti ti-navigation" aria-hidden="true"></i></span>
         </div>
       </div>
+
+      <nav class="map" aria-label="Campus map: all pages">
+        <a class="tile t-gate" href="index.html" aria-current="page"><span class="here"><i class="ti ti-map-pin" aria-hidden="true"></i> You are here</span><span class="tile-place">Main gate</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-door-enter" aria-hidden="true"></i></span><span class="tile-name">Home</span><span class="tile-note">Start the tour here</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-acad" href="academics.html"><span class="tile-place">Classroom block</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-book" aria-hidden="true"></i></span><span class="tile-name">Academics</span><span class="tile-note">Five stages, Nursery to Grade 12, and a day at school</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-field" href="campus.html"><span class="tile-place">Fields and pool</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-ball-football" aria-hidden="true"></i></span><span class="tile-name">Campus</span><span class="tile-note">Library, labs, studios, pitches and the lunch hall</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-staff" href="about.html"><span class="tile-place">Staff room</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-users" aria-hidden="true"></i></span><span class="tile-name">About</span><span class="tile-note">Our story and people</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-desk" href="admissions.html"><span class="tile-place">Admissions desk</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-clipboard-check" aria-hidden="true"></i></span><span class="tile-name">Admissions</span><span class="tile-note">Dates and the form</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-fees" href="fees.html"><span class="tile-place">Fee counter</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-receipt" aria-hidden="true"></i></span><span class="tile-name">Fees</span><span class="tile-note">Table and estimator</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a><a class="tile t-board" href="news.html"><span class="tile-place">Notice board</span><span class="tile-icon" aria-hidden="true"><i class="ti ti-pin" aria-hidden="true"></i></span><span class="tile-name">News</span><span class="tile-note">Stories and term dates</span><span class="tile-go" aria-hidden="true"><i class="ti ti-arrow-up-right" aria-hidden="true"></i></span></a>
+        <div class="tile t-office">
+          <span class="tile-place">Front office</span>
+          <a class="tile-name" href="contact.html">Contact <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+          <ul class="office-list">
+            <li><a href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i><span>020 5550 0142</span></a></li>
+            <li><a href="mailto:admissions@greenfieldpune.example"><i class="ti ti-mail" aria-hidden="true"></i><span>admissions@greenfieldpune.example</span></a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Baner+Road+Pune+411045" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Survey No. 14, Baner Road, Baner, Pune 411045 <i class="ti ti-external-link" aria-hidden="true"></i></span></a></li>
+            <li><span class="office-hours"><i class="ti ti-clock" aria-hidden="true"></i><span>Office: Mon to Sat, 8:00 am to 4:00 pm</span></span></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="bells">
+        <div class="bells-head">
+          <span class="bells-icon" aria-hidden="true"><i class="ti ti-bell-ringing" aria-hidden="true"></i></span>
+          <div><h3>Bell times</h3><p data-next-bell>Monday to Friday</p></div>
+        </div>
+        <ol><li data-bell="07:45" data-name="Gate opens"><time datetime="07:45">7:45</time><span>Gate opens</span></li><li data-bell="08:00" data-name="First bell"><time datetime="08:00">8:00</time><span>First bell</span></li><li data-bell="10:20" data-name="Snack and field"><time datetime="10:20">10:20</time><span>Snack and field</span></li><li data-bell="12:30" data-name="Hot lunch"><time datetime="12:30">12:30</time><span>Hot lunch</span></li><li data-bell="14:45" data-name="Home bell"><time datetime="14:45">2:45</time><span>Home bell</span></li><li data-bell="16:15" data-name="Clubs end"><time datetime="16:15">4:15</time><span>Clubs end</span></li></ol>
+      </div>
+
+      <div class="foot-cards">
+        <div class="foot-news">
+          <div><h3>Notes for home</h3><p>One email a month: dates, open days and news from the classrooms.</p></div>
+          <form class="subscribe" data-form novalidate method="post">
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="socials">
+          <a class="s1" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+          <a class="s2" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+          <a class="s3" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
       <div class="foot-bottom">
-        <span>&copy; <span data-year>2026</span> Greenfield Public School. Template content: names, numbers and reviews marked "Sample" are placeholders.</span>
-        <span class="row" style="--gap:1.25rem"><a href="#footer">Privacy</a><a href="#footer">Terms</a></span>
+        <span>&copy; <span data-year>2026</span> Greenfield Public School, CBSE, Nursery to Grade 12. Names, numbers and reviews marked "Sample" are placeholders.</span>
+        <span class="row foot-legal">
+          <a href="contact.html#privacy-note" data-modal-open="#privacy-modal">Privacy</a>
+          <a href="contact.html#terms-note" data-modal-open="#terms-modal">Terms</a>
+        </span>
       </div>
     </div>
   </footer>
 
-  <!-- ===== POP-UP: sticky action bar (phones) ===== -->
+
   <div class="action-bar" data-action-bar>
     <a class="btn ghost icon-only" href="tel:+912055500142" aria-label="Call the admissions office"><i class="ti ti-phone" aria-hidden="true"></i></a>
-    <a class="btn pop" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
+    <a class="btn pop" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission</a>
   </div>
   <button class="to-top" type="button" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
 
-  <!-- ===== POP-UP: action form (primary action) ===== -->
-  <dialog class="modal" id="apply-form" aria-labelledby="apply-title">
+  <dialog class="modal" id="apply-form" aria-labelledby="apply-title" style="--modal-w:560px">
     <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-body stack" style="--gap:1rem">
       <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Admissions 2027-28, closes 31 January</span>
       <h2 id="apply-title">Apply for admission</h2>
-      <p class="muted small">Takes two minutes. The admissions office calls you back within one working day.</p>
-      <form class="form" data-form novalidate>
+      <p class="muted small">Takes two minutes. The admissions office calls you back within one working day. <a class="inline-link" href="admissions.html#application">Prefer the full form?</a></p>
+      <form class="form" data-form novalidate method="post">
         <div class="form-row">
-          <div class="field">
-            <label for="a-parent">Parent's name</label>
-            <input id="a-parent" name="parent_name" autocomplete="name" required>
-            <span class="error">Please enter your name.</span>
-          </div>
-          <div class="field">
-            <label for="a-phone">Phone</label>
-            <input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxx xxxxx" required>
-            <span class="error">Please enter a phone number.</span>
-          </div>
+          <div class="field"><label for="a-parent">Parent's name</label><input id="a-parent" name="parent_name" autocomplete="name" required><span class="error">Please enter your name.</span></div>
+          <div class="field"><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxx xxxxx" required><span class="error">Please enter a phone number.</span></div>
         </div>
         <div class="form-row">
-          <div class="field">
-            <label for="a-child">Child's name</label>
-            <input id="a-child" name="child_name" autocomplete="off" required>
-            <span class="error">Please enter your child's name.</span>
-          </div>
-          <div class="field">
-            <label for="a-grade">Grade applying for</label>
-            <select id="a-grade" name="grade" required>
-              <option value="">Choose a grade</option>
-              <option>Nursery</option>
-              <option>Junior KG</option>
-              <option>Senior KG</option>
-              <option>Grade 1</option>
-              <option>Grade 2</option>
-              <option>Grade 3</option>
-              <option>Grade 4</option>
-              <option>Grade 5</option>
-              <option>Grade 6</option>
-              <option>Grade 7</option>
-              <option>Grade 8</option>
-              <option>Grade 9</option>
-              <option>Grade 11 Science</option>
-              <option>Grade 11 Commerce</option>
-              <option>Grade 11 Humanities</option>
-            </select>
-            <span class="error">Please choose a grade.</span>
-          </div>
+          <div class="field"><label for="a-child">Child's name</label><input id="a-child" name="child_name" autocomplete="off" required><span class="error">Please enter your child's name.</span></div>
+          <div class="field"><label for="a-grade">Grade applying for</label><select id="a-grade" name="grade" required ><option value="">Choose a grade</option><option>Nursery</option><option>Junior KG</option><option>Senior KG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 11 Science</option><option>Grade 11 Commerce</option><option>Grade 11 Humanities</option></select><span class="error">Please choose a grade.</span></div>
         </div>
-        <div class="field">
-          <span class="field-label" id="a-heard">How did you hear about us?</span>
-          <div class="choices" role="radiogroup" aria-labelledby="a-heard">
-            <label><input type="radio" name="heard" value="friend" checked><span>Friend or family</span></label>
-            <label><input type="radio" name="heard" value="search"><span>Google</span></label>
-            <label><input type="radio" name="heard" value="social"><span>Social media</span></label>
-            <label><input type="radio" name="heard" value="newspaper"><span>Newspaper</span></label>
-            <label><input type="radio" name="heard" value="nearby"><span>We live nearby</span></label>
-          </div>
-        </div>
+        <div class="field"><span class="field-label" id="a-heard">How did you hear about us?</span><div class="choices" role="radiogroup" aria-labelledby="a-heard"><label><input type="radio" name="heard" value="friend" checked><span>Friend or family</span></label><label><input type="radio" name="heard" value="search"><span>Google</span></label><label><input type="radio" name="heard" value="social"><span>Social media</span></label><label><input type="radio" name="heard" value="newspaper"><span>Newspaper</span></label><label><input type="radio" name="heard" value="nearby"><span>We live nearby</span></label></div></div>
+        <div class="field"><label class="check"><input type="checkbox" name="scholarship"><span>Send me the scholarship form too</span></label></div>
         <button class="btn pop block" type="submit">Apply for admission <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
         <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay with the admissions office. No spam.</p>
       </form>
-      <div class="empty" data-form-done hidden>
-        <i class="ti ti-circle-check" style="color:var(--brand)" aria-hidden="true"></i>
-        <h2>Application received</h2>
-        <p>We will call you on the number you gave within one working day to arrange a visit.</p>
-        <button class="btn ghost" type="button" data-modal-close>Close</button>
-      </div>
+      <div class="empty" data-form-done hidden><i class="ti ti-circle-check" aria-hidden="true"></i><h2 class="h3">Application received</h2><p>We will call you on the number you gave within one working day to arrange a visit.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
     </div>
   </dialog>
 
-  <!-- ===== POP-UP: campus visit form (secondary action) ===== -->
   <dialog class="modal" id="visit-form" aria-labelledby="visit-title">
     <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-body stack" style="--gap:1rem">
       <span class="badge"><i class="ti ti-map-pin" aria-hidden="true"></i> Saturday tours, about 45 minutes</span>
       <h2 id="visit-title">Book a campus visit</h2>
       <p class="muted small">Walk the campus with a senior teacher. Children are very welcome.</p>
-      <form class="form" data-form novalidate>
-        <div class="field">
-          <label for="v-name">Your name</label>
-          <input id="v-name" name="name" autocomplete="name" required>
-          <span class="error">Please enter your name.</span>
-        </div>
+      <form class="form" data-form novalidate method="post">
+        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" required><span class="error">Please enter your name.</span></div>
         <div class="form-row">
-          <div class="field">
-            <label for="v-phone">Phone</label>
-            <input id="v-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-            <span class="error">Please enter a phone number.</span>
-          </div>
-          <div class="field">
-            <label for="v-date">Preferred Saturday</label>
-            <input id="v-date" name="date" type="date" required>
-            <span class="error">Please pick a date.</span>
-          </div>
+          <div class="field"><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="error">Please enter a phone number.</span></div>
+          <div class="field"><label for="v-date">Preferred Saturday</label><input id="v-date" name="date" type="date" min="2026-12-12" data-saturdays data-placeholder="Pick a Saturday" required><span class="error">Please pick a Saturday.</span></div>
         </div>
-        <div class="field">
-          <span class="field-label" id="v-slot">Tour time</span>
-          <div class="choices" role="radiogroup" aria-labelledby="v-slot">
-            <label><input type="radio" name="slot" value="0930" checked><span>9:30 am</span></label>
-            <label><input type="radio" name="slot" value="1100"><span>11:00 am</span></label>
-          </div>
-        </div>
+        <div class="field"><span class="field-label" id="v-slot">Tour time</span><div class="choices" role="radiogroup" aria-labelledby="v-slot"><label><input type="radio" name="slot" value="0930" checked><span>9:30 am</span></label><label><input type="radio" name="slot" value="1100"><span>11:00 am</span></label></div></div>
         <button class="btn pop block" type="submit">Book a campus visit <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
         <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> We only use your number to confirm the tour.</p>
       </form>
-      <div class="empty" data-form-done hidden>
-        <i class="ti ti-circle-check" style="color:var(--brand)" aria-hidden="true"></i>
-        <h2>Visit requested</h2>
-        <p>We will confirm your tour time by phone within one working day.</p>
-        <button class="btn ghost" type="button" data-modal-close>Close</button>
-      </div>
+      <div class="empty" data-form-done hidden><i class="ti ti-circle-check" aria-hidden="true"></i><h2 class="h3">Visit requested</h2><p>We will confirm your tour time by phone within one working day.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
     </div>
   </dialog>
 
-  <!-- ===== POP-UP: shared read-more modal (filled from the <template> elements) ===== -->
   <dialog class="modal" id="more" aria-label="More details" style="--modal-w:560px">
     <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-body stack" style="--gap:1rem" data-more-body></div>
   </dialog>
 
-  <!-- ===== POP-UP: scholarships read-more ===== -->
   <dialog class="modal" id="scholarships" aria-labelledby="schol-title" style="--modal-w:560px">
     <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
     <div class="modal-body stack" style="--gap:1rem">
       <span class="badge"><i class="ti ti-award" aria-hidden="true"></i> Apply by 31 January 2027</span>
       <h2 id="schol-title">Scholarships and fee support <span class="sample">Sample</span></h2>
-      <p class="muted">About one pupil in eight receives some help with fees. Tick the scholarship box when we call you back and we will send the right form.</p>
+      <p class="muted">About one pupil in eight receives some help with fees. Tick the scholarship box on the form and we will send the right paperwork.</p>
       <ul class="checks">
         <li><i class="ti ti-check" aria-hidden="true"></i> <span><b>Merit awards.</b> 25% to 50% of tuition for pupils joining Grades 6, 9 and 11, based on the last report and a short assessment in February.</span></li>
         <li><i class="ti ti-check" aria-hidden="true"></i> <span><b>Sport and arts awards.</b> 20% of tuition for state-level players and performers.</span></li>
         <li><i class="ti ti-check" aria-hidden="true"></i> <span><b>Sibling discount.</b> 10% off tuition for a second child, 15% for a third.</span></li>
         <li><i class="ti ti-check" aria-hidden="true"></i> <span><b>Bursaries.</b> Means-tested, reviewed each year, and decided in confidence by the bursar.</span></li>
       </ul>
-      <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
+      <a class="btn pop block" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission</a>
     </div>
   </dialog>
 
-  <!-- ===== POP-UP: mobile menu drawer ===== -->
+  <dialog class="modal" id="privacy-modal" aria-labelledby="privacy-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem"><span class="badge"><i class="ti ti-lock" aria-hidden="true"></i> Legal</span><h2 id="privacy-title">Privacy</h2><p class="muted">We collect only what the admissions office needs to reply to you: names, a phone number or email, and your child's date of birth and grade.</p>
+        <p class="muted">Details are used for admissions and visits, are not sold, and are deleted one year after an application closes. Ask the office at any time to see or remove them. <span class="sample">Sample policy</span></p></div>
+  </dialog>
+
+  <dialog class="modal" id="terms-modal" aria-labelledby="terms-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem"><span class="badge"><i class="ti ti-file-text" aria-hidden="true"></i> Legal</span><h2 id="terms-title">Terms</h2><p class="muted">Dates, fees and seat numbers on this website are a guide. The signed offer letter and the fee schedule sent with it are the terms that apply.</p>
+        <p class="muted">Submitting a form does not reserve a place. A seat is held once the offer is accepted and the admission fee is paid. <span class="sample">Sample terms</span></p></div>
+  </dialog>
+
   <dialog class="drawer" id="menu" aria-label="Menu">
     <div class="drawer-body">
       <div class="row" style="justify-content:space-between">
-        <span class="brand-logo"><span class="logo-mark" aria-hidden="true"><i class="ti ti-school"></i></span><b class="logo">Greenfield</b></span>
+        <span class="brand-logo"><span class="logo-mark" aria-hidden="true"><i class="ti ti-school" aria-hidden="true"></i></span><b class="logo">Greenfield</b></span>
         <button class="nav-toggle" type="button" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
       </div>
-      <nav class="drawer-links" aria-label="Mobile">
-        <a href="#programmes" data-modal-close>Programmes <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#why" data-modal-close>Why Greenfield <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#campus" data-modal-close>Campus <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#admissions" data-modal-close>Admissions <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#fees" data-modal-close>Fees <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#news" data-modal-close>News <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a href="#faq" data-modal-close>FAQ <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      </nav>
-      <a class="btn pop block" href="#apply" data-modal-open="#apply-form">Apply for admission</a>
-      <a class="btn ghost block" href="#apply" data-modal-open="#visit-form">Book a campus visit</a>
-      <p class="small muted" style="margin-top:1rem"><a href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i> 020 5550 0142</a></p>
+      <nav class="drawer-links" aria-label="Mobile"><a href="index.html">Home <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="about.html">About <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="academics.html">Academics <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="campus.html">Campus <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="admissions.html">Admissions <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="fees.html">Fees <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="news.html">News <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="contact.html">Contact <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a></nav>
+      <a class="btn pop block" href="admissions.html#application" data-modal-open="#apply-form">Apply for admission</a>
+      <a class="btn ghost block" href="contact.html#visit" data-modal-open="#visit-form">Book a campus visit</a>
+      <p class="small muted drawer-phone"><a href="tel:+912055500142"><i class="ti ti-phone" aria-hidden="true"></i> 020 5550 0142</a></p>
     </div>
   </dialog>
 
-  <!-- ===== SCRIPTS: components.md section 11 (full, unchanged), then page extras ===== -->
-<div class="toast-zone" aria-live="polite"></div>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  <div class="toast-zone" aria-live="polite"></div>
 
-  // --- Modals and drawer (native <dialog>) ---
-  const selectTab = (root, name) => {
-    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
-    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
-  };
-  document.addEventListener('click', (e) => {
-    const opener = e.target.closest('[data-modal-open]');
-    if (opener) {
-      const dlg = $(opener.dataset.modalOpen);
-      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
-      e.preventDefault();
-      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
-      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
-      dlg.showModal();
-      return;
-    }
-    const closer = e.target.closest('[data-modal-close]');
-    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
-    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
-    const tab = e.target.closest('[data-tab-target]');
-    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
-    const peek = e.target.closest('[data-peek]');
-    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
-  });
-
-  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
-  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
-  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
-    if (sel.multiple || sel.closest('.select')) return;
-    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
-    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
-    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
-    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
-    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
-    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
-    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
-    const items = [...sel.options].map((o, i) => {
-      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
-      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
-      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
-    }).filter(Boolean);
-    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
-    let active = -1;
-    const render = () => {
-      const o = sel.options[sel.selectedIndex];
-      $('span', btn).textContent = o ? o.textContent : '';
-      btn.classList.toggle('is-placeholder', !o || o.value === '');
-      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
-    };
-    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
-    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
-    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
-    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
-    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
-    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
-    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
-    btn.addEventListener('keydown', (e) => {
-      const isOpen = wrap.classList.contains('is-open');
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
-      if (!isOpen) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
-      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-      else if (e.key === 'Tab') close();
-      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
-    });
-    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
-    render();
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
-
-  // --- Toast ---
-  window.toast = (msg) => {
-    const z = $('.toast-zone'); if (!z) return;
-    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
-    z.append(t); setTimeout(() => t.remove(), 4000);
-  };
-
-  // --- Forms: validate, loading state, success state ---
-  $$('form[data-form]').forEach((form) => {
-    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
-    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fields = $$('input, select, textarea', form);
-      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
-      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
-      try {
-        // TODO: send new FormData(form) to the real endpoint here.
-        await new Promise((r) => setTimeout(r, 700));
-        const done = form.parentElement.querySelector('[data-form-done]');
-        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
-      } catch { toast('Could not send. Please try again.'); }
-      finally { btn.classList.remove('is-loading'); }
-    });
-  });
-
-  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
-  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
-  const onScroll = () => {
-    const y = scrollY;
-    if (nav) nav.classList.toggle('is-stuck', y > 20);
-    if (top) top.classList.toggle('is-shown', y > 600);
-    if (bar) {
-      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
-      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
-      bar.classList.toggle('is-shown', pastHero && !atEnd);
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // --- Cookie notice (only if the element exists) ---
-  const cookie = $('.cookie');
-  if (cookie) {
-    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
-    cookie.hidden = !!saved;
-    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
-  }
-})();
-</script>
-  <script>
-  (() => {
-    // Reveal on scroll (css-toolkit.md). Without JS everything stays visible.
-    document.documentElement.classList.add('js');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
-    // Rail arrows (css-toolkit.md)
-    document.querySelectorAll('[data-rail-prev],[data-rail-next]').forEach((b) => b.addEventListener('click', () => {
-      const rail = document.querySelector(b.dataset.railPrev || b.dataset.railNext);
-      rail.scrollBy({ left: (b.dataset.railNext ? 1 : -1) * rail.clientWidth * 0.8, behavior: 'smooth' });
-    }));
-
-    // Shared read-more modal: copy the item's <template> into #more before it opens (components.md section 6)
-    document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-more]'); if (!t) return;
-      const tpl = document.querySelector(t.dataset.more), body = document.querySelector('#more [data-more-body]');
-      if (tpl && body) body.replaceChildren(tpl.content.cloneNode(true));
-    }, true);   // capture phase, so it runs before the modal opens
-
-    // Stage tabs: all panels are in the HTML and visible without JS; hide the inactive ones here.
-    document.querySelectorAll('[data-tabs-root]').forEach((root) => {
-      const tabs = [...root.querySelectorAll('[data-tab-target]')];
-      const current = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
-      root.querySelectorAll('[data-tab-panel]').forEach((p) => { p.hidden = p.dataset.tabPanel !== current.dataset.tabTarget; });
-      tabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus(); next.click();
-      }));
-    });
-
-    // Closable announcement
-    const closeBtn = document.querySelector('[data-announce-close]');
-    if (closeBtn) closeBtn.addEventListener('click', () => { closeBtn.closest('.announce').hidden = true; });
-
-    // Footer year
-    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
-  })();
-  </script>
+  <script src="assets/ui.js"></script>
+  <script src="assets/page.js"></script>
 </body>
 </html>

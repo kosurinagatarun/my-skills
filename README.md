@@ -96,9 +96,9 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 
 ## Templates
 
-Complete single-file website templates built with the `showcase-web-design` skill, one per
-industry, under `templates/`. Each is one self-contained `index.html` (HTML, CSS and a small
-script; no build step). Open it in a browser to preview.
+Complete multi-page website templates built with the `showcase-web-design` skill, one per
+industry, under `templates/`. Plain static HTML with no build step: open `index.html` in a
+browser to preview. Each has its own footer and themed form controls, calendar and scrollbars.
 
 | Folder | Site type | Look | Fonts |
 |---|---|---|---|
@@ -115,17 +115,25 @@ script; no build step). Open it in a browser to preview.
 
 ### Reusing a template
 
-1. Copy the folder into your project and open `index.html`.
-2. Read the comment block at the top: it lists the sections and everything to replace.
-3. Change the colours, fonts and corner radius in the `:root` token block (the second one in
-   the `<style>` tag). `skills/showcase-web-design/references/palettes.md` has 40 ready palettes.
-4. Each section is marked `<!-- ===== SECTION: name ===== -->`. Delete, reorder or copy
-   sections between templates freely; they share the same base stylesheet.
+Each folder holds the pages plus:
+
+| File | What it is |
+|---|---|
+| `assets/theme.css` | This site's colours, fonts, corner radius and page styles. Change this |
+| `assets/page.js` | This site's own behaviour (filters, cart, search) |
+| `assets/base.css`, `assets/ui.js` | Shared layout, pop-ups and themed controls. The same in every template |
+
+1. Copy the whole folder into your project and open `index.html`.
+2. Read the comment block at the top: it lists the pages and everything to replace.
+3. Change the tokens in `:root` in `assets/theme.css`, including the `--sb-*` scrollbar
+   colours. `skills/showcase-web-design/references/palettes.md` has 40 ready palettes.
+4. The header, footer and pop-ups are repeated in every page, so edit them in all pages
+   (search and replace across the folder).
 5. Before going live, replace:
    - the stock photos (they load from Unsplash and are for drafts only),
    - everything tagged "Sample" (reviews, numbers, names, logos, prices),
    - phone, email, address and opening hours,
-   - the form submit `TODO` in the script, which must be connected to your own booking,
+   - the form submit `TODO` in the scripts, which must be connected to your own booking,
      email or CRM endpoint. Forms do not send anything until you do this.
 
 ## Licences

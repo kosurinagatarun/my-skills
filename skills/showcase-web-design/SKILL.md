@@ -28,6 +28,8 @@ guesswork.
 | `references/responsive.md` | Always, before writing CSS: the mobile-first method and what each part does on a phone |
 | `references/css-toolkit.md` | When writing code: how to use each class in `assets/base.css`, plus the small scripts |
 | `scripts/palettes.py` | When the user gives brand colours: checks contrast and prints safe text colours (`--check`) |
+| `references/multipage.md` | Whenever the request is for a website or template: page structure, shared files, footer concepts and themed controls |
+| `assets/ui.js` | Copy it unchanged: pop-ups, tabs, forms, themed dropdown, calendar, time and number controls |
 | `assets/base.css` | Copy it into the page. It holds the tokens, layout, components, forms, overlays and signature moves, written mobile first |
 
 If you cannot open files, the rules in this document are enough to produce good work on their
@@ -46,7 +48,7 @@ Work out, from the request and any existing code or content:
 - **What it is**: business type, the offer, and the one action a visitor should take.
 - **Who it is for**, and the feeling it should leave (calm, energetic, luxurious, trustworthy, playful, technical).
 - **Scope**: a whole page, or one section going into an existing site.
-- **Stack**: use what the project already uses. If there is no project, deliver one self-contained HTML file.
+- **Stack**: use what the project already uses. If there is no project, deliver static HTML: one self-contained file for a landing page or section, the multi-page layout in `references/multipage.md` for a website or template.
 - **Primary action and button placement**: look the industry up in
   `references/industry-playbook.md`. It tells you the one primary action, the secondary, where
   each button sits, what the pop-up form asks, and which sections and trust details the page
@@ -121,6 +123,11 @@ Build in this order, because it is the order visitors experience on a phone:
    summarised item, the mobile menu drawer and the sticky action bar.
 3. The small things checklist in `components.md` section 10 (head tags, favicon, skip link,
    stuck nav state, back to top, form states, footer details).
+
+**A website or template is multi-page** (see `references/multipage.md`): a home page plus one
+page per nav item and a 404, sharing `assets/base.css`, `assets/ui.js`, `assets/theme.css`
+and `assets/page.js`. Design the footer for the business, not from habit, and theme every
+control, including the calendar and the scrollbars.
 
 ### Step 5. Run the quality check
 

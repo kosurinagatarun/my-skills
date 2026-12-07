@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservations, hours and map | Tamarind House</title>
+<meta name="description" content="Reserve a table at Tamarind House, Indiranagar. Opening hours by day, directions, walk-in seats and booking questions.">
+<meta name="theme-color" content="#fdeeef">
+<meta property="og:title" content="Reservations, hours and map | Tamarind House">
+<meta property="og:description" content="Reserve a table at Tamarind House, Indiranagar. Opening hours by day, directions, walk-in seats and booking questions.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%239c1526'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='400' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Caveat:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" data-nav>
+  <div class="wrap nav pill">
+    <a class="logo" href="index.html" aria-label="Tamarind House, home"><i class="ti ti-leaf" aria-hidden="true"></i> Tamarind House</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="menu.html">Menu</a><a href="story.html">Story</a><a href="private-dining.html">Private dining</a><a href="gallery.html">Gallery</a><a href="reservations.html">Reservations</a>
+    </nav>
+    <div class="nav-side">
+      <a class="tel" href="tel:+918055500142"><i class="ti ti-phone" aria-hidden="true"></i> 080 5550 0142</a>
+      <a class="btn" href="reservations.html" data-modal-open="#book">Reserve a table</a>
+      <button class="nav-toggle" type="button" data-modal-open="#nav-drawer" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page-head ph-reserve" data-hero>
+  <div class="hero-wrap">
+    <div class="island deep ph-card">
+      <div class="ph-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Reservations</span></nav>
+        <h1>Book a table, <span class="tone">or walk in</span></h1>
+        <p class="lead measure">Tables open 30 days ahead. The bar counter and terrace are kept for walk-ins every night.</p>
+        <div class="btn-row"><a class="btn" href="#reserve-form">Fill in the form <i class="ti ti-arrow-down" aria-hidden="true"></i></a><a class="btn ghost" href="tel:+918055500142"><i class="ti ti-phone" aria-hidden="true"></i> 080 5550 0142</a></div>
+      </div>
+      <div class="ticket glass" data-tonight>
+        <p class="tonight-day"><span class="live-dot" aria-hidden="true"></span> <span data-tonight-day>This week</span></p>
+        <p class="ticket-head" data-tonight-head>Open six nights</p>
+        <p class="small muted" data-tonight-sub>Dinner Tuesday to Sunday from 6:30 pm. Brunch at the weekend. Closed Mondays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-lg" id="reserve-form" aria-labelledby="form-title">
+  <div class="wrap reserve-grid">
+    <div class="card white">
+      <h2 class="h3 form-title" id="form-title">Your table</h2>
+      <form class="form" method="post" data-form data-booking novalidate>
+          <div class="field">
+            <label for="r-name">Full name</label>
+            <input id="r-name" name="name" autocomplete="name" required>
+            <span class="error">Please enter your name.</span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="r-phone">Phone</label>
+              <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+              <span class="error">Please enter a phone number.</span>
+            </div>
+            <div class="field">
+              <label for="r-date">Date</label>
+              <input id="r-date" name="date" type="date" data-min-today data-max-days="30" required>
+              <span class="error">Please choose a date.</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="r-time">Time</label>
+              <select id="r-time" name="time" required><option value="">Choose a time</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option><option>9:30 pm</option><option>10:00 pm</option><option>Brunch, 11:00 am</option><option>Brunch, 12:00 noon</option><option>Brunch, 1:00 pm</option><option>Brunch, 2:00 pm</option></select>
+              <span class="error">Please choose a time.</span>
+            </div>
+            <div class="field">
+              <label for="r-occasion">Occasion</label>
+              <select id="r-occasion" name="occasion"><option value="">Choose one</option><option>Just dinner</option><option>Weekend brunch</option><option>Birthday</option><option>Anniversary</option><option>Business meal</option><option>Private event</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="r-guests">Guests</span>
+            <div class="choices" role="radiogroup" aria-labelledby="r-guests"><label><input type="radio" name="guests" value="2" checked><span>2</span></label><label><input type="radio" name="guests" value="3-4"><span>3 to 4</span></label><label><input type="radio" name="guests" value="5-6"><span>5 to 6</span></label><label><input type="radio" name="guests" value="7-10"><span>7 to 10</span></label><label><input type="radio" name="guests" value="10+"><span>More than 10</span></label></div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="r-seat">Where would you like to sit?</span>
+            <div class="choices" role="radiogroup" aria-labelledby="r-seat"><label><input type="radio" name="seating" value="any" checked><span>No preference</span></label><label><input type="radio" name="seating" value="dining"><span>Brick dining room</span></label><label><input type="radio" name="seating" value="terrace"><span>Terrace</span></label><label><input type="radio" name="seating" value="courtyard"><span>Courtyard</span></label></div>
+          </div>
+          <div class="field">
+            <label for="r-notes">Allergies or anything else (optional)</label>
+            <textarea id="r-notes" name="notes" placeholder="Peanut allergy, step-free table, a cake at nine"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" name="highchair"> We need a high chair for a small guest</label>
+          <label class="check"><input type="checkbox" name="whatsapp" checked> Send my confirmation on WhatsApp too</label>
+          <button class="btn block" type="submit">Reserve a table <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+          <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> We confirm by phone within two hours. Your number is used for this booking only.</p>
+        </form>
+      <div class="empty" data-form-done hidden><i class="ti ti-circle-check form-ok" aria-hidden="true"></i><h3 class="h3">Request received</h3><p>We will call the number you gave within two hours to confirm your table.</p></div>
+    </div>
+    <aside class="reserve-side">
+      <figure class="media tone-warm side-plate"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=640&amp;h=640&amp;q=75" alt="Curry bowls with rice seen from above" width="640" height="640" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-reserve-plate/640/640'"></figure>
+      <h2 class="h3">Good to know before you send</h2>
+      <ul class="ticks">
+        <li><i class="ti ti-clock" aria-hidden="true"></i> We hold a table for fifteen minutes</li>
+        <li><i class="ti ti-users" aria-hidden="true"></i> Over ten guests? <a class="link" href="private-dining.html">Take a room</a></li>
+        <li><i class="ti ti-glass-cocktail" aria-hidden="true"></i> Bar and terrace seats are walk-in only</li>
+        <li><i class="ti ti-phone" aria-hidden="true"></i> For tonight, calling is fastest</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section-lg band-white" id="hours">
+  <div class="wrap">
+    <div class="section-head" data-reveal><div class="stack"><span class="label" data-prefix="/">Opening hours</span><h2 class="h2">The week <span class="tone">at a glance</span></h2></div><div class="stack"><p class="lead">Today is marked. On public holidays we keep the weekend hours, brunch included. <span class="sample">Sample</span></p></div></div>
+    <div class="table-card" data-reveal tabindex="0" role="region" aria-label="Opening hours by day">
+      <table class="compare week">
+        <thead><tr><th scope="col">Day</th><th scope="col">Brunch</th><th scope="col">Dinner</th><th scope="col">Bar</th></tr></thead>
+        <tbody><tr data-weekday="1"><th scope="row">Monday</th><td>Closed</td><td>Closed</td><td>Private hire only</td></tr><tr data-weekday="2"><th scope="row">Tuesday</th><td>None</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr><tr data-weekday="3"><th scope="row">Wednesday</th><td>None</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr><tr data-weekday="4"><th scope="row">Thursday</th><td>None</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr><tr data-weekday="5"><th scope="row">Friday</th><td>None</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr><tr data-weekday="6"><th scope="row">Saturday</th><td>11 to 3</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr><tr data-weekday="0"><th scope="row">Sunday</th><td>11 to 3</td><td>6:30 to 11:30</td><td>Till 12:30</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section-lg" id="find-us">
+  <div class="wrap find-grid">
+    <div class="map-block" data-reveal>
+      <div class="ph map" role="img" aria-label="Map placeholder for 27, 12th Main Road, Indiranagar">
+        Map embed goes here
+        <div class="map-pin-plate" aria-hidden="true"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+        <div class="map-card"><i class="ti ti-map-pin" aria-hidden="true"></i><span><b>27, 12th Main Road</b><br>Indiranagar, Bengaluru 560038</span></div>
+      </div>
+    </div>
+    <div class="stack" data-reveal style="--i:1">
+      <span class="label" data-prefix="/">Find us</span>
+      <h2 class="h2">Look for <span class="tone">the red door</span></h2>
+      <div class="contact-rows">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=12th+Main+Road+Indiranagar+Bengaluru" target="_blank" rel="noopener"><span class="icon-tile"><i class="ti ti-map-2" aria-hidden="true"></i></span><span><small>27, 12th Main Road, Indiranagar</small><b>Open in Maps <i class="ti ti-external-link" aria-hidden="true"></i></b></span></a>
+        <div><span class="icon-tile"><i class="ti ti-train" aria-hidden="true"></i></span><span><small>Metro</small><b>Indiranagar station, 6 minutes on foot</b></span></div>
+        <div><span class="icon-tile"><i class="ti ti-parking" aria-hidden="true"></i></span><span><small>Driving</small><b>Valet at the door from 6 pm</b></span></div>
+        <div><span class="icon-tile"><i class="ti ti-wheelchair" aria-hidden="true"></i></span><span><small>Access</small><b>Step-free entrance and washroom</b></span></div>
+        <a href="tel:+918055500142"><span class="icon-tile"><i class="ti ti-phone" aria-hidden="true"></i></span><span><small>Call the host desk</small><b>080 5550 0142</b></span></a>
+        <a href="mailto:hello@tamarindhouse.example"><span class="icon-tile"><i class="ti ti-mail" aria-hidden="true"></i></span><span><small>Events and large groups</small><b>hello@tamarindhouse.example</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="island deep walkin">
+      <div class="stack"><span class="label" data-prefix="/">No booking?</span><h2 class="h2">Walk in <span class="tone">anyway</span></h2></div>
+      <ul class="seats">
+        <li><b>12</b><span>stools at the bar</span></li>
+        <li><b>18</b><span>seats on the terrace</span></li>
+        <li><b>20</b><span>minute wait on Fridays</span></li>
+      </ul>
+      <p class="muted">Leave your number at the door and have a drink at the corner. We ring when your table is wiped. <span class="sample">Sample</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section-lg">
+  <div class="wrap">
+    <div class="center stack"><span class="eyebrow">Before you come</span><h2 class="h2">Good to <span class="tone">know</span></h2></div>
+    <div class="grid cols-2 faq-cols">
+      <div class="faq boxed"><details open><summary>Do I need a reservation?</summary><p>For dinner on Friday and Saturday, yes. On other nights we usually have room, and the bar counter and terrace are always kept for walk-ins.</p></details><details><summary>How long do you hold a table?</summary><p>Fifteen minutes past the booked time. Call the host desk if you are running late and we will do our best to keep it.</p></details><details><summary>Can I change or cancel?</summary><p>Call or reply to your confirmation up to two hours before. There is no fee for tables under eight.</p></details></div>
+      <div class="faq boxed"><details><summary>Are children welcome?</summary><p>Yes, at brunch and at dinner until 9 pm. We have high chairs and a short menu of mild dosas and curd rice.</p></details><details><summary>Can I bring a cake or my own wine?</summary><p>Cakes are welcome with no charge. Wine can be brought on weekdays for a corkage fee of &#8377;800 a bottle.</p></details><details><summary>Is there a dress code?</summary><p>No. Come from the office or from the sofa.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-bar-hide>
+  <div class="wrap">
+    <div class="island deep center cta-card">
+      <figure class="media tone-warm cta-plate l" aria-hidden="true"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=75" alt="" width="600" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-cta-1/600/600'"></figure>
+      <figure class="media tone-warm cta-plate r" aria-hidden="true"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=75" alt="" width="600" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-cta-2/600/600'"></figure>
+      <div class="stack" style="--gap:1.5rem" data-reveal>
+        <span class="eyebrow">Ten guests or more</span>
+        <h2 class="h2 cta-title">A bigger table <span class="tone">needs its own room.</span></h2>
+        <div class="btn-row is-center">
+          <a class="btn" href="reservations.html" data-modal-open="#book">Reserve a table <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="btn ghost" href="private-dining.html">Private dining</a>
+        </div>
+        <p class="small muted"><i class="ti ti-clock" aria-hidden="true"></i> Confirmed by phone within two hours</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot deep">
+  <div class="plate-strip" aria-hidden="true">
+    <span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-0/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-1/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-2/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-3/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-4/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-5/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-6/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-7/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-8/440/440'"></span><span class="plate media tone-warm"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&amp;fit=crop&amp;w=440&amp;h=440&amp;q=75" alt="" width="440" height="440" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/tamarind-plate-9/440/440'"></span>
+  </div>
+
+  <div class="wrap">
+    <div class="tonight" data-tonight>
+      <p class="tonight-day"><span class="live-dot" aria-hidden="true"></span> <span data-tonight-day>Indiranagar, Bengaluru</span></p>
+      <h2 class="tonight-head" data-tonight-head>Open six nights</h2>
+      <p class="tonight-sub" data-tonight-sub>Dinner Tuesday to Sunday from 6:30 pm. Brunch at the weekend. Closed Mondays.</p>
+      <dl class="tonight-times">
+        <div><dt>Brunch</dt><dd data-tonight-brunch>Sat, Sun 11 to 3</dd></div>
+        <div><dt>Dinner</dt><dd data-tonight-dinner>6:30 to 11:30 pm</dd></div>
+        <div><dt>Bar</dt><dd data-tonight-bar>Till 12:30 am</dd></div>
+      </dl>
+    </div>
+
+    <div class="foot-line">
+      <p class="foot-line-label"><span>Reservations line</span></p>
+      <a class="foot-phone" href="tel:+918055500142" aria-label="Call the reservations line, 080 5550 0142">080 5550 0142</a>
+      <div class="foot-line-actions">
+        <a class="foot-pill" href="tel:+918055500142"><i class="ti ti-phone-call" aria-hidden="true"></i> Tap to call</a>
+        <a class="foot-pill" href="mailto:hello@tamarindhouse.example"><i class="ti ti-mail" aria-hidden="true"></i> hello@tamarindhouse.example</a>
+        <a class="foot-pill" href="https://www.google.com/maps/search/?api=1&amp;query=12th+Main+Road+Indiranagar+Bengaluru" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i> 27, 12th Main Road, Indiranagar 560038 <i class="ti ti-external-link" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a><a href="story.html">Story</a><a href="private-dining.html">Private dining</a><a href="gallery.html">Gallery</a><a href="reservations.html">Reservations</a>
+    </nav>
+
+    <div class="foot-base">
+      <a class="logo" href="index.html"><i class="ti ti-leaf" aria-hidden="true"></i> Tamarind House</a>
+      <div class="socials">
+        <a class="icon-btn" href="#" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+        <a class="icon-btn" href="#" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+        <a class="icon-btn" href="#" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+      </div>
+      <p>&copy; <span data-year>2026</span> Tamarind House. <a href="#">Privacy</a> <a href="#">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="action-bar" data-action-bar>
+  <a class="btn ghost icon-only" href="tel:+918055500142" aria-label="Call Tamarind House"><i class="ti ti-phone" aria-hidden="true"></i></a>
+  <a class="btn" href="reservations.html" data-modal-open="#book">Reserve a table</a>
+</div>
+<button class="to-top" type="button" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+
+<dialog class="modal" id="book" aria-labelledby="book-title">
+  <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <div class="modal-body stack">
+    <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Tables open 30 days ahead</span>
+    <h2 id="book-title">Reserve a table</h2>
+    <p class="muted small">Takes a minute. We call back within two hours to confirm.</p>
+    <form class="form" method="post" data-form data-booking novalidate>
+          <div class="field">
+            <label for="b-name">Full name</label>
+            <input id="b-name" name="name" autocomplete="name" required>
+            <span class="error">Please enter your name.</span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="b-phone">Phone</label>
+              <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+              <span class="error">Please enter a phone number.</span>
+            </div>
+            <div class="field">
+              <label for="b-date">Date</label>
+              <input id="b-date" name="date" type="date" data-min-today data-max-days="30" required>
+              <span class="error">Please choose a date.</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="b-time">Time</label>
+              <select id="b-time" name="time" required><option value="">Choose a time</option><option>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option><option>9:30 pm</option><option>10:00 pm</option><option>Brunch, 11:00 am</option><option>Brunch, 12:00 noon</option><option>Brunch, 1:00 pm</option><option>Brunch, 2:00 pm</option></select>
+              <span class="error">Please choose a time.</span>
+            </div>
+            <div class="field">
+              <label for="b-occasion">Occasion</label>
+              <select id="b-occasion" name="occasion" data-occasion-select><option value="">Choose one</option><option>Just dinner</option><option>Weekend brunch</option><option>Birthday</option><option>Anniversary</option><option>Business meal</option><option>Private event</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="b-guests">Guests</span>
+            <div class="choices" role="radiogroup" aria-labelledby="b-guests"><label><input type="radio" name="guests" value="2" checked><span>2</span></label><label><input type="radio" name="guests" value="3-4"><span>3 to 4</span></label><label><input type="radio" name="guests" value="5-6"><span>5 to 6</span></label><label><input type="radio" name="guests" value="7-10"><span>7 to 10</span></label><label><input type="radio" name="guests" value="10+"><span>More than 10</span></label></div>
+          </div>
+          <label class="check"><input type="checkbox" name="whatsapp" checked> Send my confirmation on WhatsApp too</label>
+          <button class="btn block" type="submit">Reserve a table <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+          <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> We confirm by phone within two hours. Your number is used for this booking only.</p>
+        </form>
+    <div class="empty" data-form-done hidden><i class="ti ti-circle-check form-ok" aria-hidden="true"></i><h2 class="h3">Request received</h2><p>We will call the number you gave within two hours to confirm your table.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
+  </div>
+</dialog>
+
+<dialog class="modal wide" id="more" aria-labelledby="more-title">
+  <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <div class="modal-body" data-more-body></div>
+</dialog>
+
+<dialog class="modal wide" id="lightbox" aria-label="Photo">
+  <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <div class="modal-body stack">
+    <figure class="media tone-warm ratio-wide"><img data-light-img alt="" width="1600" height="900"></figure>
+    <p class="small muted" data-light-cap></p>
+  </div>
+</dialog>
+
+<dialog class="modal wide" id="film" aria-labelledby="film-title">
+  <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <div class="modal-body stack">
+    <h2 id="film-title">The 6 pm prep</h2>
+    <!-- TODO: replace this placeholder with the real video embed (iframe or <video>) -->
+    <div class="ph ratio-wide" style="border-radius:var(--r-md)">Kitchen film goes here</div>
+    <p class="small muted">Forty-five seconds in the kitchen before service. <span class="sample">Sample</span></p>
+    <a class="btn" href="reservations.html" data-modal-open="#book">Reserve a table</a>
+  </div>
+</dialog>
+
+<dialog class="drawer" id="nav-drawer" aria-label="Menu">
+  <div class="drawer-body">
+    <div class="row drawer-top">
+      <b class="logo"><i class="ti ti-leaf" aria-hidden="true"></i> Tamarind House</b>
+      <button class="nav-toggle" type="button" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <nav class="drawer-links" aria-label="Mobile">
+      <a href="index.html">Home <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="menu.html">Menu <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="story.html">Story <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="private-dining.html">Private dining <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="gallery.html">Gallery <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="reservations.html">Reservations <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+    <a class="btn block" href="reservations.html" data-modal-open="#book">Reserve a table</a>
+    <div class="drawer-foot">
+      <a class="tel" href="tel:+918055500142"><i class="ti ti-phone" aria-hidden="true"></i> 080 5550 0142</a>
+      <p class="small muted">Dinner Tue to Sun from 6:30 pm. Brunch Sat and Sun from 11 am.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-zone" aria-live="polite"></div>
+
+<script src="assets/ui.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>

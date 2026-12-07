@@ -19,7 +19,7 @@ only in the soft and playful directions).
 **Plain HTML** (webfont, one line in `<head>`):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
 <!-- for a live site, replace @latest with a fixed version number so icons never change unexpectedly -->
 ...
 <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
@@ -225,9 +225,11 @@ filters, sort menus, language and currency pickers, quantity selectors.
 - **Keyboard**: the themed dropdown opens with Enter, Space or the arrow keys, moves with the
   arrows, Home and End, chooses with Enter, closes with Escape, and supports typing the
   first letter. It opens upward when there is no room below.
-- **Dates and times**: keep `type="date"` / `type="time"` (phones show their good built-in
-  pickers), styled like the other fields. When only a few slots exist, offer them as
-  `.choices` chips ("Mon 12", "Tue 13") rather than a calendar.
+- **Dates and times**: write `type="date"` / `type="time"`; `assets/ui.js` turns them into a
+  themed calendar and a themed list of time slots, so no browser picker appears. When only a
+  few slots exist, offer them as `.choices` chips ("Mon 12", "Tue 13") instead.
+- **Without JavaScript**: give every form `method="post"` (and an `action` once there is a back
+  end), so names and phone numbers never end up in the address bar.
 - **Nav dropdowns and menus** (a "Services" menu, account menu, sort menu) use the same look:
   white rounded panel, `--shadow-lift`, 44px rows, hover tint. Reuse `.select-menu` styling.
 - In React or Vue, build the same component or use a headless one (Radix Select, Headless UI
@@ -452,143 +454,32 @@ what people notice is missing.
 
 ## 11. Scripts
 
-One block covers pop-ups, tabs, forms and the small behaviours. No dependencies.
+The script is a file: `assets/ui.js`. Copy it into the project unchanged and load it at the
+end of `<body>`, before any page-specific script. For a single-file page paste its whole
+contents into a `<script>`. No dependencies.
 
 ```html
 <div class="toast-zone" aria-live="polite"></div>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // --- Modals and drawer (native <dialog>) ---
-  const selectTab = (root, name) => {
-    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
-    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
-  };
-  document.addEventListener('click', (e) => {
-    const opener = e.target.closest('[data-modal-open]');
-    if (opener) {
-      const dlg = $(opener.dataset.modalOpen);
-      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
-      e.preventDefault();
-      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
-      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
-      dlg.showModal();
-      return;
-    }
-    const closer = e.target.closest('[data-modal-close]');
-    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
-    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
-    const tab = e.target.closest('[data-tab-target]');
-    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
-    const peek = e.target.closest('[data-peek]');
-    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
-  });
-
-  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
-  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
-  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
-    if (sel.multiple || sel.closest('.select')) return;
-    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
-    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
-    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
-    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
-    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
-    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
-    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
-    const items = [...sel.options].map((o, i) => {
-      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
-      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
-      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
-    }).filter(Boolean);
-    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
-    let active = -1;
-    const render = () => {
-      const o = sel.options[sel.selectedIndex];
-      $('span', btn).textContent = o ? o.textContent : '';
-      btn.classList.toggle('is-placeholder', !o || o.value === '');
-      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
-    };
-    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
-    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
-    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
-    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
-    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
-    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
-    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
-    btn.addEventListener('keydown', (e) => {
-      const isOpen = wrap.classList.contains('is-open');
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
-      if (!isOpen) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
-      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-      else if (e.key === 'Tab') close();
-      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
-    });
-    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
-    render();
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
-
-  // --- Toast ---
-  window.toast = (msg) => {
-    const z = $('.toast-zone'); if (!z) return;
-    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
-    z.append(t); setTimeout(() => t.remove(), 4000);
-  };
-
-  // --- Forms: validate, loading state, success state ---
-  $$('form[data-form]').forEach((form) => {
-    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
-    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fields = $$('input, select, textarea', form);
-      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
-      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
-      try {
-        // TODO: send new FormData(form) to the real endpoint here.
-        await new Promise((r) => setTimeout(r, 700));
-        const done = form.parentElement.querySelector('[data-form-done]');
-        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
-      } catch { toast('Could not send. Please try again.'); }
-      finally { btn.classList.remove('is-loading'); }
-    });
-  });
-
-  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
-  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
-  const onScroll = () => {
-    const y = scrollY;
-    if (nav) nav.classList.toggle('is-stuck', y > 20);
-    if (top) top.classList.toggle('is-shown', y > 600);
-    if (bar) {
-      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
-      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
-      bar.classList.toggle('is-shown', pastHero && !atEnd);
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // --- Cookie notice (only if the element exists) ---
-  const cookie = $('.cookie');
-  if (cookie) {
-    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
-    cookie.hidden = !!saved;
-    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
-  }
-})();
-</script>
+<script src="assets/ui.js"></script>
 ```
 
-The success block (`data-form-done`) must be a sibling of its form inside the same parent;
-the script looks for it there. Add these attributes: `data-nav` on the header, `data-hero` on the hero section,
-`data-bar-hide` on the final CTA section. Style the stuck nav, for example:
+What it does, and the hooks it looks for:
+
+| Behaviour | Hook |
+|---|---|
+| Pop-ups and drawer | `data-modal-open="#id"`, `data-modal-close`, `data-tab` |
+| Tabs, in pop-ups or on the page | `data-tabs-root`, `data-tab-target`, `data-tab-panel` |
+| Themed dropdown | any `.field select` (opt out with `data-native`) |
+| Themed calendar | any `input[type="date"]`; `min`, `max` and `data-placeholder` are honoured |
+| Time slots | any `input[type="time"]`; `min`, `max`, `step` set the slots |
+| Number stepper | any `input[type="number"]` |
+| Forms | `form[data-form]` with a sibling `[data-form-done]`; themed errors; reset on close |
+| Toast | `toast("message")` |
+| Nav, back to top, action bar | `data-nav`, `data-hero`, `data-action-bar`, `data-bar-hide`, `.to-top` |
+| Current page | `aria-current="page"` is set on matching header and drawer links |
+
+Pages share this file, so page-specific code must check an element exists before using it.
+Style the stuck nav, for example
 `[data-nav].is-stuck { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }`
 and give sections `scroll-margin-top: 90px`.
 

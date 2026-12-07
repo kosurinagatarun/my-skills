@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homes for sale and rent in Mumbai | Harbourline Homes</title>
+  <meta name="description" content="Filter Harbourline's verified Mumbai homes by price, neighbourhood, type, bedrooms and features, then book a viewing.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Homes for sale and rent in Mumbai | Harbourline Homes">
+  <meta property="og:description" content="Filter Harbourline's verified Mumbai homes by price, neighbourhood, type, bedrooms and features, then book a viewing.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314284b'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head" data-nav>
+    <div class="wrap nav">
+      <a class="logo" href="index.html" aria-label="Harbourline Homes, home">Harbourline <span class="tone">Homes</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="listings.html" aria-current="page">Listings</a>
+        <a href="sell.html">Sell</a>
+        <a href="agents.html">Agents</a>
+        <a href="guides.html">Guides</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-phone" href="tel:+912255500142"><i class="ti ti-phone" aria-hidden="true"></i> 022 5550 0142</a>
+        <a class="btn sm nav-cta" href="contact.html#visit" data-modal-open="#book">Book a viewing</a>
+        <a class="nav-toggle" href="#site-index" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="phead phead-ledger">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">Listings</span></nav>
+        <div class="phead-grid">
+          <div>
+            <p class="label" data-prefix="/">Listings</p>
+            <h1 class="h1">Homes we have <span class="tone">stood inside.</span></h1>
+            <p class="lead measure">Filter by what matters to you. Every price and area below was confirmed with the owner and measured on site.</p>
+          </div>
+          <ul class="ledger" aria-label="Listing totals">
+            <li><a href="listings.html?deal=buy"><span>/ For sale</span><b>6</b></a></li>
+            <li><a href="listings.html?deal=rent"><span>/ For rent</span><b>6</b></a></li>
+            <li><a href="listings.html?f=new"><span>/ New launches</span><b>1</b></a></li>
+            <li><a href="#areas-table"><span>/ Neighbourhoods</span><b>7</b></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band-surface" id="results">
+      <div class="wrap finder">
+        <details class="filters" data-filter-box>
+          <summary><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Filters <span class="badge solid" data-filter-count hidden></span></summary>
+          <form data-filters aria-label="Filter homes" method="post" action="listings.html">
+            <fieldset class="filter">
+              <legend>I want to</legend>
+              <div class="choices" role="radiogroup"><label><input type="radio" name="deal" value="any" checked><span>See both</span></label><label><input type="radio" name="deal" value="buy"><span>Buy</span></label><label><input type="radio" name="deal" value="rent"><span>Rent</span></label></div>
+            </fieldset>
+            <fieldset class="filter" data-price="b">
+                <legend>Sale price</legend>
+                <p class="range-read"><output data-read>₹0 to ₹20 Cr+</output></p>
+                <div class="dual">
+                  <span class="dual-track" aria-hidden="true"><span data-fill></span></span>
+                  <input type="range" name="bmin" min="0" max="20" step="0.25" value="0" aria-label="Lowest sale price">
+                  <input type="range" name="bmax" min="0" max="20" step="0.25" value="20" aria-label="Highest sale price">
+                </div>
+                <p class="dual-ends" aria-hidden="true"><span>₹0</span><span>₹20 Cr+</span></p>
+              </fieldset>
+            <fieldset class="filter" data-price="r">
+                <legend>Monthly rent</legend>
+                <p class="range-read"><output data-read>₹0 to ₹2 L+</output></p>
+                <div class="dual">
+                  <span class="dual-track" aria-hidden="true"><span data-fill></span></span>
+                  <input type="range" name="rmin" min="0" max="200000" step="1000" value="0" aria-label="Lowest monthly rent">
+                  <input type="range" name="rmax" min="0" max="200000" step="1000" value="200000" aria-label="Highest monthly rent">
+                </div>
+                <p class="dual-ends" aria-hidden="true"><span>₹0</span><span>₹2 L+</span></p>
+              </fieldset>
+            <fieldset class="filter"><legend>Neighbourhood</legend><div class="checklist"><label class="check"><input type="checkbox" name="area" value="Bandra West"><span>Bandra West <span class="n">2</span></span></label><label class="check"><input type="checkbox" name="area" value="Juhu"><span>Juhu <span class="n">2</span></span></label><label class="check"><input type="checkbox" name="area" value="Worli"><span>Worli <span class="n">2</span></span></label><label class="check"><input type="checkbox" name="area" value="Powai"><span>Powai <span class="n">2</span></span></label><label class="check"><input type="checkbox" name="area" value="Andheri West"><span>Andheri West <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="area" value="Lower Parel"><span>Lower Parel <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="area" value="Chembur"><span>Chembur <span class="n">2</span></span></label></div></fieldset>
+            <fieldset class="filter"><legend>Property type</legend><div class="checklist"><label class="check"><input type="checkbox" name="kind" value="Apartment"><span>Apartment <span class="n">6</span></span></label><label class="check"><input type="checkbox" name="kind" value="Villa"><span>Villa <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="kind" value="Penthouse"><span>Penthouse <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="kind" value="Duplex"><span>Duplex <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="kind" value="Row house"><span>Row house <span class="n">1</span></span></label><label class="check"><input type="checkbox" name="kind" value="Studio"><span>Studio <span class="n">2</span></span></label></div></fieldset>
+            <fieldset class="filter">
+              <legend>Bedrooms, at least</legend>
+              <div class="choices" role="radiogroup"><label><input type="radio" name="beds" value="any" checked><span>Any</span></label><label><input type="radio" name="beds" value="2"><span>2</span></label><label><input type="radio" name="beds" value="3"><span>3</span></label><label><input type="radio" name="beds" value="4"><span>4+</span></label></div>
+            </fieldset>
+            <fieldset class="filter"><legend>Must have</legend><div class="checklist"><label class="check"><input type="checkbox" name="f" value="parking"><span>Parking <span class="n">10</span></span></label><label class="check"><input type="checkbox" name="f" value="furnished"><span>Furnished <span class="n">5</span></span></label><label class="check"><input type="checkbox" name="f" value="sea"><span>Sea view <span class="n">3</span></span></label><label class="check"><input type="checkbox" name="f" value="pets"><span>Pets considered <span class="n">4</span></span></label><label class="check"><input type="checkbox" name="f" value="new"><span>New launch <span class="n">1</span></span></label></div></fieldset>
+            <fieldset class="filter"><legend>Shortlist</legend><label class="check"><input type="checkbox" name="saved" value="1"><span>Only homes I have saved</span></label></fieldset>
+            <button class="btn ghost block" type="reset"><i class="ti ti-refresh" aria-hidden="true"></i> Reset all filters</button>
+            <noscript><p class="noscript">Filters need scripts. All homes are shown. Call <a href="tel:+912255500142">022 5550 0142</a> and we will shortlist for you.</p></noscript>
+          </form>
+        </details>
+
+        <div class="finder-main">
+          <div class="results-bar">
+            <p><span data-results aria-live="polite">Showing all 12 homes</span> <span class="sample">Sample listings</span></p>
+            <div class="sort">
+              <label for="sort">Sort</label>
+              <select id="sort" data-select>
+                <option value="new" selected>Newest first</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="big">Largest first</option>
+              </select>
+            </div>
+          </div>
+          <ul class="tags" data-tags aria-label="Active filters"></ul>
+          <h2 class="sr">Results</h2>
+          <div class="listings is-stack" data-listings>
+          <article class="listing" data-listing data-id="l1" data-area="Bandra West" data-kind="Apartment" data-deal="buy" data-price="68500000" data-beds="3" data-sqft="1480" data-features="parking sea" data-order="0">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l1" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Bright living room with large windows" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l1/800/600'"></a>
+              <span class="listing-tag ">For sale</span>
+              <button class="save" type="button" data-save="l1" aria-pressed="false" aria-label="Save the sea-facing 3 BHK in Bandra West"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹6.85 Cr</p>
+              <h3><a href="property.html?id=l1">Sea-facing 3 BHK off Carter Road</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Bandra West, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 3 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 3 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 1,480 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l1">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Bandra West" data-book-intent="buy" data-book-ref="Sea-facing 3 BHK off Carter Road">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l2" data-area="Juhu" data-kind="Villa" data-deal="buy" data-price="185000000" data-beds="5" data-sqft="4200" data-features="parking pets" data-order="1">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l2" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Detached house with a pool in daylight" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l2/800/600'"></a>
+              <span class="listing-tag ">For sale</span>
+              <button class="save" type="button" data-save="l2" aria-pressed="false" aria-label="Save the garden villa in Juhu"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹18.5 Cr</p>
+              <h3><a href="property.html?id=l2">Garden villa with pool, JVPD Scheme</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Juhu, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 5 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 6 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 4,200 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l2">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Juhu" data-book-intent="buy" data-book-ref="Garden villa with pool, JVPD Scheme">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l3" data-area="Powai" data-kind="Apartment" data-deal="rent" data-price="95000" data-beds="2" data-sqft="890" data-features="parking furnished" data-order="2">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l3" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Apartment living room with a blue sofa and wood floor" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l3/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l3" aria-pressed="false" aria-label="Save the furnished 2 BHK in Powai"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹95,000 <small>a month</small></p>
+              <h3><a href="property.html?id=l3">Furnished 2 BHK near Powai Lake</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Powai, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 2 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 2 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 890 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l3">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Powai" data-book-intent="rent" data-book-ref="Furnished 2 BHK near Powai Lake">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l4" data-area="Worli" data-kind="Penthouse" data-deal="buy" data-price="142000000" data-beds="4" data-sqft="3150" data-features="parking sea new" data-order="3">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l4" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Glass apartment towers against the sky" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l4/800/600'"></a>
+              <span class="listing-tag is-new">New launch</span>
+              <button class="save" type="button" data-save="l4" aria-pressed="false" aria-label="Save the sky penthouse in Worli"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹14.2 Cr</p>
+              <h3><a href="property.html?id=l4">Sky penthouse with sea-link view</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Worli, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 4 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 5 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 3,150 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l4">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Worli" data-book-intent="buy" data-book-ref="Sky penthouse with sea-link view">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l5" data-area="Andheri West" data-kind="Studio" data-deal="rent" data-price="48000" data-beds="1" data-sqft="460" data-features="furnished" data-order="4">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l5" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Compact apartment with dining and living area" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l5/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l5" aria-pressed="false" aria-label="Save the studio in Andheri West"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹48,000 <small>a month</small></p>
+              <h3><a href="property.html?id=l5">Studio five minutes from the metro</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Andheri West, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 1 bed</li><li><i class="ti ti-bath" aria-hidden="true"></i> 1 bath</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 460 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l5">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Andheri West" data-book-intent="rent" data-book-ref="Studio five minutes from the metro">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l6" data-area="Chembur" data-kind="Row house" data-deal="buy" data-price="46000000" data-beds="4" data-sqft="2050" data-features="parking pets" data-order="5">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l6" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Modern timber and black house seen from the street" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l6/800/600'"></a>
+              <span class="listing-tag is-note">Price reduced</span>
+              <button class="save" type="button" data-save="l6" aria-pressed="false" aria-label="Save the row house in Chembur"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹4.6 Cr</p>
+              <h3><a href="property.html?id=l6">Four-bed row house on a quiet lane</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Chembur, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 4 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 4 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 2,050 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l6">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Chembur" data-book-intent="buy" data-book-ref="Four-bed row house on a quiet lane">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l7" data-area="Lower Parel" data-kind="Duplex" data-deal="rent" data-price="185000" data-beds="3" data-sqft="1720" data-features="parking furnished" data-order="6">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l7" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Open-plan living room with a grey sofa" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l7/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l7" aria-pressed="false" aria-label="Save the duplex in Lower Parel"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹1.85 L <small>a month</small></p>
+              <h3><a href="property.html?id=l7">Three-bed duplex in a mill-district tower</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Lower Parel, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 3 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 3 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 1,720 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l7">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Lower Parel" data-book-intent="rent" data-book-ref="Three-bed duplex in a mill-district tower">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l8" data-area="Juhu" data-kind="Apartment" data-deal="rent" data-price="140000" data-beds="2" data-sqft="1020" data-features="parking furnished pets" data-order="7">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l8" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Cosy living room with plants and shelves" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l8/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l8" aria-pressed="false" aria-label="Save the 2 BHK in Juhu"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹1.4 L <small>a month</small></p>
+              <h3><a href="property.html?id=l8">Leafy 2 BHK a short walk from the beach</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Juhu, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 2 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 2 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 1,020 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l8">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Juhu" data-book-intent="rent" data-book-ref="Leafy 2 BHK a short walk from the beach">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l9" data-area="Worli" data-kind="Apartment" data-deal="buy" data-price="89000000" data-beds="3" data-sqft="1640" data-features="parking sea" data-order="8">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l9" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Living room opening on to a kitchen" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l9/800/600'"></a>
+              <span class="listing-tag is-note">Under offer</span>
+              <button class="save" type="button" data-save="l9" aria-pressed="false" aria-label="Save the 3 BHK in Worli"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹8.9 Cr</p>
+              <h3><a href="property.html?id=l9">Corner 3 BHK with an open kitchen</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Worli, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 3 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 3 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 1,640 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l9">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Worli" data-book-intent="buy" data-book-ref="Corner 3 BHK with an open kitchen">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l10" data-area="Bandra West" data-kind="Studio" data-deal="rent" data-price="68000" data-beds="1" data-sqft="410" data-features="furnished pets" data-order="9">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l10" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Yellow armchair in a minimal room" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l10/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l10" aria-pressed="false" aria-label="Save the studio in Bandra West"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹68,000 <small>a month</small></p>
+              <h3><a href="property.html?id=l10">Pali Hill studio with a writing nook</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Bandra West, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 1 bed</li><li><i class="ti ti-bath" aria-hidden="true"></i> 1 bath</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 410 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l10">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Bandra West" data-book-intent="rent" data-book-ref="Pali Hill studio with a writing nook">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l11" data-area="Powai" data-kind="Apartment" data-deal="buy" data-price="42500000" data-beds="3" data-sqft="1260" data-features="parking" data-order="10">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l11" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="Bedroom with an upholstered bed" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l11/800/600'"></a>
+              <span class="listing-tag ">For sale</span>
+              <button class="save" type="button" data-save="l11" aria-pressed="false" aria-label="Save the 3 BHK in Powai"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹4.25 Cr</p>
+              <h3><a href="property.html?id=l11">Lake-view 3 BHK in a gated township</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Powai, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 3 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 3 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 1,260 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l11">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Powai" data-book-intent="buy" data-book-ref="Lake-view 3 BHK in a gated township">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          <article class="listing" data-listing data-id="l12" data-area="Chembur" data-kind="Apartment" data-deal="rent" data-price="72000" data-beds="2" data-sqft="760" data-features="parking" data-order="11">
+            <figure class="media zoom tone-cool">
+              <a href="property.html?id=l12" tabindex="-1" aria-hidden="true"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=75" alt="White kitchen with an island and stools" width="800" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-l12/800/600'"></a>
+              <span class="listing-tag is-rent">For rent</span>
+              <button class="save" type="button" data-save="l12" aria-pressed="false" aria-label="Save the 2 BHK in Chembur"><i class="ti ti-heart" aria-hidden="true"></i></button>
+            </figure>
+            <div class="listing-body">
+              <p class="price">₹72,000 <small>a month</small></p>
+              <h3><a href="property.html?id=l12">Bright 2 BHK near Diamond Garden</a></h3>
+              <p class="where"><i class="ti ti-map-pin" aria-hidden="true"></i> Chembur, Mumbai</p>
+              <ul class="specs"><li><i class="ti ti-bed" aria-hidden="true"></i> 2 beds</li><li><i class="ti ti-bath" aria-hidden="true"></i> 2 baths</li><li><i class="ti ti-ruler-measure" aria-hidden="true"></i> 760 sq ft</li></ul>
+              <div class="listing-foot">
+                <a class="link" href="property.html?id=l12">View details</a>
+                <a class="btn sm" href="contact.html#visit" data-modal-open="#book" data-book-area="Chembur" data-book-intent="rent" data-book-ref="Bright 2 BHK near Diamond Garden">Book a viewing</a>
+              </div>
+            </div>
+          </article>
+          </div>
+          <div class="empty" data-empty hidden>
+            <i class="ti ti-search" aria-hidden="true"></i>
+            <p><b>No listed homes match those filters today.</b><br>We often know of homes before they are listed. Reset the filters, or tell us what you need.</p>
+            <div class="btn-row"><button class="btn ghost" type="button" data-reset>Reset filters</button><a class="btn" href="contact.html#visit" data-modal-open="#book">Tell an agent</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lg" id="areas-table">
+      <div class="wrap">
+        <div class="split sec-head" data-reveal>
+          <div>
+            <p class="label" data-prefix="/">Area guide <span class="sample">Sample</span></p>
+            <h2 class="h2">What each neighbourhood costs</h2>
+          </div>
+          <p class="lead">Typical asking figures from our own desk. Use them to set a range, then ask us what comparable homes actually closed at.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="table">
+            <thead><tr><th scope="col">Neighbourhood</th><th scope="col">Sale, per sq ft</th><th scope="col">Rent, 2 BHK</th><th scope="col">Suits</th><th scope="col">Listed now</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="listings.html?area=Bandra+West">Bandra West</a></th><td data-th="Sale, per sq ft">₹52,000</td><td data-th="Rent, 2 BHK">₹1.15 L</td><td data-th="Suits">People who walk to dinner</td><td data-th="Listed now">2</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Juhu">Juhu</a></th><td data-th="Sale, per sq ft">₹48,500</td><td data-th="Rent, 2 BHK">₹1.05 L</td><td data-th="Suits">Families who want a garden or a beach</td><td data-th="Listed now">2</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Worli">Worli</a></th><td data-th="Sale, per sq ft">₹55,000</td><td data-th="Rent, 2 BHK">₹1.3 L</td><td data-th="Suits">Buyers who want a new tower</td><td data-th="Listed now">2</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Powai">Powai</a></th><td data-th="Sale, per sq ft">₹31,000</td><td data-th="Rent, 2 BHK">₹82,000</td><td data-th="Suits">People who work nearby</td><td data-th="Listed now">2</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Andheri+West">Andheri West</a></th><td data-th="Sale, per sq ft">₹34,000</td><td data-th="Rent, 2 BHK">₹72,000</td><td data-th="Suits">First homes and short commutes</td><td data-th="Listed now">1</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Lower+Parel">Lower Parel</a></th><td data-th="Sale, per sq ft">₹46,000</td><td data-th="Rent, 2 BHK">₹1.2 L</td><td data-th="Suits">People who work in the business district</td><td data-th="Listed now">1</td></tr>
+              <tr><th scope="row"><a href="listings.html?area=Chembur">Chembur</a></th><td data-th="Sale, per sq ft">₹27,000</td><td data-th="Rent, 2 BHK">₹68,000</td><td data-th="Suits">Space for the money</td><td data-th="Listed now">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-lg on-brand" id="tags">
+      <div class="wrap faq-grid">
+        <div data-reveal>
+          <p class="label" data-prefix="/" style="--brand:currentColor">Reading a card</p>
+          <h2 class="h2">What our tags promise</h2>
+          <p class="lead" style="margin-top:1rem">A tag changes the same working day the facts do.</p>
+        </div>
+        <dl class="tagkey" data-reveal style="--i:1">
+          <div><dt><span class="listing-tag">For sale</span></dt><dd>Owner has signed our listing form and we have seen proof of ownership.</dd></div>
+          <div><dt><span class="listing-tag is-rent">For rent</span></dt><dd>Available to move into by the date shown. Occupied homes say so.</dd></div>
+          <div><dt><span class="listing-tag is-new">New launch</span></dt><dd>Under construction, with a MahaRERA project registration we have checked.</dd></div>
+          <div><dt><span class="listing-tag is-note">Price reduced</span></dt><dd>The earlier figure is shown on the home's page, so you can judge the cut.</dd></div>
+          <div><dt><span class="listing-tag is-note">Under offer</span></dt><dd>An offer is accepted but not registered. Back-up viewings are still possible.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-lg" id="next" data-bar-hide>
+      <div class="wrap">
+        <div class="cta has-photo tone-cool" data-reveal>
+          <img class="bg-photo" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&amp;fit=crop&amp;w=1800&amp;h=900&amp;q=75" alt="" width="1800" height="900" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/harbour-cta/1800/900'">
+          <div class="stack" style="--gap:1.25rem">
+            <p class="label" data-prefix="/" style="--brand:currentColor">Off-market</p>
+            <h2 class="h1" style="max-width:14ch">Not on the list yet?</h2>
+            <p class="lead measure">Tell us the street, the size and the date. We call owners we already know before you start looking elsewhere.</p>
+            <div class="btn-row">
+              <a class="btn light" href="contact.html#visit" data-modal-open="#book">Book a viewing <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="btn ghost" href="agents.html#coverage">Find your area agent</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot" id="site-index">
+    <div class="wrap">
+      <div class="idx-mast">
+        <p class="idx-title"><span>/ The index</span>Every street we cover, counted.</p>
+        <dl class="idx-totals">
+          <div><dt>Homes listed</dt><dd>12</dd></div>
+          <div><dt>To buy</dt><dd>6</dd></div>
+          <div><dt>To rent</dt><dd>6</dd></div>
+          <div><dt>Neighbourhoods</dt><dd>7</dd></div>
+        </dl>
+      </div>
+
+      <section class="idx-block" aria-labelledby="idx-areas">
+        <h2 class="idx-head" id="idx-areas"><span>/ A</span> Neighbourhoods, A to Z <span class="sample">Sample counts</span></h2>
+        <ul class="idx-areas">
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">A</span>
+            <a class="idx-name" href="listings.html?area=Andheri+West"><span><small>/01</small>Andheri West</span><b>1<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Andheri+West&amp;kind=Studio"><span>Studios</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Andheri+West&amp;deal=buy">Buy 0</a><span aria-hidden="true">/</span><a href="listings.html?area=Andheri+West&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">B</span>
+            <a class="idx-name" href="listings.html?area=Bandra+West"><span><small>/02</small>Bandra West</span><b>2<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Bandra+West&amp;kind=Apartment"><span>Apartments</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li><li><a href="listings.html?area=Bandra+West&amp;kind=Studio"><span>Studios</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Bandra+West&amp;deal=buy">Buy 1</a><span aria-hidden="true">/</span><a href="listings.html?area=Bandra+West&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">C</span>
+            <a class="idx-name" href="listings.html?area=Chembur"><span><small>/03</small>Chembur</span><b>2<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Chembur&amp;kind=Apartment"><span>Apartments</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li><li><a href="listings.html?area=Chembur&amp;kind=Row+house"><span>Row houses</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Chembur&amp;deal=buy">Buy 1</a><span aria-hidden="true">/</span><a href="listings.html?area=Chembur&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">J</span>
+            <a class="idx-name" href="listings.html?area=Juhu"><span><small>/04</small>Juhu</span><b>2<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Juhu&amp;kind=Apartment"><span>Apartments</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li><li><a href="listings.html?area=Juhu&amp;kind=Villa"><span>Villas</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Juhu&amp;deal=buy">Buy 1</a><span aria-hidden="true">/</span><a href="listings.html?area=Juhu&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">L</span>
+            <a class="idx-name" href="listings.html?area=Lower+Parel"><span><small>/05</small>Lower Parel</span><b>1<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Lower+Parel&amp;kind=Duplex"><span>Duplexes</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Lower+Parel&amp;deal=buy">Buy 0</a><span aria-hidden="true">/</span><a href="listings.html?area=Lower+Parel&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">P</span>
+            <a class="idx-name" href="listings.html?area=Powai"><span><small>/06</small>Powai</span><b>2<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Powai&amp;kind=Apartment"><span>Apartments</span><i class="lead-dots" aria-hidden="true"></i><span class="n">2</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Powai&amp;deal=buy">Buy 1</a><span aria-hidden="true">/</span><a href="listings.html?area=Powai&amp;deal=rent">Rent 1</a></p>
+          </li>
+          <li class="idx-area">
+            <span class="idx-letter" aria-hidden="true">W</span>
+            <a class="idx-name" href="listings.html?area=Worli"><span><small>/07</small>Worli</span><b>2<span class="sr"> homes</span></b></a>
+            <ul><li><a href="listings.html?area=Worli&amp;kind=Apartment"><span>Apartments</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li><li><a href="listings.html?area=Worli&amp;kind=Penthouse"><span>Penthouses</span><i class="lead-dots" aria-hidden="true"></i><span class="n">1</span></a></li></ul>
+            <p class="idx-deal"><a href="listings.html?area=Worli&amp;deal=buy">Buy 2</a><span aria-hidden="true">/</span><a href="listings.html?area=Worli&amp;deal=rent">Rent 0</a></p>
+          </li>
+          <li class="idx-area idx-all">
+            <span class="idx-letter" aria-hidden="true">&amp;</span>
+            <a class="idx-name" href="listings.html"><span><small>/08</small>All of Mumbai</span><b>12<span class="sr"> homes</span></b></a>
+            <p>Looking somewhere we have not indexed? We often hear of homes before they are listed.</p>
+            <p class="idx-deal"><a href="contact.html#visit">Tell us the street</a></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="idx-block" aria-labelledby="idx-kinds">
+        <h2 class="idx-head" id="idx-kinds"><span>/ B</span> By property type</h2>
+        <ul class="idx-kinds"><li><a href="listings.html?kind=Apartment"><b>06</b><span>/ Apartments</span><small>3 to buy · 3 to rent</small></a></li><li><a href="listings.html?kind=Villa"><b>01</b><span>/ Villas</span><small>1 to buy · 0 to rent</small></a></li><li><a href="listings.html?kind=Penthouse"><b>01</b><span>/ Penthouses</span><small>1 to buy · 0 to rent</small></a></li><li><a href="listings.html?kind=Duplex"><b>01</b><span>/ Duplexes</span><small>0 to buy · 1 to rent</small></a></li><li><a href="listings.html?kind=Row+house"><b>01</b><span>/ Row houses</span><small>1 to buy · 0 to rent</small></a></li><li><a href="listings.html?kind=Studio"><b>02</b><span>/ Studios</span><small>0 to buy · 2 to rent</small></a></li></ul>
+      </section>
+
+      <div class="idx-lower">
+        <nav class="idx-block" aria-label="Pages">
+          <h2 class="idx-head"><span>/ C</span> Pages</h2>
+          <ul class="idx-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">Listings</a></li>
+            <li><a href="property.html">Featured property</a></li>
+            <li><a href="sell.html">Sell or let</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="guides.html">Guides</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="idx-block">
+          <h2 class="idx-head"><span>/ D</span> Direct desks <span class="sample">Sample</span></h2>
+          <ul class="idx-desks"><li><a href="tel:+912255500143"><span>Bandra West and Khar</span><i class="lead-dots" aria-hidden="true"></i><span class="n">0143</span><span class="sr">, call Ananya Deshmukh</span></a></li><li><a href="tel:+912255500144"><span>Worli and Lower Parel</span><i class="lead-dots" aria-hidden="true"></i><span class="n">0144</span><span class="sr">, call Rohan Mehta</span></a></li><li><a href="tel:+912255500145"><span>Juhu and Andheri West</span><i class="lead-dots" aria-hidden="true"></i><span class="n">0145</span><span class="sr">, call Farah Sheikh</span></a></li><li><a href="tel:+912255500146"><span>Powai</span><i class="lead-dots" aria-hidden="true"></i><span class="n">0146</span><span class="sr">, call Karan Bhatt</span></a></li><li><a href="tel:+912255500147"><span>Chembur</span><i class="lead-dots" aria-hidden="true"></i><span class="n">0147</span><span class="sr">, call Neha Pillai</span></a></li></ul>
+        </div>
+        <div class="idx-block idx-contact">
+          <h2 class="idx-head"><span>/ E</span> Head office</h2>
+          <a class="idx-phone" href="tel:+912255500142">022 5550 0142</a>
+          <a href="mailto:hello@harbourlinehomes.example">hello@harbourlinehomes.example</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hill+Road+Bandra+West+Mumbai" target="_blank" rel="noopener">4th Floor, Seaface Chambers, Hill Road, Bandra West, Mumbai 400050 <i class="ti ti-external-link" aria-hidden="true"></i></a>
+          <p>Every day, 9 am to 8 pm</p>
+          <div class="social">
+            <a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/" rel="noopener" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+            <a href="https://www.youtube.com/" rel="noopener" aria-label="YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="idx-legal">
+        <p><b>/ RERA</b> MahaRERA Agent Reg. No. A51800000000 <span class="sample">Sample</span>. Project registration numbers for new launches are given on request and can be checked at maharera.maharashtra.gov.in.</p>
+        <p><b>/ Prices and areas</b> Prices, areas and availability are indicative, can change without notice and do not form an offer or contract. Verify every detail before paying any amount.</p>
+        <p id="privacy"><b>/ Privacy</b> Details you send are used only to answer your request and are not sold. Replace this note with your full privacy policy.</p>
+        <p id="terms"><b>/ Terms</b> Our fee is agreed in writing before the first viewing. Replace this note with your full terms of service.</p>
+      </div>
+      <div class="idx-base">
+        <a class="logo" href="index.html">Harbourline <span class="tone">Homes</span></a>
+        <p>&copy; <span data-year>2026</span> Harbourline Homes</p>
+        <p><a href="#privacy">Privacy</a><a href="#terms">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="action-bar" data-action-bar>
+    <a class="btn ghost icon-only" href="tel:+912255500142" aria-label="Call Harbourline Homes"><i class="ti ti-phone" aria-hidden="true"></i></a>
+    <a class="btn" href="contact.html#visit" data-modal-open="#book">Book a viewing</a>
+  </div>
+  <button class="to-top" type="button" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- ===== POP-UP: mobile menu ===== -->
+  <dialog class="drawer" id="menu" aria-label="Menu">
+    <div class="drawer-body">
+      <div class="row" style="justify-content:space-between">
+        <b class="logo">Harbourline <span class="tone">Homes</span></b>
+        <button class="nav-toggle" type="button" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile">
+        <a href="index.html">Home <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="listings.html" aria-current="page">Listings <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="sell.html">Sell <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="agents.html">Agents <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="guides.html">Guides <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="contact.html">Contact <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      </nav>
+      <a class="btn block" href="contact.html#visit" data-modal-open="#book">Book a viewing</a>
+      <p class="small muted" style="margin-top:1rem"><a href="tel:+912255500142"><i class="ti ti-phone" aria-hidden="true"></i> 022 5550 0142</a> &nbsp;·&nbsp; Every day, 9 am to 8 pm</p>
+    </div>
+  </dialog>
+
+  <!-- ===== POP-UP: book a viewing ===== -->
+  <dialog class="modal" id="book" aria-labelledby="book-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem">
+      <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Viewings are free</span>
+      <h2 id="book-title">Book a viewing</h2>
+      <p class="muted small">Takes a minute. The agent for that area calls back within two working hours to confirm a time.</p>
+      <p class="book-ref" data-book-note hidden>About: <b></b></p>
+      <form class="form" data-form method="post" novalidate>
+        <input type="hidden" name="property" value="">
+        <div class="field">
+          <label for="b-name">Full name</label>
+          <input id="b-name" name="name" autocomplete="name" required>
+          <span class="error">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone</label>
+          <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98200 00000" required>
+          <span class="error">Please enter a phone number.</span>
+        </div>
+        <div class="field">
+          <label for="b-area">Property or area</label>
+          <select id="b-area" name="area" required><option value="">Choose an area</option><option>Bandra West</option><option>Juhu</option><option>Worli</option><option>Powai</option><option>Andheri West</option><option>Lower Parel</option><option>Chembur</option><option>Not sure yet</option></select>
+          <span class="error">Please choose an area.</span>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="b-date">Preferred date</label><input id="b-date" name="date" type="date" data-min-today></div>
+          <div class="field"><label for="b-time">Time</label><input id="b-time" name="time" type="time" min="09:00" max="20:00" step="3600"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="b-intent">I am looking to</span>
+          <div class="choices" role="radiogroup" aria-labelledby="b-intent"><label><input type="radio" name="intent" value="buy" checked><span>Buy</span></label><label><input type="radio" name="intent" value="rent"><span>Rent</span></label></div>
+        </div>
+        <label class="check"><input type="checkbox" name="similar" value="yes"><span>Also send me similar homes on WhatsApp</span></label>
+        <div class="field"><label class="check" for="b-ok"><input id="b-ok" type="checkbox" name="consent" required><span>You may call or message me about this request.</span></label><span class="error">Please tick this so an agent can reply.</span></div>
+        <button class="btn block" type="submit">Book a viewing <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details go to one agent only. No spam.</p>
+      </form>
+      <div class="empty" data-form-done hidden><i class="ti ti-circle-check" style="color:var(--brand)" aria-hidden="true"></i><h2>Viewing requested</h2><p>An agent will call the number you gave within two working hours to confirm a time.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <!-- ===== POP-UP: free valuation ===== -->
+  <dialog class="modal" id="valuation-form" aria-labelledby="val-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem">
+      <span class="badge"><i class="ti ti-home" aria-hidden="true"></i> Free, no obligation to list</span>
+      <h2 id="val-title">Get a free valuation</h2>
+      <p class="muted small">We arrange a 30-minute visit, then send a written price range within 48 hours.</p>
+      <form class="form" data-form method="post" novalidate>
+        <div class="field">
+          <label for="v-name">Full name</label>
+          <input id="v-name" name="name" autocomplete="name" required>
+          <span class="error">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="v-phone">Phone</label>
+          <input id="v-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98200 00000" required>
+          <span class="error">Please enter a phone number.</span>
+        </div>
+        <div class="field">
+          <label for="v-area">Where is the property?</label>
+          <select id="v-area" name="area" required><option value="">Choose an area</option><option>Bandra West</option><option>Juhu</option><option>Worli</option><option>Powai</option><option>Andheri West</option><option>Lower Parel</option><option>Chembur</option><option>Elsewhere in Mumbai</option></select>
+          <span class="error">Please choose an area.</span>
+        </div>
+        <div class="field"><label for="v-date">Preferred visit date</label><input id="v-date" name="date" type="date" data-min-today></div>
+        <div class="field">
+          <span class="field-label" id="v-plan">I am thinking of</span>
+          <div class="choices" role="radiogroup" aria-labelledby="v-plan"><label><input type="radio" name="plan" value="sell" checked><span>Selling</span></label><label><input type="radio" name="plan" value="let"><span>Letting</span></label><label><input type="radio" name="plan" value="curious"><span>Just curious</span></label></div>
+        </div>
+        <div class="field"><label class="check" for="v-ok"><input id="v-ok" type="checkbox" name="consent" required><span>You may call or message me about this request.</span></label><span class="error">Please tick this so an agent can reply.</span></div>
+        <button class="btn block" type="submit">Get a free valuation <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay private. No spam.</p>
+      </form>
+      <div class="empty" data-form-done hidden><i class="ti ti-circle-check" style="color:var(--brand)" aria-hidden="true"></i><h2>Request received</h2><p>We will call within one working day to arrange the visit.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <!-- ===== POP-UP: shared read-more (guide summaries, agent profiles) ===== -->
+  <dialog class="modal wide" id="more" aria-label="Details">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body" data-more-body></div>
+  </dialog>
+
+  <div class="toast-zone" aria-live="polite"></div>
+  <script src="assets/ui.js"></script>
+  <script src="assets/page.js"></script>
+</body>
+</html>

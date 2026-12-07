@@ -8,34 +8,41 @@ PHOTO TREATMENT: .tone-soft on every photo
 ICONS         : Tabler Icons (webfont, CDN)
 PRIMARY ACTION: "Book a visit"   SECONDARY: "Call us"
 
-SECTIONS, IN ORDER
-  1. Navbar                 (header#nav)
-  2. Hero                   (section#hero, hanging portraits)
-  3. Trust strip            (section#trust)
-  4. Services               (section#services)
-  5. Team                   (section#team)
-  6. Process                (section#process)
-  7. Numbers                (section#numbers)
-  8. Reviews                (section#reviews)
-  9. Pricing / packages     (section#pricing)
- 10. FAQ                    (section#faq)
- 11. Booking with map       (section#contact)
- 12. CTA                    (section#cta)
- 13. Footer                 (footer#footer)
- Pop-ups: #book (action form), #more (read-more, filled from <template>s), #menu (mobile drawer),
- sticky phone action bar. No login / sign-up (a clinic brochure site has no accounts).
+PAGES
+  index.html           Home: hanging-portraits hero and a short tour of every page
+  services.html        Twelve treatments with filters, symptom guide, tooth-replacement table
+  clear-aligners.html  Flagship treatment: self-check, journey, comparison, instalment calculator
+  team.html            Six profiles, who-is-in-when rota, the studio, hygiene promise
+  pricing.html         Packages, tabbed price list, estimate builder, paying and insurance
+  reviews.html         Rating breakdown, long story, filterable reviews, review form
+  contact.html         Booking form, hours and map, getting here, FAQ, privacy and terms
+  404.html             Page not found (uses relative links: serve it from the site root)
+
+FILES
+  assets/base.css      Shared base styles (copied from the skill, do not edit)
+  assets/ui.js         Shared pop-ups, dropdown, calendar, stepper, forms (do not edit)
+  assets/theme.css     Colours, fonts, radii (:root) and every style for this site
+  assets/page.js       Today highlight, filters, calculators, read-more content
+
+SHARED ON EVERY PAGE
+  Header, "week strip" footer, booking pop-up (#book), read-more pop-up (#more, filled from
+  <template>s), mobile drawer (#menu) and the phone action bar. A change to any of these must
+  be repeated in all eight HTML files.
 
 WHAT TO REPLACE BEFORE LAUNCH
-  - Brand name "BrightSmile Dental Studio", the logo letter in the favicon, <title>, meta and og tags.
+  - Brand name "BrightSmile Dental Studio", the logo letter in the favicon, titles, meta and og tags.
   - Phone +91 20 4000 1234 (search "4000 1234" and "+912040001234"), email hello@brightsmile.example,
-    address "14 Lane 5, Koregaon Park, Pune 411001", opening hours.
-  - Every stock photo (Unsplash hot-links, drafts only): hero portraits, team, services, process.
-    Stock faces are NOT real staff or patients.
-  - Everything marked with the .sample tag: names, reviews, ratings, numbers, prices, credentials.
-  - Map block in #contact (grey .ph block): paste a Google Maps embed iframe.
-  - Form endpoint: search "TODO" in the script. All forms are front-end only until connected.
-  - Privacy / Terms links in the footer, social links, review count and registration wording.
-  - Colours, fonts and radii are all :root tokens (section 2 of the <style>): re-theme there only.
+    address "14 Lane 5, Koregaon Park, Pune 411001".
+  - Opening hours: the footer day tiles (data-open / data-close, 24-hour numbers) drive the "today"
+    highlight; also search "9 am to 8 pm" and "10 am to 2 pm". Time zone: assets/page.js.
+  - Every stock photo (Unsplash hot-links, drafts only). Stock faces are NOT real staff or patients.
+  - Everything marked with the .sample tag: names, reviews, ratings, numbers, prices, credentials,
+    next free slots, rota and travel notes. Calculator prices are in clear-aligners.html and
+    pricing.html (data-price attributes and option values).
+  - Map block in contact.html (.ph block): paste a map embed iframe.
+  - Forms have no back end: see the TODO in assets/ui.js. Connect an endpoint before launch.
+  - Privacy and Terms text in contact.html is a placeholder; social links point to platform home pages.
+  - Colours, fonts and radii are all :root tokens in assets/theme.css: re-theme there only.
 =====================================================================
 -->
 <!doctype html>
@@ -43,891 +50,38 @@ WHAT TO REPLACE BEFORE LAUNCH
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BrightSmile Dental Studio, Pune: gentle dentistry, clear prices</title>
-  <meta name="description" content="Check-ups, whitening, braces and implants in Koregaon Park, Pune. Same-week visits, prices in writing before treatment. Book a visit online.">
+  <title>BrightSmile Dental Studio, Pune: gentle dentistry</title>
+  <meta name="description" content="Check-ups, whitening, braces and implants in Koregaon Park, Pune. Same-week visits and prices in writing before treatment.">
   <meta name="theme-color" content="#f8fbf9">
-  <meta property="og:title" content="BrightSmile Dental Studio, Pune">
-  <meta property="og:description" content="Gentle dentistry with clear prices. Book a visit online or call us.">
+  <meta property="og:title" content="BrightSmile Dental Studio, Pune: gentle dentistry">
+  <meta property="og:description" content="Check-ups, whitening, braces and implants in Koregaon Park, Pune. Same-week visits and prices in writing before treatment.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&h=630&q=75">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230b7a54'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-  <!-- for a live site, replace @latest above with a fixed version number -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-/* ===================== 1. base.css (pasted unchanged) ===================== */
-/* ==========================================================================
-   SHOWCASE WEB DESIGN - base.css
-   Paste this whole file into a <style> tag (or import it), then override the
-   tokens in :root with the chosen style direction. Every class below is
-   documented in references/css-toolkit.md.
-   ========================================================================== */
-
-/* ---------- 1. TOKENS (override per style direction) ---------- */
-:root {
-  /* colour */
-  --bg: #ffffff;            /* page background */
-  --surface: #f6f6f4;       /* cards, soft panels */
-  --ink: #111312;           /* headings, primary text */
-  --muted: #6b716e;         /* body copy, captions */
-  --line: #e4e6e3;          /* hairlines, card borders */
-  --brand: #255c43;         /* the one dominant brand colour */
-  --on-brand: #ffffff;      /* text on brand */
-  --accent: #ffcc00;        /* the single spark colour, used rarely */
-  --on-accent: #111312;
-
-  /* type */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-hand: "Caveat", "Segoe Script", cursive;
-  --fs-mega: clamp(4rem, 1rem + 15vw, 15rem);
-  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 6rem);
-  --fs-h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
-  --fs-body: 1rem;
-  --fs-sm: 0.875rem;
-  --fs-xs: 0.75rem;
-  --track-tight: -0.035em;  /* headings */
-  --weight-display: 600;
-
-  /* shape and space */
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 28px;
-  --r-xl: 40px;
-  --r-pill: 999px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);      /* page side padding */
-  --section: clamp(4.5rem, 9vw, 9rem);      /* vertical gap between sections */
-  --maxw: 1240px;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.28);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------- 2. RESET + BASE ---------- */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-[hidden] { display: none !important; }
-img, svg, video { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--track-tight);
-  line-height: 1.04;
-  text-wrap: balance;
-}
-p { text-wrap: pretty; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
-
-/* ---------- 3. LAYOUT ---------- */
-.wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
-.section { padding-block: calc(var(--section) / 2); }
-.section-lg { padding-block: var(--section); }
-.stack > * + * { margin-top: var(--gap, 1rem); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 1rem); }
-.grid { display: grid; gap: var(--gap, 1.25rem); }
-/* MOBILE FIRST: every grid is one column by default and gains columns in section 14 */
-.grid > *, .split > *, .bento > * { min-width: 0; }
-/* heading on the left, supporting copy on the right (see Axion / Talk To Wes) */
-.split { display: grid; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
-/* big rounded colour block inset from the page edges ("island") */
-.island { border-radius: var(--r-lg); padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--surface); position: relative; }
-.island.brand { background: var(--brand); color: var(--on-brand); }
-.island.accent { background: var(--accent); color: var(--on-accent); }
-.island.dark { background: var(--ink); color: var(--bg); }
-.center { text-align: center; }
-.center > * { margin-inline: auto; }
-.measure { max-width: 34rem; }
-.measure-sm { max-width: 24rem; }
-
-/* ---------- 4. TYPE ---------- */
-.mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.05em; }
-.display { font-size: var(--fs-display); line-height: 0.98; }
-.h1 { font-size: var(--fs-h1); }
-.h2 { font-size: var(--fs-h2); line-height: 1.06; }
-.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
-.lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.55; }
-.small { font-size: var(--fs-sm); }
-.muted { color: var(--muted); }
-.island.brand .muted, .island.dark .muted, .island.accent .muted, .on-dark .muted, .on-brand .muted,
-.island.brand .lead, .island.dark .lead, .island.accent .lead, .on-dark .lead, .on-brand .lead, .has-photo .lead, .has-photo .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
-/* two-tone heading: wrap the quieter half in <span class="tone"> */
-.tone { color: color-mix(in srgb, currentColor 55%, transparent); }
-.hl { color: var(--brand); }                       /* coloured key words */
-.hl-grad { background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; transform: rotate(-6deg); display: inline-block; }
-/* small uppercase label. Add data-prefix="/" for the slash style */
-.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.label[data-prefix]::before { content: attr(data-prefix); margin-right: 0.15em; color: var(--brand); }
-/* eyebrow pill with a dot */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.4rem 0.85rem; border-radius: var(--r-pill);
-  font-size: var(--fs-sm); font-weight: 500;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-}
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
-.eyebrow.plain::before { display: none; }
-
-/* ---------- 5. BUTTONS ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 48px; padding: 0.8rem 1.4rem;
-  border-radius: var(--r-pill); border: 1.5px solid transparent;
-  background: var(--brand); color: var(--on-brand);
-  font-weight: 600; font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-.btn:active { transform: translateY(0); }
-.btn.ink { background: var(--ink); color: var(--bg); }
-.btn.accent { background: var(--accent); color: var(--on-accent); }
-.btn.light { background: #fff; color: #111; }
-.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
-.btn.square { border-radius: var(--r-sm); }
-/* text link with arrow */
-.link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
-.link::after { content: "\2192"; transition: transform 0.3s var(--ease); }
-.link:hover::after { transform: translateX(4px); }
-/* button with a circle icon nested at the end: <a class="btn has-dot">Book <span class="dot">&#8599;</span></a> */
-.btn.has-dot { padding-right: 0.4rem; }
-.btn .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--on-brand); color: var(--brand); font-size: 0.95rem; transition: transform 0.4s var(--ease); }
-.btn:hover .dot { transform: rotate(45deg); }
-/* round icon button (arrows, carousel controls) */
-.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s; }
-.icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.icon-btn.square { border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); border-color: transparent; }
-/* dashed ring (spa / craft feel) */
-.btn.ring { outline: 1.5px dashed var(--brand); outline-offset: 5px; }
-/* hard offset shadow (playful pop) */
-.btn.pop { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-.btn.pop:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-
-/* ---------- 6. CARDS + SMALL PARTS ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 2.2vw, 2rem); }
-.card.white { background: #fff; box-shadow: var(--shadow-soft); }
-.card.hover { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.card.hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.sticker { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--ink); padding: 1rem 1.15rem; transform: rotate(var(--tilt, -3deg)); }
-.glass { background: color-mix(in srgb, #fff 14%, transparent); border: 1px solid color-mix(in srgb, #fff 26%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-radius: var(--r-md); }
-.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid currentColor; font-size: var(--fs-sm); font-weight: 500; }
-.chip.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-.icon-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 1.3rem; }
-.avatars { display: inline-flex; }
-.avatars > * { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; overflow: hidden; margin-left: -10px; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
-.avatars > *:first-child { margin-left: 0; }
-.stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.95rem; }
-.divider { height: 1px; background: var(--line); border: 0; }
-/* stat: big number + caption. Put several in .stats to get vertical rules */
-.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); font-weight: var(--weight-display); letter-spacing: -0.04em; line-height: 1; }
-.stat span { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 14rem; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
-.stats > .stat { padding: 0.25rem clamp(1rem, 2.5vw, 2.25rem); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-.stats > .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
-
-/* ---------- 7. MEDIA ---------- */
-.media { position: relative; overflow: hidden; border-radius: var(--r-lg);
-  /* soft brand gradient shows while a photo loads, or if it fails */
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, var(--surface)), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 26%, var(--surface)), transparent 55%), var(--surface); }
-/* one photo treatment per page, so mixed stock photos look like one shoot */
-.tone-soft > img { filter: saturate(0.85) contrast(0.96) brightness(1.03); }
-.tone-warm > img { filter: saturate(0.9) sepia(0.14) contrast(0.97) brightness(1.03); }
-.tone-cool > img { filter: saturate(0.82) hue-rotate(-6deg) contrast(1.03) brightness(1.02); }
-.tone-mono > img { filter: grayscale(1) contrast(1.08); }
-.media.tint > img { filter: grayscale(1) contrast(1.1); }
-.media.tint::after { content: ""; position: absolute; inset: 0; background: var(--brand); mix-blend-mode: multiply; opacity: 0.72; pointer-events: none; }
-.media.tint.light::after { mix-blend-mode: screen; opacity: 0.5; }
-.media.scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.12) 55%, transparent); pointer-events: none; }
-.media.scrim > *:not(img):not(video) { z-index: 2; }
-/* full-bleed photo behind a section: <section class="has-photo"><img class="bg-photo" ...> */
-.has-photo { position: relative; isolation: isolate; color: #fff; }
-.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.has-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3)); }
-.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
-.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
-.ratio-portrait { aspect-ratio: 4 / 5; }
-.ratio-tall { aspect-ratio: 3 / 4.4; }
-.ratio-wide { aspect-ratio: 16 / 9; }
-.ratio-square { aspect-ratio: 1; }
-.media.zoom > img { transition: transform 0.9s var(--ease); }
-.media.zoom:hover > img { transform: scale(1.05); }
-/* caption on a dark gradient at the bottom of a photo */
-.media .caption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent); }
-/* small floating label on top of a photo: style="--x:20%;--y:65%" */
-.pin { position: absolute; left: var(--x, 50%); top: var(--y, 50%); padding: 0.4rem 0.8rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; color: #fff; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
-/* labelled placeholder, only for things stock cannot supply (product shots, app screens, maps) */
-.ph { display: grid; place-items: center; text-align: center; padding: 1rem; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 45%, #fff), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 40%, #fff), transparent 55%), var(--surface); }
-
-/* ---------- 8. SIGNATURE MOVES ---------- */
-
-/* 8.1 NOTCH - a tab in the page colour carved out of a panel's corner, with
-   smooth inverted corners. Put <div class="notch tl">...</div> inside any
-   position:relative panel (.island, .media). Variants: tl, tr, bl, br, tc.
-   --notch-bg must equal the colour BEHIND the panel. */
-.notch { position: absolute; z-index: 2; background: var(--notch-bg, var(--bg)); color: var(--ink); padding: var(--notch-pad, 0.75rem 1.25rem); --nr: var(--r-md); }
-.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
-.notch.tl { top: 0; left: 0; border-bottom-right-radius: var(--nr); padding-top: 0; padding-left: 0; }
-.notch.tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tl::after { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr { top: 0; right: 0; border-bottom-left-radius: var(--nr); padding-top: 0; padding-right: 0; }
-.notch.tr::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr::after { right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl { bottom: 0; left: 0; border-top-right-radius: var(--nr); padding-bottom: 0; padding-left: 0; }
-.notch.bl::before { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl::after { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br { bottom: 0; right: 0; border-top-left-radius: var(--nr); padding-bottom: 0; padding-right: 0; }
-/* the two sides touching the panel edge have no padding by design; pad the content inside the notch if needed */
-.notch.br::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br::after { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-/* top-centre notch that holds a floating nav */
-.notch.tc { top: 0; left: 50%; transform: translateX(-50%); border-radius: 0 0 var(--nr) var(--nr); padding-top: 0; }
-.notch.tc::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tc::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-
-/* 8.2 MARQUEE - duplicate the children once so the loop is seamless.
-   Horizontal: <div class="marquee"><div class="marquee-track">A B C A B C</div></div>
-   Vertical wall: <div class="marquee vertical" style="height:560px"> ... */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { display: flex; align-items: center; gap: var(--gap, 3rem); width: max-content; padding-right: var(--gap, 3rem); animation: marquee-x var(--speed, 32s) linear infinite; }
-.marquee.vertical { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-.marquee.vertical .marquee-track { flex-direction: column; align-items: stretch; width: auto; padding-right: 0; padding-bottom: var(--gap, 1.25rem); gap: var(--gap, 1.25rem); animation-name: marquee-y; }
-.marquee.reverse .marquee-track { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee.plain { -webkit-mask-image: none; mask-image: none; }
-@keyframes marquee-x { to { transform: translateX(-50%); } }
-@keyframes marquee-y { to { transform: translateY(-50%); } }
-
-/* 8.3 RIBBONS - two crossing diagonal bands of repeating text */
-.ribbons { position: relative; height: clamp(110px, 14vw, 170px); overflow: hidden; }
-.ribbon { position: absolute; left: -5%; width: 110%; top: 50%; padding: 0.7rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.04em; text-transform: uppercase; transform: translateY(-50%) rotate(var(--rot, -2.5deg)); }
-.ribbon + .ribbon { --rot: 2deg; background: color-mix(in srgb, var(--brand) 62%, #fff); }
-
-/* 8.4 FAN - a row of cards curved in 3D like a coverflow.
-   <div class="fan"><div class="fan-item" style="--i:-3">...</div> ... --i from -3 to 3 */
-.fan { display: flex; justify-content: center; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); perspective: 1400px; padding-block: 2rem; }
-.fan-item { --i: 0; flex: 0 0 clamp(120px, 14vw, 215px); aspect-ratio: 3 / 4.3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lift);
-  transform: rotateY(calc(var(--i) * -13deg)) translateZ(calc(max(var(--i), -1 * var(--i)) * 46px)) scale(calc(1 + max(var(--i), -1 * var(--i)) * 0.045));
-  transition: transform 0.6s var(--ease); }
-.fan-item:hover { transform: rotateY(0) translateZ(60px) scale(1.04); z-index: 2; }
-.fan-item > img { width: 100%; height: 100%; object-fit: cover; }
-
-/* 8.5 HANG - portraits at staggered heights hanging from thin lines.
-   <div class="hang"><figure style="--drop:60px">...</figure> ... */
-.hang { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.5rem, 1.4vw, 1.1rem); }
-.hang > * { position: relative; flex: 0 1 150px; aspect-ratio: 4 / 5; margin-top: var(--drop, 0px); border-radius: var(--r-md); overflow: visible; }
-.hang > * > img, .hang > * > .ph { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.hang > *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: var(--line); }
-/* faint vertical column lines behind a section */
-.col-lines { background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); }
-
-/* 8.6 POP-OUT - a cut-out person rising out of a coloured shape. The image
-   must be a transparent PNG; it overflows the top and is clipped at the bottom.
-   <div class="popout" style="--shape:#ff5a1f"><img src="person.png" alt=""></div> */
-.popout { position: relative; aspect-ratio: 1; }
-.popout::before { content: ""; position: absolute; inset: 22% 0 0 0; background: var(--shape, var(--brand)); border-radius: var(--shape-r, 46% 46% 12% 12% / 40% 40% 12% 12%); }
-.popout > img { position: absolute; inset: auto 0 0 0; width: 100%; height: 118%; object-fit: contain; object-position: bottom; clip-path: inset(-30% 0 0 0 round 0 0 12% 12%); }
-/* organic blob with a hard offset shadow behind a cut-out */
-.blob { position: relative; aspect-ratio: 1; }
-.blob::before, .blob::after { content: ""; position: absolute; inset: 8%; border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%; }
-.blob::before { background: var(--ink); transform: translate(10px, 10px); }
-.blob::after { background: radial-gradient(circle at 30% 30%, var(--accent) 0 58%, transparent 58.5%), var(--brand); }
-.blob > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-
-/* 8.7 GHOST WORD - giant faint word behind a hero subject. The parent needs .has-ghost
-   (positioned + clipped). Not related to .btn.ghost, which is the outline button. */
-.has-ghost { position: relative; overflow: hidden; }
-.has-ghost > *:not(.ghost-word):not(.glow):not(.float) { position: relative; z-index: 1; }
-.ghost-word { position: absolute; inset-inline: 0; z-index: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, currentColor 9%, transparent); pointer-events: none; user-select: none; }
-.ghost-word.outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 22%, transparent); }
-
-/* 8.8 TAG ON MEGA TYPE - small label overlapping a giant word */
-.mega-wrap { position: relative; display: inline-block; }
-.mega-tag { position: absolute; left: 9%; top: 46%; padding: 0.35rem 0.9rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; border-radius: 4px; }
-
-/* 8.9 SPIN BADGE - circular rotating text. See css-toolkit.md for the SVG */
-.spin-badge { width: 110px; height: 110px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; position: relative; }
-.spin-badge svg { position: absolute; inset: 6px; animation: spin 16s linear infinite; }
-.spin-badge svg text { fill: currentColor; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* 8.10 CURSOR TAG + SELECTION BOX - design-tool motif */
-.cursor-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); display: inline-flex; align-items: flex-start; gap: 2px; font-size: var(--fs-xs); font-weight: 600; z-index: 3; pointer-events: none; }
-.cursor-tag::before { content: ""; width: 14px; height: 14px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 38%, 52% 52%, 38% 100%); }
-.cursor-tag span { margin-top: 10px; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--c, var(--accent)); color: var(--on-accent); }
-.select-box { position: relative; display: inline-block; padding: 0.05em 0.25em; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.select-box::before, .select-box::after { content: ""; position: absolute; width: 8px; height: 8px; background: #fff; border: 1px solid var(--accent); }
-.select-box::before { top: -5px; left: -5px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
-.select-box::after { bottom: -5px; right: -5px; }
-
-/* 8.11 CALLOUT - product annotation with a leader line: style="--x:62%;--y:30%" */
-.callout { position: absolute; left: var(--x); top: var(--y); padding: 0.25rem 0.5rem; background: color-mix(in srgb, var(--brand) 14%, #fff); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; }
-.callout::before { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 1px; background: var(--ink); }
-.callout::after { content: ""; position: absolute; right: calc(100% + 44px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-
-/* 8.12 GLOW - soft colour light behind content: style="--c:#ff7a3d;--x:0%;--y:60%" */
-.glow { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--size, 42vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--brand)) 55%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; z-index: 0; }
-/* pastel sky gradient for SaaS heroes */
-.sky { background: radial-gradient(60% 55% at 15% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%), radial-gradient(60% 60% at 85% 10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), linear-gradient(var(--bg), var(--bg)); }
-/* float decoration (emoji circles, sparkles): style="--x:8%;--y:20%;--d:1.2s" */
-.float { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / 0.38); font-size: 1.4rem; animation: bob 5s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes bob { to { transform: translateY(-14px) rotate(6deg); } }
-
-/* ---------- 9. COMPONENT PATTERNS ---------- */
-/* floating pill nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
-.nav-links { display: none; gap: clamp(1rem, 2.5vw, 2.25rem); font-size: var(--fs-sm); font-weight: 500; }
-.nav-links a { opacity: 0.72; transition: opacity 0.2s; }
-.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
-.nav.pill { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0.5rem 0.5rem 0.5rem 1.25rem; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
-/* numbered list where one row is active and the rest are dimmed */
-.steps > * { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: 0.42; transition: opacity 0.3s; }
-.steps > *:hover, .steps > .is-active { opacity: 1; }
-.steps .num { font-size: var(--fs-sm); font-weight: 600; opacity: 0.8; }
-/* accordion built on <details> so it works without JavaScript */
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-weight: 600; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 400; transition: transform 0.3s var(--ease); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 44rem; }
-.faq.boxed details { border: 1px solid var(--line); border-radius: var(--r-md); padding-inline: 1.25rem; background: var(--surface); margin-bottom: 0.75rem; }
-/* bento grid: 6 columns, children choose span */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
-.bento > * { grid-column: span 6; }
-/* horizontal snap carousel that peeks the next card */
-.rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
-/* heading followed by a long arrow line that fills the space */
-.arrow-line { flex: 1; min-width: 60px; height: 1px; background: currentColor; position: relative; }
-.arrow-line::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
-/* logo row */
-.logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 32%, transparent); }
-.logos > *:hover { color: var(--ink); }
-
-/* ---------- 10. MOTION ---------- */
-/* Add class "js" to <html> with the script in css-toolkit.md. Without JS, content stays visible. */
-.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-}
-
-/* ---------- 11. ICONS (Tabler Icons webfont: <i class="ti ti-arrow-up-right"></i>) ---------- */
-.ti { font-size: 1.25em; line-height: 1; vertical-align: -0.15em; }
-.btn .ti, .link .ti, .chip .ti { font-size: 1.15em; }
-.icon-tile .ti { font-size: 1.5rem; color: var(--brand); }
-.icon-btn .ti { font-size: 1.25rem; }
-.link.no-arrow::after { display: none; }
-
-/* ---------- 12. FORMS ---------- */
-.field { display: grid; gap: 0.4rem; }
-.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: 600; }
-.field .hint { font-size: var(--fs-xs); color: var(--muted); }
-.field .error { font-size: var(--fs-xs); color: #c62828; display: none; }
-.input, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
-  width: 100%; min-height: 52px; padding: 0.8rem 1rem;
-  font: inherit; font-size: 1rem; /* 16px stops iOS zooming on focus */ color: var(--ink);
-  background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.field textarea { min-height: 120px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.field input:focus, .field select:focus, .field textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #c62828; }
-.field.is-invalid .error { display: block; }
-/* input with a leading icon: <div class="input-icon"><i class="ti ti-mail"></i><input ...></div> */
-.input-icon { position: relative; }
-.input-icon > .ti { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.input-icon > input { padding-left: 2.9rem !important; }
-.input-icon > .peek { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
-.form { display: grid; gap: 1rem; }
-.form-row { display: grid; gap: 1rem; }
-.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
-.check input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
-.btn.block { width: 100%; }
-.btn[disabled], .btn.is-loading { opacity: 0.6; pointer-events: none; }
-.btn.is-loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
-.or { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-/* inline email capture: <form class="subscribe"><input ...><button class="btn">Join</button></form> */
-.subscribe { display: flex; gap: 0.4rem; padding: 0.35rem; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-pill); max-width: 28rem; }
-.subscribe input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 0.9rem; font: inherit; font-size: 1rem; color: var(--ink); outline: none; }
-/* CUSTOM DROPDOWN - write a normal <select>; the script in components.md replaces it with
-   this themed menu and keeps the real select (hidden) for the form value. */
-.select { position: relative; }
-.select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 52px; padding: 0.8rem 1rem; text-align: left; font-size: 1rem; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
-.select-btn .ti { color: var(--muted); transition: transform 0.3s var(--ease); }
-.select-btn.is-placeholder > span { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.select.is-open .select-btn, .select-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.select.is-open .select-btn .ti { transform: rotate(180deg); }
-.select-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow: auto; padding: 0.35rem; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s; }
-.select.is-open .select-menu { opacity: 1; visibility: visible; transform: none; }
-.select.drop-up .select-menu { top: auto; bottom: calc(100% + 6px); }
-.select-menu > li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0.6rem 0.8rem; border-radius: calc(var(--r-md) - 6px); font-size: 0.95rem; cursor: pointer; }
-.select-menu > li.is-active { background: var(--surface); }
-.select-menu > li[aria-selected="true"] { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font-weight: 600; }
-.select-menu > li[aria-selected="true"]::after { content: "\ea5e"; font-family: "tabler-icons"; font-weight: 400; }
-.field.is-invalid .select-btn { border-color: #c62828; }
-/* CHOICE CHIPS - for five options or fewer use these instead of a dropdown:
-   <div class="choices"><label><input type="radio" name="time" value="am" checked><span>Morning</span></label> ... */
-.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.choices label { position: relative; cursor: pointer; }
-.choices input { position: absolute; opacity: 0; inset: 0; }
-.choices span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: var(--fs-sm); font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
-.choices input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.choices input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
-/* date and time fields: themed, with a Tabler icon instead of the browser's glyph */
-.field input[type="date"], .field input[type="time"] { accent-color: var(--brand); }
-.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-/* segmented tabs (login / sign up, monthly / yearly) */
-.tabs { display: inline-flex; padding: 0.3rem; gap: 0.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
-.tabs > button { min-height: 40px; padding: 0.5rem 1.1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
-.tabs > button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
-[data-tab-panel][hidden] { display: none; }
-
-/* ---------- 13. OVERLAYS + SMALL SITE PARTS ---------- */
-/* 13.1 MODAL - native <dialog class="modal">. Bottom sheet on phones, centred card on larger screens. */
-.modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0 0; padding: 0; border: 0; color: var(--ink); background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-lift); overflow: auto; overscroll-behavior: contain; }
-.modal::backdrop { background: rgb(10 12 11 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.modal[open] { animation: sheet-up 0.45s var(--ease); }
-.modal[open]::backdrop { animation: fade-in 0.3s ease; }
-.modal-body { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
-.modal-body::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: -0.5rem auto 1rem; } /* sheet grabber */
-.modal-close { position: sticky; float: right; top: 0.75rem; margin: 0.75rem 0.75rem 0 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
-.modal-close:hover { background: var(--ink); color: var(--bg); }
-.modal h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; }
-@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
-@keyframes pop-in { from { transform: translateY(16px) scale(0.97); opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; } }
-html:has(dialog[open]) { overflow: hidden; }
-
-/* 13.2 MOBILE MENU - a full-height drawer, also a <dialog> */
-.nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.3rem; }
-.drawer { width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
-.drawer::backdrop { background: rgb(10 12 11 / 0.5); }
-.drawer[open] { animation: drawer-in 0.45s var(--ease); }
-@keyframes drawer-in { from { transform: translateX(100%); } }
-.drawer-body { display: flex; flex-direction: column; min-height: 100%; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
-.drawer-links { display: grid; margin-block: 1.5rem auto; }
-.drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.6rem; font-weight: var(--weight-display); letter-spacing: var(--track-tight); }
-
-/* 13.3 STICKY ACTION BAR - phones only; keeps the primary action under the thumb */
-.action-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; gap: 0.6rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.45s var(--ease); }
-.action-bar.is-shown { transform: none; }
-.action-bar .btn { flex: 1; }
-.action-bar .btn.icon-only { flex: 0 0 50px; padding: 0; }
-body:has(.action-bar) { padding-bottom: 76px; }
-
-/* 13.4 TOAST */
-.toast-zone { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: grid; gap: 0.5rem; width: min(100% - 2rem, 380px); pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); box-shadow: var(--shadow-lift); animation: pop-in 0.4s var(--ease); }
-
-/* 13.5 COOKIE NOTICE */
-.cookie { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 420px; padding: 1.1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); font-size: var(--fs-sm); }
-.cookie[hidden] { display: none; }
-.cookie .row { margin-top: 0.9rem; --gap: 0.5rem; }
-.cookie .btn { min-height: 42px; padding: 0.6rem 1rem; flex: 1; }
-
-/* 13.6 BACK TO TOP + FLOATING CHAT / WHATSAPP */
-.to-top, .fab { position: fixed; right: 1rem; z-index: 35; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--shadow-soft); font-size: 1.3rem; }
-.to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); transform: translateY(10px); }
-.to-top.is-shown { opacity: 1; pointer-events: auto; transform: none; }
-.fab { bottom: calc(1rem + env(safe-area-inset-bottom)); background: var(--brand); color: var(--on-brand); }
-
-/* 13.7 OTHER SMALL PARTS */
-.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: 0.7rem 1rem; background: var(--ink); color: var(--bg); border-radius: var(--r-sm); }
-.skip-link:focus { top: 1rem; }
-.announce { display: flex; justify-content: center; align-items: center; gap: 0.6rem; padding: 0.6rem var(--gutter); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); text-align: center; }
-.badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
-.badge.solid { background: var(--brand); color: var(--on-brand); }
-.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
-.crumbs a:hover { color: var(--ink); }
-.crumbs > * + *::before { content: "/"; margin-right: 0.4rem; opacity: 0.5; }
-.pager { display: flex; justify-content: center; gap: 0.4rem; }
-.pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
-.pager > [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.dots { display: flex; gap: 0.4rem; }
-.dots > * { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.3s var(--ease); }
-.dots > .is-active { width: 26px; border-radius: 8px; background: currentColor; }
-.skeleton { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, color-mix(in srgb, var(--surface) 60%, #fff) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
-.empty { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding: 3rem 1rem; color: var(--muted); }
-.empty .ti { font-size: 2.5rem; }
-.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); }
-/* text that is clamped until "Read more" opens the full version in a modal */
-.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
-::selection { background: var(--brand); color: var(--on-brand); }
-.only-desktop { display: none !important; }
-/* slim themed scrollbars inside pop-ups, menus and rails instead of the chunky system ones */
-.modal, .drawer, .select-menu { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
-/* small visible marker for sample reviews, numbers and logos the owner must replace */
-.sample { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px dashed currentColor; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; vertical-align: middle; }
-/* let a block inside .wrap run to the right / left edge of the screen */
-.bleed-r { margin-right: calc(50% - 50vw); }
-.bleed-l { margin-left: calc(50% - 50vw); }
-section[id] { scroll-margin-top: 90px; }
-
-/* ---------- 14. RESPONSIVE - MOBILE FIRST ----------
-   Everything above is the phone layout (from 320px). The steps below only ADD
-   columns and size as the screen grows. Breakpoints: 480 large phone,
-   640 small tablet, 960 laptop, 1280 desktop, 1600 wide. */
-.fan-item:nth-child(-n + 2), .fan-item:nth-last-child(-n + 2) { display: none; }
-.hang > *:nth-child(n + 6) { display: none; }
-.rail > * { flex-basis: 82%; }
-.btn-row { display: grid; gap: 0.6rem; }             /* buttons stack and fill the width on phones */
-.btn-row > .btn { width: 100%; }
-
-@media (min-width: 480px) {
-  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-  .btn-row > .btn { width: auto; }
-  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 640px) {
-  .cols-2, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento > .w2, .bento > .w3, .bento > .w4 { grid-column: span 3; }
-  .island { border-radius: var(--r-xl); }
-  .notch { --nr: var(--r-lg); }
-  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .stats > .stat:nth-child(odd) { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: clamp(1rem, 2.5vw, 2.25rem); }
-  .stats > .stat:first-child { border-left: 0; padding-left: 0; }
-  .fan-item:nth-child(2), .fan-item:nth-last-child(2) { display: block; }
-  .hang > *:nth-child(n + 6) { display: block; }
-  .rail > * { flex-basis: clamp(280px, 42vw, 380px); }
-  /* modal becomes a centred card */
-  .modal { width: min(100% - 2rem, var(--modal-w, 480px)); margin: auto; border-radius: var(--r-lg); max-height: 88dvh; }
-  .modal.wide { --modal-w: 860px; }
-  .modal[open] { animation-name: pop-in; }
-  .modal-body { padding: 2rem; }
-  .modal-body::before { display: none; }
-  .toast-zone { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; }
-  .cookie { right: auto; left: 1.5rem; bottom: 1.5rem; }
-}
-@media (min-width: 960px) {
-  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
-  .bento > .w2 { grid-column: span 2; }
-  .bento > .w3 { grid-column: span 3; }
-  .bento > .w4 { grid-column: span 4; }
-  .nav-links { display: flex; }
-  .nav-toggle { display: none; }
-  .fan-item:nth-child(1), .fan-item:nth-last-child(1) { display: block; }
-  .rail > * { flex-basis: clamp(280px, 30vw, 380px); }
-  .action-bar { display: none; }
-  body:has(.action-bar) { padding-bottom: 0; }
-  .to-top { bottom: 1.5rem; right: 1.5rem; }
-  .fab { right: 1.5rem; bottom: 1.5rem; }
-  .fab ~ .to-top, .to-top:has(~ .fab) { bottom: 5.5rem; }
-  .only-desktop { display: revert !important; }
-  .only-mobile { display: none !important; }
-}
-@media (min-width: 1600px) {
-  :root { --maxw: 1360px; }
-}
-/* touch devices: no hover lift, so nothing sticks after a tap */
-@media (hover: none) {
-  .btn:hover, .card.hover:hover { transform: none; box-shadow: none; }
-  .media.zoom:hover > img { transform: none; }
-}
-
-
-/* ===================== 2. DIRECTION TOKENS: Gallery Minimal + Mint Ledger ===================== */
-:root {
-  --bg: #f8fbf9; --surface: #eef5f1; --ink: #0f1f18; --muted: #526459; --line: #dbe7e0;
-  --brand: #0b7a54; --on-brand: #ffffff; --accent: #b8f2d5; --on-accent: #0f1f18;
-  --font-display: "Poppins", system-ui, sans-serif;
-  --font-body: "Poppins", system-ui, sans-serif;
-  --weight-display: 600; --track-tight: -0.04em;
-  --r-md: 18px; --r-lg: 24px; --r-xl: 32px;
-}
-
-/* ===================== 3. PAGE CSS (mobile first) ===================== */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.btn.ink:hover { background: var(--brand); color: var(--on-brand); }
-.btn.sm { min-height: 44px; padding: 0.6rem 1.1rem; }
-.link { min-height: 44px; }
-
-/* --- Navbar --- */
-.site-header { position: sticky; top: 0; z-index: 30; transition: background 0.3s, box-shadow 0.3s; }
-[data-nav].is-stuck { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-.site-header .nav { padding-block: 0.75rem; }
-.logo { display: inline-flex; align-items: center; gap: 0.55rem; }
-.logo .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--brand); color: var(--on-brand); font-size: 1.15rem; }
-.logo small { display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); line-height: 1; margin-top: 3px; }
-.logo span.name { line-height: 1; }
-.nav-links a { position: relative; }
-.nav-links a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; border-radius: 50%; background: var(--brand); transform: translateX(-50%); }
-.nav-right { display: flex; align-items: center; gap: 0.75rem; }
-.nav-phone, .nav-cta { display: none; }
-.nav-phone { align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 600; min-height: 44px; }
-.nav-phone .ti { color: var(--brand); }
-
-/* --- Hero H3: hanging portraits --- */
-.hero { position: relative; overflow: hidden; padding-bottom: clamp(3.5rem, 8vw, 7rem); }
-.hero-hang { --dk: 0.5; width: min(100% - 1.5rem, 1560px); margin-inline: auto; }
-.hero .hang { gap: clamp(0.3rem, 1.1vw, 1.1rem); }
-.hero .hang > * { margin-top: calc(var(--drop, 0px) * var(--dk)); box-shadow: var(--shadow-soft); }
-.hang-tag { display: none; position: absolute; left: 50%; bottom: 0.5rem; transform: translateX(-50%); padding: 0.2rem 0.6rem; border-radius: var(--r-pill); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: rgb(255 255 255 / 0.9); color: var(--ink); white-space: nowrap; }
-.hero-copy { position: relative; text-align: center; margin-top: clamp(1.75rem, 4vw, 3.5rem); }
-.hero-title { font-size: clamp(2.35rem, 1rem + 5.4vw, 5.5rem); line-height: 1; max-width: 13.5em; margin-inline: auto; }
-.hero-copy .lead { max-width: 34rem; margin: 1.25rem auto 0; }
-.hero-actions { margin-top: 1.75rem; justify-items: center; justify-content: center; }
-.hero-actions .link { justify-content: center; }
-.hero-proof { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 0.9rem; margin-top: 1.1rem; font-size: var(--fs-sm); color: var(--muted); }
-.hero-proof .stars { display: inline-flex; gap: 2px; font-size: 0.9rem; }
-.hero-proof b { color: var(--ink); font-weight: 600; }
-.tag-tilt { display: none; position: absolute; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; transform: rotate(var(--rot, -5deg)); box-shadow: var(--shadow-soft); pointer-events: none; }
-.tag-a { left: 1%; top: -0.5rem; --rot: -6deg; background: var(--accent); color: var(--on-accent); }
-.tag-b { right: 2%; top: 46%; --rot: 5deg; background: var(--ink); color: var(--bg); }
-
-/* --- Trust strip --- */
-.trust { background: var(--surface); }
-.trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.trust-item { display: grid; gap: 0.35rem; align-content: start; padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid var(--line); }
-.trust-item:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
-.trust-item:nth-last-child(-n + 2) { border-bottom: 0; }
-.trust-item .ti { font-size: 1.6rem; color: var(--brand); }
-.trust-item b { font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-.trust-item span { font-size: var(--fs-sm); color: var(--muted); line-height: 1.45; }
-
-/* --- Services --- */
-.svc { display: grid; gap: 2.5rem; }
-.svc-side { display: grid; gap: 1.25rem; align-content: start; }
-.svc-side .media { max-width: 440px; }
-.svc-list { border-bottom: 1px solid var(--line); }
-.svc-row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 0.5rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
-.svc-num { padding-top: 0.55rem; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
-.svc-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.7rem; }
-.svc-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.4rem; }
-.svc-meta .price { font-size: var(--fs-sm); color: var(--muted); }
-.svc-meta .price b { color: var(--ink); font-weight: 600; }
-
-/* --- Team --- */
-.team { background: var(--surface); }
-.team-rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 2.5rem; margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0.5rem 0; }
-.team-rail::-webkit-scrollbar { display: none; }
-.person { flex: 0 0 72%; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; }
-.person .media { background-color: var(--bg); }
-.person-body { display: flex; flex-direction: column; flex: 1; gap: 0.25rem; padding-top: 1rem; }
-.person-body h3 { font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.2; }
-.person-body .role { font-size: var(--fs-sm); color: var(--brand); font-weight: 600; }
-.person-body .meta { font-size: var(--fs-sm); color: var(--muted); }
-.person-body .slot { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-size: var(--fs-sm); }
-.person-body .btn { margin-top: auto; }
-.person-body .slot + .btn { margin-top: 1rem; }
-
-/* --- Process (brand island) --- */
-.process-island { display: grid; gap: 2rem; overflow: hidden; }
-.process-island .eyebrow { background: color-mix(in srgb, var(--on-brand) 14%, transparent); border-color: color-mix(in srgb, var(--on-brand) 30%, transparent); color: var(--on-brand); }
-.process-island .eyebrow::before { background: var(--accent); }
-.process-island .steps > * { color: var(--on-brand); }
-.process-island .steps .h3 { color: inherit; }
-.process-island .steps .d { opacity: 0.8; font-size: var(--fs-sm); max-width: 28rem; }
-.process-photo { position: relative; }
-.process-photo .step-cap { position: absolute; left: 1rem; bottom: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.92); color: var(--ink); font-size: var(--fs-sm); font-weight: 600; }
-
-/* --- Numbers --- */
-.num-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
-.num-stats { row-gap: 2.5rem; }
-.num-stats .stat b { font-size: clamp(2.6rem, 1.4rem + 4.8vw, 5.5rem); }
-.num-stats .stat span { max-width: 13rem; }
-.num-stats .stat .ti { display: block; margin-bottom: 0.75rem; font-size: 1.5rem; color: var(--brand); }
-
-/* --- Reviews (dark band, vertical wall) --- */
-.reviews { background: var(--ink); color: var(--bg); overflow: hidden; }
-.reviews .lead { color: color-mix(in srgb, var(--bg) 68%, transparent); }
-.reviews .eyebrow { background: color-mix(in srgb, var(--bg) 12%, transparent); border-color: color-mix(in srgb, var(--bg) 24%, transparent); color: var(--bg); }
-.reviews .eyebrow::before { background: var(--accent); }
-.reviews-grid { display: grid; gap: 2.5rem; }
-.reviews-side { display: grid; gap: 1.1rem; align-content: start; }
-.wall { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.wall .marquee { height: 540px; }
-.wall-2, .wall-3 { display: none; }
-.rv { background: var(--bg); color: var(--ink); border-radius: var(--r-lg); padding: 1.4rem; display: grid; gap: 0.9rem; }
-.rv .stars { display: inline-flex; gap: 2px; font-size: 0.9rem; }
-.rv p { font-size: 0.95rem; line-height: 1.55; }
-.rv-by { display: flex; align-items: center; gap: 0.75rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
-.rv-ava { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); color: var(--brand); font-weight: 600; font-size: 0.8rem; }
-.rv-by b { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; }
-.rv-by small { display: block; font-size: var(--fs-xs); color: var(--muted); line-height: 1.3; }
-
-/* --- Pricing / packages --- */
-.plans { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
-.plan { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem 0 0; border-top: 2px solid var(--ink); }
-.plan h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
-.plan-price { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 2vw, 3.4rem); letter-spacing: -0.04em; line-height: 1; }
-.plan-price small { font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0; opacity: 0.65; }
-.plan ul { display: grid; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: var(--fs-sm); }
-.plan li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.plan li .ti { color: var(--brand); margin-top: 1px; flex: none; }
-.plan .btn { margin-top: auto; }
-.plan.is-pro { order: -1; border: 0; border-radius: var(--r-lg); padding: 2rem 1.6rem; background: var(--brand); color: var(--on-brand); position: relative; }
-.plan.is-pro li .ti { color: var(--accent); }
-.plan.is-pro .pill { align-self: flex-start; padding: 0.25rem 0.7rem; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-size: var(--fs-xs); font-weight: 600; }
-.price-list { margin-top: 2.5rem; border-top: 1px solid var(--line); }
-.price-list summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; font-weight: 600; cursor: pointer; list-style: none; }
-.price-list summary::-webkit-details-marker { display: none; }
-.price-list summary .ti { transition: transform 0.3s var(--ease); }
-.price-list[open] summary .ti { transform: rotate(180deg); }
-.price-rows { display: grid; gap: 0; margin-bottom: 1rem; }
-.price-rows > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
-.price-rows b { font-weight: 600; white-space: nowrap; }
-
-/* --- FAQ --- */
-.faq-section { background: var(--surface); }
-.faq-grid { display: grid; gap: 2rem; }
-.faq-side { display: grid; gap: 1rem; align-content: start; }
-.faq details { border-color: color-mix(in srgb, var(--ink) 16%, transparent); }
-.faq summary::after { border-color: color-mix(in srgb, var(--ink) 20%, transparent); }
-
-/* --- Booking with map --- */
-.contact-grid { display: grid; gap: 2.5rem; }
-.contact-left { display: grid; gap: 1.5rem; align-content: start; }
-.contact-rows { display: grid; gap: 0.9rem; }
-.contact-rows li { display: flex; gap: 0.9rem; align-items: center; }
-.contact-rows small { display: block; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-.contact-rows a, .contact-rows span.v { font-weight: 500; }
-.contact-rows a:hover { color: var(--brand); }
-.map-ph { position: relative; min-height: 240px; border-radius: var(--r-lg); }
-.map-ph .ti.big { font-size: 2.4rem; color: var(--brand); }
-.map-ph .map-link { position: absolute; left: 1rem; bottom: 1rem; background: #fff; color: var(--ink); padding: 0.6rem 1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow-soft); display: inline-flex; align-items: center; gap: 0.4rem; text-transform: none; letter-spacing: 0; }
-.form-card { padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: var(--r-xl); }
-
-/* --- CTA island --- */
-.cta-island { overflow: hidden; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-.cta-island h2 { max-width: 12em; }
-.cta-island .btn-row { justify-content: center; margin-top: 1.75rem; }
-.cta-island .float { display: none; background: rgb(255 255 255 / 0.5); color: var(--on-accent); }
-.cta-island > *:not(.float) { position: relative; z-index: 1; }
-
-/* --- Footer --- */
-.site-footer { background: var(--surface); padding-block: clamp(3rem, 6vw, 5rem) 1.5rem; }
-.foot-top { display: grid; gap: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
-.foot-top .subscribe { max-width: 30rem; width: 100%; }
-.foot-cols { display: grid; gap: 2rem; padding-block: 2.5rem; }
-.foot-cols h4 { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 0.9rem; }
-.foot-cols li + li { margin-top: 0.5rem; }
-.foot-cols a { font-size: var(--fs-sm); }
-.foot-cols a:hover { color: var(--brand); }
-.foot-social { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
-.foot-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 1.2rem; }
-.foot-social a:hover { background: var(--ink); color: var(--bg); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
-.foot-bottom a:hover { color: var(--ink); text-decoration: underline; }
-
-/* --- Modal extras --- */
-.modal .badge { margin-bottom: 0.25rem; }
-.more-list { display: grid; gap: 0.6rem; font-size: var(--fs-sm); }
-.more-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.more-list .ti { color: var(--brand); margin-top: 2px; flex: none; }
-.empty .ti { color: var(--brand); }
-.drawer .logo { font-size: 1.25rem; }
-
-/* ---- 480px ---- */
-@media (min-width: 480px) {
-  .nav-cta { display: inline-flex; }
-}
-/* ---- 640px ---- */
-@media (min-width: 640px) {
-  .hero-hang { --dk: 0.75; }
-  .hang-tag { display: block; }
-  .hero .hang > *:nth-child(n + 8) { display: none; }
-  .person { flex-basis: 42%; }
-  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wall-2 { display: block; }
-  .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .trust-item, .trust-item:nth-child(even) { padding: 1.4rem 1.25rem; border-left: 1px solid var(--line); border-bottom: 0; }
-  .trust-item:first-child { border-left: 0; padding-left: 0; }
-  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plan.is-pro { order: 0; }
-  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* ---- 960px ---- */
-@media (min-width: 960px) {
-  .hero-hang { --dk: 1; }
-  .hero .hang > *:nth-child(n + 8) { display: block; }
-  .tag-tilt { display: inline-flex; }
-  .svc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; align-items: start; }
-  .svc-side { position: sticky; top: 6.5rem; }
-  .team-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; overflow: visible; margin-right: 0; padding: 0; align-items: start; }
-  .team-rail > .person:nth-child(even) { margin-top: 3rem; }
-  .person { flex-basis: auto; }
-  .process-island { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 4rem; align-items: center; }
-  .reviews-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; }
-  .reviews-side { position: sticky; top: 7rem; align-self: start; }
-  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wall-3 { display: block; }
-  .wall .marquee { height: 620px; }
-  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: stretch; }
-  .plan.is-pro { transform: translateY(-14px); }
-  .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 5rem; }
-  .faq-side { position: sticky; top: 7rem; align-self: start; }
-  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
-  .cta-island .float { display: grid; }
-  .foot-top { grid-template-columns: 1fr auto; align-items: center; }
-  .foot-cols { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 3rem; }
-}
-@media (min-width: 1100px) {
-  .nav-phone { display: inline-flex; }
-}
-@media (hover: none) {
-  .hero .hang > * { box-shadow: none; }
-}
-  </style>
+  <!-- for a live site, replace @latest with a fixed version number -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ===== SECTION: Navbar ===== -->
 <header class="site-header" id="nav" data-nav>
   <div class="wrap nav">
-    <a class="logo" href="#hero" aria-label="BrightSmile Dental Studio, home">
-      <span class="mark"><i class="ti ti-dental" aria-hidden="true"></i></span>
-      <span><span class="name">BrightSmile</span><small>Dental Studio</small></span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#team">Team</a>
-      <a href="#process">How it works</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
+    <a class="logo" href="index.html" aria-label="BrightSmile Dental Studio, home"><span class="mark"><i class="ti ti-dental" aria-hidden="true"></i></span><span><span class="name">BrightSmile</span><small>Dental Studio</small></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="services.html">Services</a><a href="clear-aligners.html">Aligners</a><a href="team.html">Team</a><a href="pricing.html">Pricing</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
     <div class="nav-right">
       <a class="nav-phone" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> +91 20 4000 1234</a>
-      <a class="btn ink sm nav-cta" href="#contact" data-modal-open="#book">Book a visit</a>
-      <button class="nav-toggle" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <a class="btn ink sm nav-cta" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+      <button class="nav-toggle" type="button" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
     </div>
   </div>
 </header>
 
 <main id="main">
-
-<!-- ===== SECTION: Hero (H3 hanging portraits) ===== -->
 <section class="hero col-lines" id="hero" data-hero>
   <div class="hero-hang">
     <div class="hang" aria-label="Portraits of our patients and team">
@@ -949,18 +103,17 @@ section[id] { scroll-margin-top: 90px; }
     <h1 class="hero-title">Gentle dentistry for <span class="hl">every smile</span> in Pune</h1>
     <p class="lead">Check-ups, whitening, braces and implants in Koregaon Park, with clear prices in writing before any treatment begins.</p>
     <div class="btn-row hero-actions">
-      <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
       <a class="link no-arrow" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> Call us</a>
     </div>
     <p class="hero-proof">
-      <span class="stars" aria-label="Rated 4.9 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+      <span class="stars" role="img" aria-label="Rated 4.9 out of 5">★★★★★</span>
       <span><b>4.9</b> from 1,200 reviews <span class="sample">Sample</span></span>
       <span><i class="ti ti-clock" aria-hidden="true"></i> Open Mon to Sat, 9 am to 8 pm</span>
     </p>
   </div>
 </section>
 
-<!-- ===== SECTION: Trust strip ===== -->
 <section class="trust section" id="trust" aria-label="Why patients trust us">
   <div class="wrap trust-grid">
     <div class="trust-item"><i class="ti ti-certificate" aria-hidden="true"></i><b>Registered dentists</b><span>All dentists registered with the Dental Council <span class="sample">Sample</span></span></div>
@@ -970,127 +123,60 @@ section[id] { scroll-margin-top: 90px; }
   </div>
 </section>
 
-<!-- ===== SECTION: Services ===== -->
 <section class="section-lg" id="services">
   <div class="wrap svc">
     <div class="svc-side" data-reveal>
       <span class="label" data-prefix="/">Services</span>
       <h2 class="h2">Every treatment, explained before we begin</h2>
-      <p class="lead measure">Six core treatments, each with a plain-language plan and a written price. Tap Read more to see what a visit involves.</p>
+      <p class="lead measure">Three of the visits people book most. Each comes with a plain-language plan and a written price.</p>
       <figure class="media ratio-portrait tone-soft">
         <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&h=1125&q=75" alt="Dentist treating a patient in a bright treatment room" width="900" height="1125" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-10/900/1125'">
         <span class="pin" style="--x:8%;--y:6%"><i class="ti ti-shield-check" aria-hidden="true"></i> Sterilised for every patient</span>
       </figure>
     </div>
-    <ol class="svc-list">
-      <li class="svc-row" data-reveal>
+    <div>
+      <ol class="svc-list"><li class="svc-row" id="checkup" data-cat="prevent" data-reveal>
         <span class="svc-num">01</span>
         <div>
           <div class="svc-head"><span class="icon-tile"><i class="ti ti-dental" aria-hidden="true"></i></span><h3 class="h3">Check-ups and cleaning</h3></div>
-          <p class="muted clamp" style="--lines:2">A thorough exam, digital X-rays when needed, and a gentle scale and polish. We spot small problems before they become big ones.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-checkup">Read more</a><span class="price">from <b>&#8377;1,499</b> <span class="sample">Sample</span></span></div>
+          <p class="muted">A thorough exam, digital X-rays when needed, and a gentle scale and polish. We spot small problems before they become big ones.</p>
+          <div class="svc-meta"><a class="link" href="services.html#checkup" data-modal-open="#more" data-more="#more-checkup">Read more</a><span class="price"><i class="ti ti-clock" aria-hidden="true"></i> About 45 minutes &middot; from <b>&#8377;1,499</b> <span class="sample">Sample</span></span></div>
         </div>
-      </li>
-      <li class="svc-row" data-reveal>
+      </li><li class="svc-row" id="whitening" data-cat="cosmetic" data-reveal>
         <span class="svc-num">02</span>
         <div>
           <div class="svc-head"><span class="icon-tile"><i class="ti ti-sparkles" aria-hidden="true"></i></span><h3 class="h3">Teeth whitening</h3></div>
-          <p class="muted clamp" style="--lines:2">In-clinic whitening in about an hour, with sensitivity care built in and a take-home top-up kit for the weeks after.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-whitening">Read more</a><span class="price">from <b>&#8377;7,500</b> <span class="sample">Sample</span></span></div>
+          <p class="muted">In-clinic whitening in about an hour, with sensitivity care built in and a take-home top-up kit for the weeks after.</p>
+          <div class="svc-meta"><a class="link" href="services.html#whitening" data-modal-open="#more" data-more="#more-whitening">Read more</a><span class="price"><i class="ti ti-clock" aria-hidden="true"></i> About 1 hour &middot; from <b>&#8377;7,500</b> <span class="sample">Sample</span></span></div>
         </div>
-      </li>
-      <li class="svc-row" data-reveal>
+      </li><li class="svc-row" id="rootcanal" data-cat="restore" data-reveal>
         <span class="svc-num">03</span>
         <div>
-          <div class="svc-head"><span class="icon-tile"><i class="ti ti-mood-smile" aria-hidden="true"></i></span><h3 class="h3">Braces and clear aligners</h3></div>
-          <p class="muted clamp" style="--lines:2">Metal, ceramic or clear aligners for teens and adults. Your orthodontist walks you through each option, timeline and cost.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-braces">Read more</a><span class="price">from <b>&#8377;32,000</b> <span class="sample">Sample</span></span></div>
-        </div>
-      </li>
-      <li class="svc-row" data-reveal>
-        <span class="svc-num">04</span>
-        <div>
           <div class="svc-head"><span class="icon-tile"><i class="ti ti-heartbeat" aria-hidden="true"></i></span><h3 class="h3">Root canal treatment</h3></div>
-          <p class="muted clamp" style="--lines:2">Relief from tooth pain with modern, well-numbed root canal care, usually finished in one or two comfortable visits.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-rootcanal">Read more</a><span class="price">from <b>&#8377;4,500</b> <span class="sample">Sample</span></span></div>
+          <p class="muted">Relief from tooth pain with modern, well-numbed root canal care, usually finished in one or two comfortable visits.</p>
+          <div class="svc-meta"><a class="link" href="services.html#rootcanal" data-modal-open="#more" data-more="#more-rootcanal">Read more</a><span class="price"><i class="ti ti-clock" aria-hidden="true"></i> 1 to 2 visits &middot; from <b>&#8377;4,500</b> <span class="sample">Sample</span></span></div>
         </div>
-      </li>
-      <li class="svc-row" data-reveal>
-        <span class="svc-num">05</span>
-        <div>
-          <div class="svc-head"><span class="icon-tile"><i class="ti ti-stethoscope" aria-hidden="true"></i></span><h3 class="h3">Dental implants</h3></div>
-          <p class="muted clamp" style="--lines:2">A fixed, natural-looking replacement for a missing tooth, planned on a 3D scan so you see the full process and cost first.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-implants">Read more</a><span class="price">from <b>&#8377;28,000</b> <span class="sample">Sample</span></span></div>
-        </div>
-      </li>
-      <li class="svc-row" data-reveal>
-        <span class="svc-num">06</span>
-        <div>
-          <div class="svc-head"><span class="icon-tile"><i class="ti ti-heart" aria-hidden="true"></i></span><h3 class="h3">Children's dentistry</h3></div>
-          <p class="muted clamp" style="--lines:2">Short, playful first visits for ages 3 and up, with fluoride care and sealants that help keep small teeth healthy.</p>
-          <div class="svc-meta"><a class="link" href="#contact" data-modal-open="#more" data-more="#more-kids">Read more</a><span class="price">from <b>&#8377;900</b> <span class="sample">Sample</span></span></div>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===== SECTION: Team ===== -->
-<section class="team section-lg" id="team">
-  <div class="wrap">
-    <div class="split">
-      <div class="stack" style="--gap:1rem">
-        <span class="label" data-prefix="/">Our team</span>
-        <h2 class="h2">The people who will look after you</h2>
-      </div>
-      <p class="lead measure">Four familiar faces from your first call to your last check-up. Each profile shows the next free slot.</p>
-    </div>
-    <div class="team-rail">
-      <article class="person">
-        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the lead dentist" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-11/640/800'"></figure>
-        <div class="person-body">
-          <h3>Dr. Anaya Deshmukh <span class="sample">Sample</span></h3>
-          <span class="role">Lead dentist</span>
-          <span class="meta">BDS, MDS Endodontics &middot; 14 years</span>
-          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Tue, 10:30 am</span>
-          <a class="btn ghost sm" href="#contact" data-modal-open="#book">Book a visit</a>
-        </div>
-      </article>
-      <article class="person">
-        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the orthodontist in a white coat" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-12/640/800'"></figure>
-        <div class="person-body">
-          <h3>Dr. Rohan Kulkarni <span class="sample">Sample</span></h3>
-          <span class="role">Orthodontist</span>
-          <span class="meta">BDS, MDS Orthodontics &middot; 11 years</span>
-          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Wed, 4:00 pm</span>
-          <a class="btn ghost sm" href="#contact" data-modal-open="#book">Book a visit</a>
-        </div>
-      </article>
-      <article class="person">
-        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the dental hygienist" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-13/640/800'"></figure>
-        <div class="person-body">
-          <h3>Sneha Patil <span class="sample">Sample</span></h3>
-          <span class="role">Dental hygienist</span>
-          <span class="meta">Gentle cleanings and children's visits &middot; 8 years</span>
-          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Mon, 12:00 pm</span>
-          <a class="btn ghost sm" href="#contact" data-modal-open="#book">Book a visit</a>
-        </div>
-      </article>
-      <article class="person">
-        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the patient coordinator" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-14/640/800'"></figure>
-        <div class="person-body">
-          <h3>Arjun Mehta <span class="sample">Sample</span></h3>
-          <span class="role">Patient coordinator</span>
-          <span class="meta">Plans, prices and payment options &middot; 6 years</span>
-          <span class="slot"><i class="ti ti-phone" aria-hidden="true"></i> Call any weekday, 9 am to 6 pm</span>
-          <a class="btn ghost sm" href="#contact" data-modal-open="#book">Book a visit</a>
-        </div>
-      </article>
+      </li></ol>
+      <div class="more-row"><a class="btn ghost" href="services.html">All twelve treatments <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
     </div>
   </div>
 </section>
 
-<!-- ===== SECTION: Process ===== -->
+<section class="section-lg" style="padding-top:0">
+  <div class="wrap flag">
+    <div class="flag-frames" aria-hidden="true">
+      <figure class="hung media tone-soft" style="--tilt:-4deg"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&crop=faces&w=480&h=600&q=75" alt="" width="480" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-flag1/480/600'"></figure>
+      <figure class="hung media tone-soft" style="--tilt:3deg"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=480&h=600&q=75" alt="" width="480" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-flag2/480/600'"></figure>
+    </div>
+    <div class="stack" style="--gap:1.1rem">
+      <span class="label" data-prefix="/">Our signature treatment</span>
+      <h2 class="h2">Straighter teeth that nobody has to notice</h2>
+      <p class="lead measure">Clear aligners, planned by our orthodontist on a digital scan. See the movement on screen and the price on paper before you decide.</p>
+      <div class="btn-row"><a class="btn ink" href="clear-aligners.html">Explore clear aligners <i class="ti ti-arrow-right" aria-hidden="true"></i></a><span class="price-chip">from &#8377;55,000 <span class="sample">Sample</span></span></div>
+    </div>
+  </div>
+</section>
+
 <section class="section-lg" id="process">
   <div class="wrap">
     <div class="island brand process-island">
@@ -1102,7 +188,7 @@ section[id] { scroll-margin-top: 90px; }
           <button type="button" aria-pressed="false" data-cap="Step 2 &middot; about 30 minutes"><span class="num">02</span><span class="h3">Meet your dentist</span><span class="d">A gentle exam, X-rays only if needed, and a plan with prices in writing before anything starts.</span></button>
           <button type="button" aria-pressed="false" data-cap="Step 3 &middot; 30 to 60 minutes"><span class="num">03</span><span class="h3">Treat and follow up</span><span class="d">Most treatment is done in one sitting. We check in the next day and book more only if you need it.</span></button>
         </div>
-        <a class="btn light" href="#contact" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn light" href="contact.html#book-form" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
       </div>
       <div class="process-photo">
         <figure class="media ratio-portrait tone-soft">
@@ -1114,8 +200,48 @@ section[id] { scroll-margin-top: 90px; }
   </div>
 </section>
 
-<!-- ===== SECTION: Numbers ===== -->
-<section class="section-lg" id="numbers" style="padding-top:0">
+<section class="team section-lg" id="team">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack" style="--gap:1rem"><span class="label" data-prefix="/">Our team</span><h2 class="h2">The people who will look after you</h2></div>
+      <p class="lead measure">Familiar faces from your first call to your last check-up. Each profile shows the next free slot.</p>
+    </div>
+    <div class="team-rail three"><article class="person">
+        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the lead dentist" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-anaya/640/800'"></figure>
+        <div class="person-body">
+          <h3>Dr. Anaya Deshmukh <span class="sample">Sample</span></h3>
+          <span class="role">Lead dentist</span>
+          <span class="meta">BDS, MDS Endodontics &middot; 14 years</span>
+          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Tue, 10:30 am</span>
+          <a class="link" href="team.html#anaya" data-modal-open="#more" data-more="#more-anaya">Read more</a>
+          <a class="btn ghost sm" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+        </div>
+      </article><article class="person">
+        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the orthodontist" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-rohan/640/800'"></figure>
+        <div class="person-body">
+          <h3>Dr. Rohan Kulkarni <span class="sample">Sample</span></h3>
+          <span class="role">Orthodontist</span>
+          <span class="meta">BDS, MDS Orthodontics &middot; 11 years</span>
+          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Wed, 4:00 pm</span>
+          <a class="link" href="team.html#rohan" data-modal-open="#more" data-more="#more-rohan">Read more</a>
+          <a class="btn ghost sm" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+        </div>
+      </article><article class="person">
+        <figure class="media ratio-portrait tone-soft"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=640&h=800&q=75" alt="Portrait of the dental hygienist" width="640" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-sneha/640/800'"></figure>
+        <div class="person-body">
+          <h3>Sneha Patil <span class="sample">Sample</span></h3>
+          <span class="role">Dental hygienist</span>
+          <span class="meta">Cleanings and children's visits &middot; 8 years</span>
+          <span class="slot"><i class="ti ti-calendar-event" aria-hidden="true"></i> Next slot: Mon, 12:00 pm</span>
+          <a class="link" href="team.html#sneha" data-modal-open="#more" data-more="#more-sneha">Read more</a>
+          <a class="btn ghost sm" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+        </div>
+      </article></div>
+    <div class="more-row"><a class="btn ghost" href="team.html">Meet the whole team <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+
+<div class="home-numbers"><section class="section-lg" id="numbers" style="padding-top:0">
   <div class="wrap">
     <div class="num-head"><span class="label" data-prefix="/">In numbers</span><span class="sample">Sample figures</span></div>
     <div class="stats num-stats">
@@ -1125,183 +251,59 @@ section[id] { scroll-margin-top: 90px; }
       <div class="stat"><i class="ti ti-thumb-up" aria-hidden="true"></i><b data-count="98" data-suffix="%">98%</b><span>Of patients would recommend us</span></div>
     </div>
   </div>
-</section>
+</section></div>
 
-<!-- ===== SECTION: Reviews ===== -->
 <section class="reviews section-lg" id="reviews">
   <div class="wrap reviews-grid">
     <div class="reviews-side">
-      <span class="eyebrow">Patient stories <span class="sample" style="color:var(--bg)">Sample</span></span>
+      <span class="eyebrow">Patient stories <span class="sample">Sample</span></span>
       <h2 class="h2">Nervous before, relaxed after</h2>
       <p class="lead">What patients across Pune say about their visits. Sample reviews, to be replaced with your own.</p>
-      <div><a class="btn light" href="#contact" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="btn-row"><a class="btn light" href="contact.html#book-form" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a class="link" href="reviews.html">All reviews</a></div>
     </div>
-    <div class="wall">
-      <div class="wall-1"><div class="marquee vertical" style="--speed:34s"><div class="marquee-track"><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I had avoided dentists for years. Every step was explained and I never felt rushed.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">PS</span><div><b>Priya S. <span class="sample">Sample</span></b><small>Check-up &middot; Baner</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I came in with a toothache and was out in under an hour. They called the next day to check on me.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">VJ</span><div><b>Vikram J. <span class="sample">Sample</span></b><small>Root canal &middot; Aundh</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Gentle hands and a very quiet room. The most comfortable cleaning I have had.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">KD</span><div><b>Kavita D. <span class="sample">Sample</span></b><small>Cleaning &middot; Wakad</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I had avoided dentists for years. Every step was explained and I never felt rushed.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">PS</span><div><b>Priya S. <span class="sample">Sample</span></b><small>Check-up &middot; Baner</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I came in with a toothache and was out in under an hour. They called the next day to check on me.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">VJ</span><div><b>Vikram J. <span class="sample">Sample</span></b><small>Root canal &middot; Aundh</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Gentle hands and a very quiet room. The most comfortable cleaning I have had.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">KD</span><div><b>Kavita D. <span class="sample">Sample</span></b><small>Cleaning &middot; Wakad</small></div></div></article></div></div></div>
-      <div class="wall-2"><div class="marquee vertical reverse" style="--speed:42s"><div class="marquee-track"><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>The plan came with prices in writing, so there were no surprises at the counter.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RM</span><div><b>Rahul M. <span class="sample">Sample</span></b><small>Braces consult &middot; Kothrud</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>My six-year-old asked when she can go back. That says it all.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">NP</span><div><b>Neha P. <span class="sample">Sample</span></b><small>Child's visit &middot; Koregaon Park</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Message reminders, easy rescheduling, and a clinic that runs on time.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">IS</span><div><b>Imran S. <span class="sample">Sample</span></b><small>Aligners &middot; Kalyani Nagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>The plan came with prices in writing, so there were no surprises at the counter.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RM</span><div><b>Rahul M. <span class="sample">Sample</span></b><small>Braces consult &middot; Kothrud</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>My six-year-old asked when she can go back. That says it all.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">NP</span><div><b>Neha P. <span class="sample">Sample</span></b><small>Child's visit &middot; Koregaon Park</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Message reminders, easy rescheduling, and a clinic that runs on time.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">IS</span><div><b>Imran S. <span class="sample">Sample</span></b><small>Aligners &middot; Kalyani Nagar</small></div></div></article></div></div></div>
-      <div class="wall-3"><div class="marquee vertical" style="--speed:37s"><div class="marquee-track"><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Booked online on Monday, seen on Wednesday. Spotless clinic and very warm staff.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">SK</span><div><b>Sana K. <span class="sample">Sample</span></b><small>Whitening &middot; Viman Nagar</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Clear answers and no pressure. I took a week to decide and booked when I was ready.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">AR</span><div><b>Aditya R. <span class="sample">Sample</span></b><small>Implant consult &middot; Hadapsar</small></div></div></article><article class="rv"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>We put all four of us on the family plan. One place, one booking, less hassle.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RB</span><div><b>Ritu B. <span class="sample">Sample</span></b><small>Family plan &middot; Shivajinagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Booked online on Monday, seen on Wednesday. Spotless clinic and very warm staff.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">SK</span><div><b>Sana K. <span class="sample">Sample</span></b><small>Whitening &middot; Viman Nagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Clear answers and no pressure. I took a week to decide and booked when I was ready.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">AR</span><div><b>Aditya R. <span class="sample">Sample</span></b><small>Implant consult &middot; Hadapsar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" aria-label="5 out of 5"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>We put all four of us on the family plan. One place, one booking, less hassle.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RB</span><div><b>Ritu B. <span class="sample">Sample</span></b><small>Family plan &middot; Shivajinagar</small></div></div></article></div></div></div>
-    </div>
+    <div class="wall"><div class="wall-1"><div class="marquee vertical" style="--speed:34s"><div class="marquee-track"><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>I had avoided dentists for years. Every step was explained and I never felt rushed.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">PS</span><div><b>Priya S. <span class="sample">Sample</span></b><small>Check-up &middot; Baner</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>I came in with a toothache and was out in under an hour. They called the next day to check on me.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">VJ</span><div><b>Vikram J. <span class="sample">Sample</span></b><small>Root canal &middot; Aundh</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Gentle hands and a very quiet room. The most comfortable cleaning I have had.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">KD</span><div><b>Kavita D. <span class="sample">Sample</span></b><small>Cleaning &middot; Wakad</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>I had avoided dentists for years. Every step was explained and I never felt rushed.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">PS</span><div><b>Priya S. <span class="sample">Sample</span></b><small>Check-up &middot; Baner</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>I came in with a toothache and was out in under an hour. They called the next day to check on me.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">VJ</span><div><b>Vikram J. <span class="sample">Sample</span></b><small>Root canal &middot; Aundh</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Gentle hands and a very quiet room. The most comfortable cleaning I have had.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">KD</span><div><b>Kavita D. <span class="sample">Sample</span></b><small>Cleaning &middot; Wakad</small></div></div></article></div></div></div><div class="wall-2"><div class="marquee vertical reverse" style="--speed:42s"><div class="marquee-track"><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>The plan came with prices in writing, so there were no surprises at the counter.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RM</span><div><b>Rahul M. <span class="sample">Sample</span></b><small>Braces consult &middot; Kothrud</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>My six-year-old asked when she can go back. That says it all.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">NP</span><div><b>Neha P. <span class="sample">Sample</span></b><small>Child's visit &middot; Koregaon Park</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Message reminders, easy rescheduling, and a clinic that runs on time.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">IS</span><div><b>Imran S. <span class="sample">Sample</span></b><small>Aligners &middot; Kalyani Nagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>The plan came with prices in writing, so there were no surprises at the counter.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RM</span><div><b>Rahul M. <span class="sample">Sample</span></b><small>Braces consult &middot; Kothrud</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>My six-year-old asked when she can go back. That says it all.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">NP</span><div><b>Neha P. <span class="sample">Sample</span></b><small>Child's visit &middot; Koregaon Park</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Message reminders, easy rescheduling, and a clinic that runs on time.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">IS</span><div><b>Imran S. <span class="sample">Sample</span></b><small>Aligners &middot; Kalyani Nagar</small></div></div></article></div></div></div><div class="wall-3"><div class="marquee vertical" style="--speed:37s"><div class="marquee-track"><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Booked online on Monday, seen on Wednesday. Spotless clinic and very warm staff.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">SK</span><div><b>Sana K. <span class="sample">Sample</span></b><small>Whitening &middot; Viman Nagar</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Clear answers and no pressure. I took a week to decide and booked when I was ready.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">AR</span><div><b>Aditya R. <span class="sample">Sample</span></b><small>Implant consult &middot; Hadapsar</small></div></div></article><article class="rv"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>We put all four of us on the family plan. One place, one booking, less hassle.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RB</span><div><b>Ritu B. <span class="sample">Sample</span></b><small>Family plan &middot; Shivajinagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Booked online on Monday, seen on Wednesday. Spotless clinic and very warm staff.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">SK</span><div><b>Sana K. <span class="sample">Sample</span></b><small>Whitening &middot; Viman Nagar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>Clear answers and no pressure. I took a week to decide and booked when I was ready.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">AR</span><div><b>Aditya R. <span class="sample">Sample</span></b><small>Implant consult &middot; Hadapsar</small></div></div></article><article class="rv" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><p>We put all four of us on the family plan. One place, one booking, less hassle.</p><div class="rv-by"><span class="rv-ava" aria-hidden="true">RB</span><div><b>Ritu B. <span class="sample">Sample</span></b><small>Family plan &middot; Shivajinagar</small></div></div></article></div></div></div></div>
   </div>
 </section>
 
-<!-- ===== SECTION: Pricing / packages ===== -->
 <section class="section-lg" id="pricing">
   <div class="wrap">
     <div class="split">
-      <div class="stack" style="--gap:1rem">
-        <span class="label" data-prefix="/">Packages</span>
-        <h2 class="h2">Clear prices, agreed before we start</h2>
-      </div>
-      <p class="lead measure">Three simple packages, plus a full price list. Prices are samples and include GST; your exact quote follows your exam. <span class="sample">Sample</span></p>
+      <div class="stack" style="--gap:1rem"><span class="label" data-prefix="/">Packages</span><h2 class="h2">Clear prices, agreed before we start</h2></div>
+      <p class="lead measure">Three simple packages. Prices include GST; your exact quote follows your exam. <span class="sample">Sample</span></p>
     </div>
-    <div class="plans">
-      <article class="plan" data-reveal>
-        <h3>Fresh Start</h3>
-        <p class="muted small">For a first visit or a yearly check-up.</p>
-        <div class="plan-price">&#8377;1,499</div>
-        <ul>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Full exam and digital X-ray</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Scale and polish</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Written treatment plan with prices</li>
-        </ul>
-        <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-      </article>
-      <article class="plan is-pro on-brand" data-reveal>
+    <div class="plans"><article class="plan" data-reveal>
+        
+        <h3>Fresh Start</h3><p class="muted small">For a first visit or a yearly check-up.</p><div class="plan-price">&#8377;1,499</div>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i> Full exam and digital X-ray</li><li><i class="ti ti-check" aria-hidden="true"></i> Scale and polish</li><li><i class="ti ti-check" aria-hidden="true"></i> Written treatment plan with prices</li></ul>
+        <a class="btn ink" href="contact.html?need=checkup#book-form" data-modal-open="#book" data-need="checkup">Book a visit</a>
+      </article><article class="plan is-pro on-brand" data-reveal>
         <span class="pill">Most popular</span>
-        <h3>Bright Smile</h3>
-        <p class="muted small">Whitening with a clean and a recheck.</p>
-        <div class="plan-price">&#8377;8,900</div>
-        <ul>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Everything in Fresh Start</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> In-clinic whitening, about 1 hour</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Sensitivity care and take-home kit</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Six-month recheck included</li>
-        </ul>
-        <a class="btn light" href="#contact" data-modal-open="#book">Book a visit</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3>Family Care</h3>
-        <p class="muted small">One yearly plan for up to four people.</p>
-        <div class="plan-price">&#8377;5,999 <small>/ year</small></div>
-        <ul>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Two check-ups per person</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Fluoride care for children</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> 10% off other treatment</li>
-          <li><i class="ti ti-check" aria-hidden="true"></i> Priority slots</li>
-        </ul>
-        <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-      </article>
-    </div>
-    <details class="price-list">
-      <summary>See the full price list <i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
-      <div class="price-rows">
-        <div><span>Consultation</span><b>&#8377;300</b></div>
-        <div><span>Tooth-coloured filling</span><b>from &#8377;900</b></div>
-        <div><span>Root canal treatment</span><b>from &#8377;4,500</b></div>
-        <div><span>Dental implant</span><b>from &#8377;28,000</b></div>
-        <div><span>Braces</span><b>from &#8377;32,000</b></div>
-        <div><span>Clear aligners</span><b>from &#8377;55,000</b></div>
-      </div>
-    </details>
+        <h3>Bright Smile</h3><p class="muted small">Whitening with a clean and a recheck.</p><div class="plan-price">&#8377;8,900</div>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i> Everything in Fresh Start</li><li><i class="ti ti-check" aria-hidden="true"></i> In-clinic whitening, about 1 hour</li><li><i class="ti ti-check" aria-hidden="true"></i> Sensitivity care and take-home kit</li></ul>
+        <a class="btn light" href="contact.html?need=whitening#book-form" data-modal-open="#book" data-need="whitening">Book a visit</a>
+      </article><article class="plan" data-reveal>
+        
+        <h3>Family Care</h3><p class="muted small">One yearly plan for up to four people.</p><div class="plan-price">&#8377;5,999 <small>/ year</small></div>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i> Two check-ups per person</li><li><i class="ti ti-check" aria-hidden="true"></i> Fluoride care for children</li><li><i class="ti ti-check" aria-hidden="true"></i> 10% off other treatment</li></ul>
+        <a class="btn ink" href="contact.html?need=checkup#book-form" data-modal-open="#book" data-need="checkup">Book a visit</a>
+      </article></div>
+    <div class="more-row"><a class="btn ghost" href="pricing.html">Full price list and estimator <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
-<!-- ===== SECTION: FAQ ===== -->
-<section class="faq-section section-lg" id="faq">
+<section class="faq-section section-lg">
   <div class="wrap faq-grid">
-    <div class="faq-side">
-      <span class="label" data-prefix="/">FAQ</span>
-      <h2 class="h2">Questions people ask before their first visit</h2>
+    <div class="faq-side"><span class="label" data-prefix="/">FAQ</span><h2 class="h2">Questions people ask before their first visit</h2>
       <p class="lead">Still unsure? Call us and a real person will answer.</p>
-      <div class="btn-row"><a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a><a class="link no-arrow" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> Call us</a></div>
+      <div class="btn-row"><a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a><a class="link no-arrow" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> Call us</a></div>
     </div>
-    <div class="faq">
-      <details open><summary>Will my treatment hurt?</summary><p>We numb the area before any procedure that needs it, and we pause whenever you ask. Most patients tell us the worst part was the worry before they arrived.</p></details>
-      <details><summary>How much does a first visit cost?</summary><p>The Fresh Start package covers the exam, X-ray, cleaning and a written plan. Any further treatment is quoted in writing before we begin.</p></details>
-      <details><summary>Do you work with dental insurance?</summary><p>We can help you claim with most major insurers and give you the paperwork you need. Ask our coordinator which plans suit your policy.</p></details>
-      <details><summary>Can I be seen quickly if I am in pain?</summary><p>Call us first. We keep a few slots each day for pain and urgent problems, and we will tell you honestly if you need a hospital instead.</p></details>
-      <details><summary>Do you treat children?</summary><p>Yes, from age 3. Our first visits are short and playful, with no needles unless truly needed.</p></details>
-      <details><summary>How do you keep instruments safe?</summary><p>Every instrument is cleaned, sealed and sterilised for each patient. Single-use items are opened in front of you.</p></details>
-      <details><summary>Can I pay in instalments?</summary><p>For larger treatments like braces and implants we offer no-cost monthly instalments with selected partners. Details are in your written plan.</p></details>
-    </div>
+    <div class="faq"><details open><summary>Will my treatment hurt?</summary><p>We numb the area before any procedure that needs it, and we pause whenever you ask. Most patients tell us the worst part was the worry before they arrived.</p></details>
+<details><summary>How much does a first visit cost?</summary><p>The Fresh Start package covers the exam, X-ray, cleaning and a written plan. Any further treatment is quoted in writing before we begin.</p></details>
+<details><summary>Can I be seen quickly if I am in pain?</summary><p>Call us first. We keep a few slots each day for pain and urgent problems, and we will tell you honestly if you need a hospital instead.</p></details>
+</div>
   </div>
 </section>
 
-<!-- ===== SECTION: Booking with map ===== -->
-<section class="section-lg" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-left">
-      <span class="label" data-prefix="/">Visit us</span>
-      <h2 class="h2">Book a visit, or just drop in to say hello</h2>
-      <p class="lead measure">Tell us what you need and we will call you back within one working hour to confirm a time.</p>
-      <ul class="contact-rows">
-        <li><span class="icon-tile"><i class="ti ti-phone" aria-hidden="true"></i></span><div><small>Call us</small><a href="tel:+912040001234">+91 20 4000 1234</a></div></li>
-        <li><span class="icon-tile"><i class="ti ti-mail" aria-hidden="true"></i></span><div><small>Email</small><a href="mailto:hello@brightsmile.example">hello@brightsmile.example</a></div></li>
-        <li><span class="icon-tile"><i class="ti ti-map-pin" aria-hidden="true"></i></span><div><small>Clinic</small><a href="https://maps.google.com/?q=Koregaon+Park+Pune" target="_blank" rel="noopener">14 Lane 5, Koregaon Park, Pune 411001 <i class="ti ti-external-link" aria-hidden="true"></i></a></div></li>
-        <li><span class="icon-tile"><i class="ti ti-clock" aria-hidden="true"></i></span><div><small>Hours</small><span class="v">Mon to Sat 9 am to 8 pm &middot; Sun 10 am to 2 pm</span></div></li>
-      </ul>
-      <div class="ph map-ph" role="img" aria-label="Map placeholder: replace with an embedded map of the clinic">
-        <div><i class="ti ti-map-pin big" aria-hidden="true"></i><br>Map placeholder: embed your map here</div>
-        <a class="map-link" href="https://maps.google.com/?q=Koregaon+Park+Pune" target="_blank" rel="noopener"><i class="ti ti-map" aria-hidden="true"></i> Open in Maps <i class="ti ti-external-link" aria-hidden="true"></i></a>
-      </div>
-    </div>
-    <div class="card white form-card">
-      <div class="stack" style="--gap:1rem">
-        <form class="form" data-form novalidate>
-          <h3 class="h3">Request your visit</h3>
-          <div class="field">
-            <label for="c-name">Full name</label>
-            <input id="c-name" name="name" autocomplete="name" required>
-            <span class="error">Please enter your name.</span>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="c-phone">Phone</label>
-              <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-              <span class="error">Please enter a phone number.</span>
-            </div>
-            <div class="field">
-              <label for="c-date">Preferred date</label>
-              <input id="c-date" name="date" type="date">
-            </div>
-          </div>
-          <div class="field">
-            <label for="c-concern">What do you need help with?</label>
-            <select id="c-concern" name="concern" required>
-              <option value="">Choose one</option>
-              <option>Check-up and cleaning</option>
-              <option>Toothache or pain</option>
-              <option>Teeth whitening</option>
-              <option>Braces or clear aligners</option>
-              <option>Dental implants</option>
-              <option>Root canal</option>
-              <option>My child's first visit</option>
-              <option>Something else</option>
-            </select>
-            <span class="error">Please choose one.</span>
-          </div>
-          <div class="field">
-            <span class="field-label" id="c-time">Preferred time</span>
-            <div class="choices" role="radiogroup" aria-labelledby="c-time">
-              <label><input type="radio" name="time" value="morning" checked><span>Morning</span></label>
-              <label><input type="radio" name="time" value="afternoon"><span>Afternoon</span></label>
-              <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
-            </div>
-          </div>
-          <button class="btn ink block" type="submit">Book a visit <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-          <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay private. We call back within one working hour. Please do not share medical history here.</p>
-        </form>
-        <div class="empty" data-form-done hidden>
-          <i class="ti ti-circle-check" aria-hidden="true"></i>
-          <h3 class="h3" style="color:var(--ink)">Request received</h3>
-          <p>We will call the number you gave within one working hour to confirm your visit.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SECTION: CTA ===== -->
 <section class="section" id="cta" data-bar-hide>
   <div class="wrap">
     <div class="island accent center cta-island">
@@ -1309,149 +311,117 @@ section[id] { scroll-margin-top: 90px; }
       <span class="float" style="--x:86%;--y:16%;--d:1.2s" aria-hidden="true"><i class="ti ti-dental"></i></span>
       <span class="float" style="--x:14%;--y:72%;--d:0.6s" aria-hidden="true"><i class="ti ti-sparkles"></i></span>
       <span class="float" style="--x:84%;--y:70%;--d:1.8s" aria-hidden="true"><i class="ti ti-heart"></i></span>
-      <span class="eyebrow">Open today until 8 pm</span>
+      <span class="eyebrow" data-today-line>Open seven days a week</span>
       <h2 class="h2" style="margin-top:1.25rem">Your next visit can be your easiest one</h2>
-      <p class="lead" style="max-width:30rem;margin:1rem auto 0;color:color-mix(in srgb, var(--on-accent) 72%, transparent)">Pick a time that suits you. We will confirm by phone and send a reminder.</p>
-      <div class="btn-row">
-        <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a class="link no-arrow" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> Call us</a>
-      </div>
+      <p class="lead cta-lead">Pick a time that suits you. We will confirm by phone and send a reminder.</p>
+      <div class="btn-row"><a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a class="link no-arrow" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> Call us</a></div>
     </div>
   </div>
 </section>
-
 </main>
 
-<!-- ===== SECTION: Footer ===== -->
-<footer class="site-footer" id="footer">
+<footer class="site-footer week" id="footer">
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <h2 class="h3" style="font-size:clamp(1.5rem,1.1rem + 1.6vw,2.2rem)">Dental tips, once a month</h2>
-        <p class="muted small" style="margin-top:0.4rem">No spam. Unsubscribe any time.</p>
-      </div>
-      <form class="subscribe" data-form novalidate>
-        <label class="sr" for="f-mail">Email address</label>
-        <input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn ink sm" type="submit">Join</button>
-      </form>
+    <div class="week-head">
+      <h2 class="week-sign">See you this week. <span>We will keep the chair warm.</span></h2>
+      <p class="week-status" data-week-status><i class="ti ti-clock" aria-hidden="true"></i> <span>Open all seven days</span></p>
     </div>
-    <div class="foot-cols">
-      <div>
-        <a class="logo" href="#hero"><span class="mark"><i class="ti ti-dental" aria-hidden="true"></i></span><span><span class="name">BrightSmile</span><small>Dental Studio</small></span></a>
-        <p class="muted small" style="margin-top:1rem;max-width:20rem">Gentle, family dentistry in Koregaon Park, Pune. Clear prices, no rush.</p>
-        <div class="foot-social">
-          <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
-          <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
-          <a href="#" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
-        </div>
+    <ol class="week-strip" aria-label="Opening hours, Monday to Sunday"><li data-dow="1" data-day-name="Monday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Monday">Mon</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="2" data-day-name="Tuesday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Tuesday">Tue</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="3" data-day-name="Wednesday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Wednesday">Wed</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="4" data-day-name="Thursday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Thursday">Thu</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="5" data-day-name="Friday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Friday">Fri</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="6" data-day-name="Saturday" data-open="9" data-close="20">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Saturday">Sat</abbr></span>
+        <span class="day-time"><b>9</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>8</b><small>pm</small></span>
+      </li><li data-dow="0" data-day-name="Sunday" data-open="10" data-close="14" class="is-short">
+        <span class="day-tag">Today</span><span class="day-name"><abbr title="Sunday">Sun</abbr></span>
+        <span class="day-time"><b>10</b><small>am</small></span><span class="day-to">to</span><span class="day-time"><b>2</b><small>pm</small></span>
+      </li></ol>
+    <div class="week-mid">
+      <div class="week-team">
+        <ul class="week-faces" aria-label="Our team"><li><a href="team.html#anaya"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-anaya/160/160'"><span>Anaya</span></a></li><li><a href="team.html#rohan"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-rohan/160/160'"><span>Rohan</span></a></li><li><a href="team.html#sneha"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-sneha/160/160'"><span>Sneha</span></a></li><li><a href="team.html#arjun"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-arjun/160/160'"><span>Arjun</span></a></li><li><a href="team.html#meera"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-meera/160/160'"><span>Meera</span></a></li><li><a href="team.html#farhan"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&crop=faces&w=160&h=160&q=75" alt="" width="160" height="160" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/clinic-face-farhan/160/160'"><span>Farhan</span></a></li></ul>
+        <p>Six familiar faces. <span class="sample">Sample</span> <a href="team.html">Meet them all <i class="ti ti-arrow-right" aria-hidden="true"></i></a></p>
       </div>
-      <div>
-        <h4>Treatments</h4>
-        <ul>
-          <li><a href="#services">Check-ups and cleaning</a></li>
-          <li><a href="#services">Teeth whitening</a></li>
-          <li><a href="#services">Braces and aligners</a></li>
-          <li><a href="#services">Implants</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Clinic</h4>
-        <ul>
-          <li><a href="#team">Our team</a></li>
-          <li><a href="#process">How it works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Visit</h4>
-        <ul>
-          <li><a href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> +91 20 4000 1234</a></li>
-          <li><a href="mailto:hello@brightsmile.example"><i class="ti ti-mail" aria-hidden="true"></i> hello@brightsmile.example</a></li>
-          <li><a href="https://maps.google.com/?q=Koregaon+Park+Pune" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i> 14 Lane 5, Koregaon Park, Pune 411001</a></li>
-          <li><span class="small muted">Mon to Sat 9 am to 8 pm</span></li>
-        </ul>
+      <address class="week-contact">
+        <a class="week-phone" href="tel:+912040001234">+91 20 4000 1234</a>
+        <a href="mailto:hello@brightsmile.example"><i class="ti ti-mail" aria-hidden="true"></i> hello@brightsmile.example</a>
+        <a href="https://maps.google.com/?q=Koregaon+Park+Pune" target="_blank" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i> 14 Lane 5, Koregaon Park, Pune 411001 <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        <a class="btn accent" href="contact.html#book-form" data-modal-open="#book">Book a visit <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      </address>
+    </div>
+    <div class="week-links">
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="clear-aligners.html">Clear aligners</a><a href="team.html">Team</a><a href="pricing.html">Pricing</a><a href="reviews.html">Reviews</a><a href="contact.html">Contact</a></nav>
+      <div class="week-social">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+        <a href="https://www.whatsapp.com/" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="week-legal">
       <span>&copy; <span id="year">2026</span> BrightSmile Dental Studio. Dummy brand for a template. <span class="sample">Sample</span></span>
-      <span><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+      <span><a href="contact.html#privacy">Privacy</a> <a href="contact.html#terms">Terms</a></span>
     </div>
   </div>
 </footer>
 
-<!-- sticky phone action bar -->
 <div class="action-bar" data-action-bar>
   <a class="btn ghost icon-only" href="tel:+912040001234" aria-label="Call us"><i class="ti ti-phone" aria-hidden="true"></i></a>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
 </div>
-<button class="to-top" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+<button class="to-top" type="button" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
 
-<!-- ===== POP-UPS ===== -->
-
-<!-- Action form modal: behind every "Book a visit" button -->
+<!-- Booking pop-up: behind every "Book a visit" button -->
 <dialog class="modal" id="book" aria-labelledby="book-title">
-  <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
   <div class="modal-body stack" style="--gap:1rem">
     <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Same-week appointments</span>
     <h2 id="book-title">Book a visit</h2>
     <p class="muted small">Takes a minute. We call you back within one working hour to confirm.</p>
-    <form class="form" data-form novalidate>
-      <div class="field">
-        <label for="b-name">Full name</label>
-        <input id="b-name" name="name" autocomplete="name" required>
-        <span class="error">Please enter your name.</span>
-      </div>
+    <form class="form" data-form novalidate method="post">
+      
+      <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" required><span class="error">Please enter your name.</span></div>
       <div class="form-row">
-        <div class="field">
-          <label for="b-phone">Phone</label>
-          <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
-          <span class="error">Please enter a phone number.</span>
-        </div>
-        <div class="field">
-          <label for="b-date">Preferred date</label>
-          <input id="b-date" name="date" type="date">
-        </div>
+        <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="error">Please enter a phone number.</span></div>
+        <div class="field"><label for="b-date">Preferred date</label><input id="b-date" name="date" type="date" data-future></div>
       </div>
-      <div class="field">
-        <label for="b-concern">What do you need help with?</label>
-        <select id="b-concern" name="concern" required>
-          <option value="">Choose one</option>
-          <option>Check-up and cleaning</option>
-          <option>Toothache or pain</option>
-          <option>Teeth whitening</option>
-          <option>Braces or clear aligners</option>
-          <option>Dental implants</option>
-          <option>Root canal</option>
-          <option>My child's first visit</option>
-          <option>Something else</option>
-        </select>
-        <span class="error">Please choose one.</span>
-      </div>
-      <div class="field">
-        <span class="field-label" id="b-time">Preferred time</span>
+      <div class="field"><label for="b-concern">What do you need help with?</label>
+        <select id="b-concern" name="concern" data-concern required><option value="">Choose one</option><option value="checkup">Check-up and cleaning</option><option value="pain">Toothache or pain</option><option value="whitening">Teeth whitening</option><option value="aligners">Braces or clear aligners</option><option value="implants">Dental implants</option><option value="rootcanal">Root canal</option><option value="child">My child's first visit</option><option value="other">Something else</option></select>
+        <span class="error">Please choose one.</span></div>
+      <div class="field"><span class="field-label" id="b-time">Preferred time</span>
         <div class="choices" role="radiogroup" aria-labelledby="b-time">
           <label><input type="radio" name="time" value="morning" checked><span>Morning</span></label>
           <label><input type="radio" name="time" value="afternoon"><span>Afternoon</span></label>
           <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
-        </div>
-      </div>
+        </div></div>
+      
+      <div class="field"><label class="check"><input type="checkbox" name="consent" required> <span>You may call or message me about this visit.</span></label><span class="error">Please tick this so we can confirm.</span></div>
       <button class="btn ink block" type="submit">Book a visit <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      <noscript><p class="small"><b>Online requests need JavaScript.</b> Please call <a href="tel:+912040001234">+91 20 4000 1234</a> or email <a href="mailto:hello@brightsmile.example">hello@brightsmile.example</a>.</p></noscript>
       <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay private. Please do not share medical history here.</p>
     </form>
     <div class="empty" data-form-done hidden>
       <i class="ti ti-circle-check" aria-hidden="true"></i>
       <h2>Request received</h2>
       <p>We will call the number you gave within one working hour to confirm your visit.</p>
-      <button class="btn ghost" data-modal-close>Close</button>
+      <button class="btn ghost" type="button" data-modal-close>Close</button>
     </div>
   </div>
 </dialog>
 
-<!-- Read-more modal: one shared dialog, content copied from the <template>s below -->
+<!-- Read-more pop-up: filled from the templates below -->
 <dialog class="modal wide" id="more" aria-labelledby="more-title">
-  <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+  <button class="modal-close" type="button" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
   <div class="modal-body stack" data-more-body></div>
 </dialog>
 
@@ -1459,261 +429,162 @@ section[id] { scroll-margin-top: 90px; }
   <span class="badge">About 45 minutes</span>
   <h2 id="more-title">Check-ups and cleaning</h2>
   <p class="muted">A calm, unhurried exam. We look at teeth, gums and bite, take digital X-rays only when they will tell us something new, and finish with a gentle scale and polish.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> Full exam and gum check</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Digital X-rays when needed</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Scale and polish</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> A written plan with prices</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-</template>
-<template id="more-whitening">
-  <span class="badge">About 1 hour</span>
-  <h2 id="more-title">Teeth whitening</h2>
-  <p class="muted">We check your teeth and gums first, then whiten in the chair with sensitivity care built in. You leave with a small kit to keep results fresh. Results vary from person to person.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> Pre-whitening exam and clean</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> In-clinic whitening session</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Take-home top-up kit</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-</template>
-<template id="more-braces">
-  <span class="badge">Consultation 30 minutes</span>
-  <h2 id="more-title">Braces and clear aligners</h2>
-  <p class="muted">Your orthodontist explains metal, ceramic and clear options, how long each usually takes and what it costs, then leaves the decision with you.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> Bite assessment and digital scan</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Options compared side by side</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Monthly instalment options</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-</template>
-<template id="more-rootcanal">
-  <span class="badge">1 to 2 visits</span>
-  <h2 id="more-title">Root canal treatment</h2>
-  <p class="muted">If a tooth is painful or infected, a root canal can save it. We numb thoroughly, work with magnification, and check in the next day.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> Thorough numbing before we begin</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Clear aftercare instructions</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Follow-up call the next day</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
-</template>
-<template id="more-implants">
-  <span class="badge">Planned on a 3D scan</span>
-  <h2 id="more-title">Dental implants</h2>
-  <p class="muted">An implant replaces a missing tooth from the root up. We plan on a 3D scan, show you each stage and cost, and never rush the decision.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> 3D scan and planning visit</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Stage-by-stage written quote</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Regular reviews after placement</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Full exam and gum check</li><li><i class="ti ti-check" aria-hidden="true"></i> Digital X-rays when needed</li><li><i class="ti ti-check" aria-hidden="true"></i> Scale and polish</li><li><i class="ti ti-check" aria-hidden="true"></i> A written plan with prices</li></ul>
+  <p class="small">From <b>&#8377;1,499</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=checkup#book-form" data-modal-open="#book" data-need="checkup">Book a visit</a>
 </template>
 <template id="more-kids">
   <span class="badge">Ages 3 and up</span>
   <h2 id="more-title">Children's dentistry</h2>
   <p class="muted">A short, playful first visit so children learn that the dentist is friendly. We focus on fluoride care, sealants and simple brushing habits.</p>
-  <ul class="more-list">
-    <li><i class="ti ti-check" aria-hidden="true"></i> Short, relaxed first visit</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Fluoride care and sealants</li>
-    <li><i class="ti ti-check" aria-hidden="true"></i> Brushing tips for parents</li>
-  </ul>
-  <a class="btn ink" href="#contact" data-modal-open="#book">Book a visit</a>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Short, relaxed first visit</li><li><i class="ti ti-check" aria-hidden="true"></i> Fluoride care and sealants</li><li><i class="ti ti-check" aria-hidden="true"></i> Brushing tips for parents</li></ul>
+  <p class="small">From <b>&#8377;900</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=child#book-form" data-modal-open="#book" data-need="child">Book a visit</a>
+</template>
+<template id="more-gums">
+  <span class="badge">1 to 2 visits</span>
+  <h2 id="more-title">Gum care</h2>
+  <p class="muted">We measure the gums, clean below the gum line with numbing if you want it, and review the result a few weeks later.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Gum health measurements</li><li><i class="ti ti-check" aria-hidden="true"></i> Deep cleaning below the gum line</li><li><i class="ti ti-check" aria-hidden="true"></i> Review visit and home routine</li></ul>
+  <p class="small">From <b>&#8377;2,200</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=checkup#book-form" data-modal-open="#book" data-need="checkup">Book a visit</a>
+</template>
+<template id="more-whitening">
+  <span class="badge">About 1 hour</span>
+  <h2 id="more-title">Teeth whitening</h2>
+  <p class="muted">We check your teeth and gums first, then whiten in the chair with sensitivity care built in. You leave with a small kit to keep results fresh. Results vary from person to person.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Pre-whitening exam and clean</li><li><i class="ti ti-check" aria-hidden="true"></i> In-clinic whitening session</li><li><i class="ti ti-check" aria-hidden="true"></i> Take-home top-up kit</li></ul>
+  <p class="small">From <b>&#8377;7,500</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=whitening#book-form" data-modal-open="#book" data-need="whitening">Book a visit</a>
+</template>
+<template id="more-bonding">
+  <span class="badge">1 to 2 visits</span>
+  <h2 id="more-title">Bonding and veneers</h2>
+  <p class="muted">Bonding adds tooth-coloured resin to the tooth. Veneers are thin shells made to fit. We show you a preview and explain how much enamel each one needs.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Shade matching in daylight</li><li><i class="ti ti-check" aria-hidden="true"></i> Preview before we commit</li><li><i class="ti ti-check" aria-hidden="true"></i> Honest advice on what lasts</li></ul>
+  <p class="small">From <b>&#8377;2,800</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=other#book-form" data-modal-open="#book" data-need="other">Book a visit</a>
+</template>
+<template id="more-aligners">
+  <span class="badge">6 to 18 months</span>
+  <h2 id="more-title">Clear aligners</h2>
+  <p class="muted">Your orthodontist scans your teeth, shows the planned movement on screen and gives you the timeline and price in writing before any tray is ordered.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Digital scan and preview</li><li><i class="ti ti-check" aria-hidden="true"></i> Check-in every 6 to 8 weeks</li><li><i class="ti ti-check" aria-hidden="true"></i> Monthly instalment options</li></ul>
+  <p class="small">From <b>&#8377;55,000</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=aligners#book-form" data-modal-open="#book" data-need="aligners">Book a visit</a>
+</template>
+<template id="more-braces">
+  <span class="badge">12 to 24 months</span>
+  <h2 id="more-title">Braces</h2>
+  <p class="muted">Your orthodontist explains metal and ceramic options, how long each usually takes and what it costs, then leaves the decision with you.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Bite assessment and digital scan</li><li><i class="ti ti-check" aria-hidden="true"></i> Options compared side by side</li><li><i class="ti ti-check" aria-hidden="true"></i> Monthly instalment options</li></ul>
+  <p class="small">From <b>&#8377;32,000</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=aligners#book-form" data-modal-open="#book" data-need="aligners">Book a visit</a>
+</template>
+<template id="more-filling">
+  <span class="badge">30 to 45 minutes</span>
+  <h2 id="more-title">Tooth-coloured fillings</h2>
+  <p class="muted">We numb if needed, remove only the damaged part and rebuild the tooth in thin layers, then check your bite.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Numbing if you want it</li><li><i class="ti ti-check" aria-hidden="true"></i> Shade-matched material</li><li><i class="ti ti-check" aria-hidden="true"></i> Bite check before you leave</li></ul>
+  <p class="small">From <b>&#8377;900</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=pain#book-form" data-modal-open="#book" data-need="pain">Book a visit</a>
+</template>
+<template id="more-rootcanal">
+  <span class="badge">1 to 2 visits</span>
+  <h2 id="more-title">Root canal treatment</h2>
+  <p class="muted">If a tooth is painful or infected, a root canal can save it. We numb thoroughly, work with magnification, and check in the next day.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Thorough numbing before we begin</li><li><i class="ti ti-check" aria-hidden="true"></i> Clear aftercare instructions</li><li><i class="ti ti-check" aria-hidden="true"></i> Follow-up call the next day</li></ul>
+  <p class="small">From <b>&#8377;4,500</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=rootcanal#book-form" data-modal-open="#book" data-need="rootcanal">Book a visit</a>
+</template>
+<template id="more-crowns">
+  <span class="badge">2 visits</span>
+  <h2 id="more-title">Crowns and bridges</h2>
+  <p class="muted">We prepare the tooth, take a digital impression and fit a temporary cover. The finished crown goes on at the second visit.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Digital impression, no putty trays</li><li><i class="ti ti-check" aria-hidden="true"></i> Temporary cover between visits</li><li><i class="ti ti-check" aria-hidden="true"></i> Material options priced in writing</li></ul>
+  <p class="small">From <b>&#8377;6,500</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=other#book-form" data-modal-open="#book" data-need="other">Book a visit</a>
+</template>
+<template id="more-implants">
+  <span class="badge">3 to 6 months</span>
+  <h2 id="more-title">Dental implants</h2>
+  <p class="muted">An implant replaces a missing tooth from the root up. We plan on a 3D scan, show you each stage and cost, and never rush the decision.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> 3D scan and planning visit</li><li><i class="ti ti-check" aria-hidden="true"></i> Stage-by-stage written quote</li><li><i class="ti ti-check" aria-hidden="true"></i> Regular reviews after placement</li></ul>
+  <p class="small">From <b>&#8377;28,000</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=implants#book-form" data-modal-open="#book" data-need="implants">Book a visit</a>
+</template>
+<template id="more-urgent">
+  <span class="badge">Same day where we can</span>
+  <h2 id="more-title">Pain and urgent care</h2>
+  <p class="muted">We deal with the pain first and plan the repair second. If you need a hospital instead, for example for swelling that affects breathing, we will say so at once.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Slots held daily</li><li><i class="ti ti-check" aria-hidden="true"></i> Pain relief first</li><li><i class="ti ti-check" aria-hidden="true"></i> Honest referral when needed</li></ul>
+  <p class="small">From <b>&#8377;300</b> <span class="sample">Sample</span></p>
+  <a class="btn ink" href="contact.html?need=pain#book-form" data-modal-open="#book" data-need="pain">Book a visit</a>
+</template>
+<template id="more-anaya">
+  <span class="badge">Lead dentist</span>
+  <h2 id="more-title">Dr. Anaya Deshmukh <span class="sample">Sample</span></h2>
+  <p class="small muted">BDS, MDS Endodontics &middot; 14 years</p>
+  <p class="muted">Anaya founded the studio so that people could ask questions without feeling hurried. She handles root canals, complex fillings and anyone who says they are terrified.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Root canal treatment under magnification</li><li><i class="ti ti-check" aria-hidden="true"></i> Care plans for anxious patients</li><li><i class="ti ti-check" aria-hidden="true"></i> Speaks English, Marathi and Hindi</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+</template>
+<template id="more-rohan">
+  <span class="badge">Orthodontist</span>
+  <h2 id="more-title">Dr. Rohan Kulkarni <span class="sample">Sample</span></h2>
+  <p class="small muted">BDS, MDS Orthodontics &middot; 11 years</p>
+  <p class="muted">Rohan plans every aligner and braces case himself. He will tell you when a small problem is fine to leave alone.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Clear aligners and ceramic braces</li><li><i class="ti ti-check" aria-hidden="true"></i> Teen and adult orthodontics</li><li><i class="ti ti-check" aria-hidden="true"></i> Speaks English, Marathi and Hindi</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+</template>
+<template id="more-sneha">
+  <span class="badge">Dental hygienist</span>
+  <h2 id="more-title">Sneha Patil <span class="sample">Sample</span></h2>
+  <p class="small muted">Cleanings and children's visits &middot; 8 years</p>
+  <p class="muted">Sneha does most of our cleanings and nearly all first visits for children. She counts teeth out loud and lets small patients hold the mirror.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Gentle scale and polish</li><li><i class="ti ti-check" aria-hidden="true"></i> Fluoride care and sealants</li><li><i class="ti ti-check" aria-hidden="true"></i> Brushing coaching for families</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+</template>
+<template id="more-arjun">
+  <span class="badge">Patient coordinator</span>
+  <h2 id="more-title">Arjun Mehta <span class="sample">Sample</span></h2>
+  <p class="small muted">Plans, prices and payments &middot; 6 years</p>
+  <p class="muted">Arjun turns a treatment plan into plain numbers: what it costs, when each payment falls and what your insurer may cover.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Written quotes and instalments</li><li><i class="ti ti-check" aria-hidden="true"></i> Insurance paperwork</li><li><i class="ti ti-check" aria-hidden="true"></i> Rescheduling without fuss</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+</template>
+<template id="more-meera">
+  <span class="badge">Dental nurse</span>
+  <h2 id="more-title">Meera Joshi <span class="sample">Sample</span></h2>
+  <p class="small muted">Chairside care &middot; 7 years</p>
+  <p class="muted">Meera sits beside you during treatment, watches how you are coping and calls a pause before you have to ask.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Chairside support</li><li><i class="ti ti-check" aria-hidden="true"></i> Aftercare instructions</li><li><i class="ti ti-check" aria-hidden="true"></i> Next-day follow-up calls</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
+</template>
+<template id="more-farhan">
+  <span class="badge">Sterilisation lead</span>
+  <h2 id="more-title">Farhan Shaikh <span class="sample">Sample</span></h2>
+  <p class="small muted">Instrument safety &middot; 5 years</p>
+  <p class="muted">Farhan runs the sterilisation room. Every pouch is dated and logged, and he is happy to show you the records.</p>
+  <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i> Autoclave cycle logs</li><li><i class="ti ti-check" aria-hidden="true"></i> Sealed instrument pouches</li><li><i class="ti ti-check" aria-hidden="true"></i> Clinic hygiene checks</li></ul>
+  <a class="btn ink" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
 </template>
 
-<!-- Mobile menu drawer -->
 <dialog class="drawer" id="menu" aria-label="Menu">
   <div class="drawer-body">
     <div class="row" style="justify-content:space-between">
-      <a class="logo" href="#hero" data-modal-close><span class="mark"><i class="ti ti-dental" aria-hidden="true"></i></span><span><span class="name">BrightSmile</span><small>Dental Studio</small></span></a>
-      <button class="nav-toggle" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+      <a class="logo" href="index.html"><span class="mark"><i class="ti ti-dental" aria-hidden="true"></i></span><span><span class="name">BrightSmile</span><small>Dental Studio</small></span></a>
+      <button class="nav-toggle" type="button" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
     </div>
-    <nav class="drawer-links" aria-label="Mobile">
-      <a href="#services" data-modal-close>Services <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#team" data-modal-close>Team <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#process" data-modal-close>How it works <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#reviews" data-modal-close>Reviews <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#pricing" data-modal-close>Pricing <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#faq" data-modal-close>FAQ <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-    </nav>
-    <a class="btn ink block" href="#contact" data-modal-open="#book">Book a visit</a>
+    <nav class="drawer-links" aria-label="Mobile"><a href="services.html" data-modal-close>Services <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="clear-aligners.html" data-modal-close>Clear aligners <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="team.html" data-modal-close>Team <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="pricing.html" data-modal-close>Pricing <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="reviews.html" data-modal-close>Reviews <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a><a href="contact.html" data-modal-close>Contact <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a></nav>
+    <a class="btn ink block" href="contact.html#book-form" data-modal-open="#book">Book a visit</a>
     <p style="margin-top:1rem"><a class="small" style="font-weight:600" href="tel:+912040001234"><i class="ti ti-phone" aria-hidden="true"></i> +91 20 4000 1234</a></p>
   </div>
 </dialog>
 
 <div class="toast-zone" aria-live="polite"></div>
 
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // --- Modals and drawer (native <dialog>) ---
-  const selectTab = (root, name) => {
-    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
-    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
-  };
-  // Read-more: copy the matching <template> into the shared modal BEFORE it opens (capture phase)
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-more]'); if (!t) return;
-    const tpl = $(t.dataset.more); const body = $('#more [data-more-body]');
-    if (tpl && body) body.replaceChildren(tpl.content.cloneNode(true));
-  }, true);
-  document.addEventListener('click', (e) => {
-    const opener = e.target.closest('[data-modal-open]');
-    if (opener) {
-      const dlg = $(opener.dataset.modalOpen);
-      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
-      e.preventDefault();
-      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
-      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
-      dlg.showModal();
-      return;
-    }
-    const closer = e.target.closest('[data-modal-close]');
-    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
-    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
-    const tab = e.target.closest('[data-tab-target]');
-    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
-    const peek = e.target.closest('[data-peek]');
-    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
-  });
-
-  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
-  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
-  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
-    if (sel.multiple || sel.closest('.select')) return;
-    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
-    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
-    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
-    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
-    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
-    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
-    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
-    const items = [...sel.options].map((o, i) => {
-      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
-      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
-      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
-    }).filter(Boolean);
-    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
-    let active = -1;
-    const render = () => {
-      const o = sel.options[sel.selectedIndex];
-      $('span', btn).textContent = o ? o.textContent : '';
-      btn.classList.toggle('is-placeholder', !o || o.value === '');
-      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
-    };
-    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
-    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
-    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
-    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
-    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
-    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
-    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
-    btn.addEventListener('keydown', (e) => {
-      const isOpen = wrap.classList.contains('is-open');
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
-      if (!isOpen) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
-      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-      else if (e.key === 'Tab') close();
-      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
-    });
-    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
-    render();
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
-
-  // --- Toast ---
-  window.toast = (msg) => {
-    const z = $('.toast-zone'); if (!z) return;
-    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
-    z.append(t); setTimeout(() => t.remove(), 4000);
-  };
-
-  // --- Forms: validate, loading state, success state ---
-  $$('form[data-form]').forEach((form) => {
-    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
-    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fields = $$('input, select, textarea', form);
-      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
-      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
-      try {
-        // TODO: send new FormData(form) to the real endpoint here (clinic booking inbox, CRM or WhatsApp API).
-        await new Promise((r) => setTimeout(r, 700));
-        const done = form.parentElement.querySelector('[data-form-done]');
-        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
-      } catch { toast('Could not send. Please try again.'); }
-      finally { btn.classList.remove('is-loading'); }
-    });
-  });
-
-  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
-  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
-  const onScroll = () => {
-    const y = scrollY;
-    if (nav) nav.classList.toggle('is-stuck', y > 20);
-    if (top) top.classList.toggle('is-shown', y > 600);
-    if (bar) {
-      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
-      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
-      bar.classList.toggle('is-shown', pastHero && !atEnd);
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // --- Cookie notice (only if the element exists) ---
-  const cookie = $('.cookie');
-  if (cookie) {
-    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
-    cookie.hidden = !!saved;
-    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
-  }
-
-  // --- Page extras: footer year, active nav link, process steps ---
-  const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
-  const links = $$('.nav-links a');
-  if ('IntersectionObserver' in window && links.length) {
-    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-    const so = new IntersectionObserver((entries) => entries.forEach((e) => {
-      const a = map.get(e.target.id); if (!a || !e.isIntersecting) return;
-      links.forEach((l) => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true');
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    map.forEach((_, id) => { const s = document.getElementById(id); if (s) so.observe(s); });
-  }
-  const stepList = $('[data-steps-list]'), stepCap = $('[data-step-cap]');
-  if (stepList) $$('button', stepList).forEach((b) => b.addEventListener('click', () => {
-    $$('button', stepList).forEach((x) => { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
-    b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true');
-    if (stepCap && b.dataset.cap) stepCap.innerHTML = b.dataset.cap;
-  }));
-})();
-</script>
-<script>
-  // Reveal on scroll (content stays visible without JS) and count-up numbers.
-  document.documentElement.classList.add('js');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
-  const co = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return; co.unobserve(e.target);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const end = parseFloat(e.target.dataset.count), suf = e.target.dataset.suffix || '', t0 = performance.now();
-    const step = (t) => { const p = Math.min((t - t0) / 1400, 1); const v = end * (1 - Math.pow(1 - p, 3));
-      e.target.textContent = (end % 1 ? v.toFixed(1) : Math.round(v).toLocaleString()) + suf; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }));
-  document.querySelectorAll('[data-count]').forEach((el) => co.observe(el));
-</script>
+<script src="assets/ui.js"></script>
+<script src="assets/page.js"></script>
 </body>
 </html>

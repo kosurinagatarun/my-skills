@@ -1,48 +1,50 @@
 <!--
 ==========================================================================
-TEMPLATE: Pocketly - SaaS / mobile app landing page (app download page)
+TEMPLATE: Pocketly - SaaS / mobile app website (multi-page, static HTML)
 DIRECTION: Pastel Product (hero recipe H4 "product rise", adapted to mobile)
 PALETTE:   Graphite and Lime (palettes.md #15) + the pastel tile set for app UI
 FONTS:     Inter Tight (headings, 500) + Inter (body). Icons: Tabler Icons webfont.
-PRIMARY ACTION: "Get the app" (opens the #get-app modal: store buttons + "text me the link" form)
-SECONDARY:      "See how it works" (scrolls to the product tour)
+PRIMARY ACTION: "Get the app" (opens the #get-app modal; without JavaScript it goes to download.html)
+FOOTER:    "floating island": dark island on a pastel page, CSS phone peeking over the top edge
 
-SECTIONS IN ORDER
-  1.  Nav (sticky header, mobile drawer, Log in / Get the app)
-  2.  Hero: proof pill, headline with two marked words, three CSS phone mockups rising out and fading
-  3.  Logo row
-  4.  Problem to outcome (dark island: before / after + three outcomes)
-  5.  Feature bento (every cell holds a mini app-UI visual; Learn more opens a modal)
-  6.  Product tour (four phone screens, middle two raised; swipe rail on phones)
-  7.  Integrations (orbit)
-  8.  Numbers (pastel stat tiles + chart card)
-  9.  Reviews (vertical review wall, sticky heading)
-  10. Pricing (monthly / yearly toggle)
-  11. Comparison table
-  12. FAQ
-  13. App download CTA (lime island, phone, store buttons, QR placeholder)
-  14. Footer with newsletter
+PAGES
+  index.html          home: hero, press row, problem to outcome, 3 features, 3 screens,
+                      numbers, review wall, plans, 3 FAQs, download island
+  features.html       core five, split calculator, receipt scanning, budgets, trips,
+                      filterable full feature list
+  how-it-works.html   four screens, a month timeline, fewest payments, group types, invites
+  pricing.html        plans, price estimator, plan comparison, vs spreadsheet, billing FAQ
+  help.html           searchable FAQ (help.html?q=word), contact form, status, legal text
+                      (#privacy #terms #cookies #security)
+  about.html          story, principles, milestones, team, careers (#careers), press (#press)
+  download.html       store buttons and QR, platforms, setup, moving-day form, release notes
+  404.html            not found, with help search
 
-POP-UPS: #get-app (action form), #auth (log in / sign up tabs), #more (shared read-more,
-  content from <template> elements), #news (newsletter), #menu (mobile drawer),
-  plus the sticky phone action bar.
+FILES
+  assets/base.css     shared toolkit (do not edit)
+  assets/ui.js        shared pop-ups, forms, dropdown, calendar, time and number controls (do not edit)
+  assets/theme.css    this site's tokens, themed controls and every page style
+  assets/page.js      tabs, split calculator, price estimator, filters, help search, billing toggle
+
+Header, footer, pop-ups, drawer and action bar are repeated in every page: change them in all eight.
 
 WHAT TO REPLACE BEFORE LAUNCH
-  - Brand name "Pocketly", the logo mark (.logo-mark), favicon, page title, meta and OG tags
-  - Email hello@pocketly.example, social links, footer links (all "#")
-  - Store links: the App Store / Google Play buttons (href="#") and the placeholder QR code (.qr)
+  - Brand name "Pocketly", the logo mark (.logo-mark), favicon, titles, meta and OG tags
+  - Email hello@pocketly.example, phone +44 20 7946 0018, studio address and support hours
+  - Social links and App Store / Google Play links (they point at the store and network front pages)
+  - The placeholder QR code (.qr) and the invite link text on download.html
   - Phone mockup screens (built in CSS, the .ps-* screens): redraw to match the real app
-  - Photos: ten stock portraits used ONLY as review avatars (Unsplash, hot-linked for drafts:
-    save licensed copies before launch)
-  - Everything tagged "Sample" (.sample): reviews and names, press/logo row names, stats
-    (1.2M, $38M, 4.8, 6s), the hero proof line, integrations, the comparison table claims
-  - Prices and plan features (data-m / data-y attributes on .price in #pricing)
-  - FAQ answers (check against the real product, security and fees)
-  - FORM ENDPOINTS: all four forms (get-app SMS link, log in, sign up, newsletter) are front-end only.
-    Search for "TODO" in the script. Real authentication needs a back end.
-  - Dropdown / choices options in each form
+  - Photos (Unsplash, hot-linked for drafts): review avatars, team portraits and scene photos.
+    Save licensed copies before launch
+  - Everything tagged "Sample" (.sample): reviews and names, press row, statistics, prices,
+    offers, team, roles, dates, milestones, status chip and status bars, release notes
+  - Prices: data-m / data-y on .price, the price list on pricing.html, the estimator
+    figures in assets/page.js and the plan tags in the feature list
+  - FAQ answers, legal summaries and comparison claims (check against the real product)
+  - FORM ENDPOINTS: every form (get-app link, log in, sign up, newsletter, contact, moving day)
+    is front-end only. See the TODO in assets/ui.js. Real authentication needs a back end.
 
-RE-THEME: edit the :root block after base.css (colours, fonts, radii are all tokens).
+RE-THEME: edit the :root block at the top of assets/theme.css.
 ==========================================================================
 -->
 <!doctype html>
@@ -53,1026 +55,35 @@ RE-THEME: edit the :root block after base.css (colours, fonts, radii are all tok
   <title>Pocketly: split bills and budget with flatmates</title>
   <meta name="description" content="Pocketly tracks who paid what across your flat, trips and friends, then settles up in one tap. Free on iOS and Android.">
   <meta name="theme-color" content="#f7f8f5">
-  <meta property="og:title" content="Pocketly: split the bills, keep the peace">
-  <meta property="og:description" content="Expense splitting and budgeting for flatmates and friends. Free on iOS and Android.">
+  <meta property="og:title" content="Pocketly: split bills and budget with flatmates">
+  <meta property="og:description" content="Pocketly tracks who paid what across your flat, trips and friends, then settles up in one tap. Free on iOS and Android.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://pocketly.example/og.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314160f'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23c6f135'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
-  <!-- version pinned: 3.34.0 still ships the filled star icon in the main stylesheet (newer builds split filled icons out) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- version pinned: 3.34.0 still ships the filled star icon in the main stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
   <script>document.documentElement.classList.add('js');</script>
-  <style>
-/* ==========================================================================
-   1. base.css (pasted unchanged)
-   ========================================================================== */
-/* ==========================================================================
-   SHOWCASE WEB DESIGN - base.css
-   Paste this whole file into a <style> tag (or import it), then override the
-   tokens in :root with the chosen style direction. Every class below is
-   documented in references/css-toolkit.md.
-   ========================================================================== */
-
-/* ---------- 1. TOKENS (override per style direction) ---------- */
-:root {
-  /* colour */
-  --bg: #ffffff;            /* page background */
-  --surface: #f6f6f4;       /* cards, soft panels */
-  --ink: #111312;           /* headings, primary text */
-  --muted: #6b716e;         /* body copy, captions */
-  --line: #e4e6e3;          /* hairlines, card borders */
-  --brand: #255c43;         /* the one dominant brand colour */
-  --on-brand: #ffffff;      /* text on brand */
-  --field: #ffffff;         /* form fields, dropdown menus, white cards. Dark themes: set to var(--surface) */
-  --accent: #ffcc00;        /* the single spark colour, used rarely */
-  --on-accent: #111312;
-
-  /* type */
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-hand: "Caveat", "Segoe Script", cursive;
-  --fs-mega: clamp(4rem, 1rem + 15vw, 15rem);
-  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 6rem);
-  --fs-h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
-  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
-  --fs-body: 1rem;
-  --fs-sm: 0.875rem;
-  --fs-xs: 0.75rem;
-  --track-tight: -0.035em;  /* headings */
-  --weight-display: 600;
-
-  /* shape and space */
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 28px;
-  --r-xl: 40px;
-  --r-pill: 999px;
-  --gutter: clamp(1.25rem, 4vw, 3rem);      /* page side padding */
-  --section: clamp(4.5rem, 9vw, 9rem);      /* vertical gap between sections */
-  --maxw: 1240px;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.28);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------- 2. RESET + BASE ---------- */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-[hidden] { display: none !important; }
-img, svg, video { display: block; max-width: 100%; }
-img { height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  letter-spacing: var(--track-tight);
-  line-height: 1.04;
-  text-wrap: balance;
-}
-p { text-wrap: pretty; }
-:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
-
-/* ---------- 3. LAYOUT ---------- */
-.wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
-.section { padding-block: calc(var(--section) / 2); }
-.section-lg { padding-block: var(--section); }
-.stack > * + * { margin-top: var(--gap, 1rem); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 1rem); }
-.grid { display: grid; gap: var(--gap, 1.25rem); }
-/* MOBILE FIRST: every grid is one column by default and gains columns in section 14 */
-.grid > *, .split > *, .bento > * { min-width: 0; }
-/* heading on the left, supporting copy on the right (see Axion / Talk To Wes) */
-.split { display: grid; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
-/* big rounded colour block inset from the page edges ("island") */
-.island { border-radius: var(--r-lg); padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--surface); position: relative; }
-.island.brand { background: var(--brand); color: var(--on-brand); }
-.island.accent { background: var(--accent); color: var(--on-accent); }
-.island.dark { background: var(--ink); color: var(--bg); }
-.center { text-align: center; }
-.center > * { margin-inline: auto; }
-.measure { max-width: 34rem; }
-.measure-sm { max-width: 24rem; }
-
-/* ---------- 4. TYPE ---------- */
-.mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.05em; }
-.display { font-size: var(--fs-display); line-height: 0.98; }
-.h1 { font-size: var(--fs-h1); }
-.h2 { font-size: var(--fs-h2); line-height: 1.06; }
-.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
-.lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.55; }
-.small { font-size: var(--fs-sm); }
-.muted { color: var(--muted); }
-.island.brand .muted, .island.dark .muted, .island.accent .muted, .on-dark .muted, .on-brand .muted,
-.island.brand .lead, .island.dark .lead, .island.accent .lead, .on-dark .lead, .on-brand .lead, .has-photo .lead, .has-photo .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
-/* two-tone heading: wrap the quieter half in <span class="tone"> */
-.tone { color: color-mix(in srgb, currentColor 55%, transparent); }
-.hl { color: var(--brand); }                       /* coloured key words */
-.hl-grad { background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; transform: rotate(-6deg); display: inline-block; }
-/* small uppercase label. Add data-prefix="/" for the slash style */
-.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.label[data-prefix]::before { content: attr(data-prefix); margin-right: 0.15em; color: var(--brand); }
-/* eyebrow pill with a dot */
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.4rem 0.85rem; border-radius: var(--r-pill);
-  font-size: var(--fs-sm); font-weight: 500;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
-}
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
-.eyebrow.plain::before { display: none; }
-
-/* ---------- 5. BUTTONS ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-  min-height: 48px; padding: 0.8rem 1.4rem;
-  border-radius: var(--r-pill); border: 1.5px solid transparent;
-  background: var(--brand); color: var(--on-brand);
-  font-weight: 600; font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-.btn:active { transform: translateY(0); }
-.btn.ink { background: var(--ink); color: var(--bg); }
-.btn.accent { background: var(--accent); color: var(--on-accent); }
-.btn.light { background: #fff; color: #111; }
-.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
-.btn.square { border-radius: var(--r-sm); }
-/* text link with arrow */
-.link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
-.link::after { content: "\2192"; transition: transform 0.3s var(--ease); }
-.link:hover::after { transform: translateX(4px); }
-@media (pointer: coarse) { .link { min-height: 44px; } }   /* finger-sized on touch screens */
-/* button with a circle icon nested at the end: <a class="btn has-dot">Book <span class="dot">&#8599;</span></a> */
-.btn.has-dot { padding-right: 0.4rem; }
-.btn .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--on-brand); color: var(--brand); font-size: 0.95rem; transition: transform 0.4s var(--ease); }
-.btn:hover .dot { transform: rotate(45deg); }
-/* round icon button (arrows, carousel controls) */
-.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s; }
-.icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.icon-btn.square { border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); border-color: transparent; }
-/* dashed ring (spa / craft feel) */
-.btn.ring { outline: 1.5px dashed var(--brand); outline-offset: 5px; }
-/* hard offset shadow (playful pop) */
-.btn.pop { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-.btn.pop:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-
-/* ---------- 6. CARDS + SMALL PARTS ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 2.2vw, 2rem); }
-.card.white { background: var(--field); box-shadow: var(--shadow-soft); }
-.card.hover { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.card.hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.sticker { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--ink); padding: 1rem 1.15rem; transform: rotate(var(--tilt, -3deg)); }
-.glass { background: color-mix(in srgb, #fff 14%, transparent); border: 1px solid color-mix(in srgb, #fff 26%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-radius: var(--r-md); }
-.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid currentColor; font-size: var(--fs-sm); font-weight: 500; }
-.chip.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-.icon-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); font-size: 1.3rem; }
-.avatars { display: inline-flex; }
-.avatars > * { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; overflow: hidden; margin-left: -10px; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
-.avatars > *:first-child { margin-left: 0; }
-.stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.95rem; }
-.divider { height: 1px; background: var(--line); border: 0; }
-/* stat: big number + caption. Put several in .stats to get vertical rules */
-.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); font-weight: var(--weight-display); letter-spacing: -0.04em; line-height: 1; }
-.stat span { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 14rem; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
-.stats > .stat { padding: 0.25rem clamp(1rem, 2.5vw, 2.25rem); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
-.stats > .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
-
-/* ---------- 7. MEDIA ---------- */
-.media { position: relative; overflow: hidden; border-radius: var(--r-lg);
-  /* soft brand gradient shows while a photo loads, or if it fails */
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, var(--surface)), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 26%, var(--surface)), transparent 55%), var(--surface); }
-/* one photo treatment per page, so mixed stock photos look like one shoot */
-.tone-soft > img { filter: saturate(0.85) contrast(0.96) brightness(1.03); }
-.tone-warm > img { filter: saturate(0.9) sepia(0.14) contrast(0.97) brightness(1.03); }
-.tone-cool > img { filter: saturate(0.82) hue-rotate(-6deg) contrast(1.03) brightness(1.02); }
-.tone-mono > img { filter: grayscale(1) contrast(1.08); }
-.media.tint > img { filter: grayscale(1) contrast(1.1); }
-.media.tint::after { content: ""; position: absolute; inset: 0; background: var(--brand); mix-blend-mode: multiply; opacity: 0.72; pointer-events: none; }
-.media.tint.light::after { mix-blend-mode: screen; opacity: 0.5; }
-.media.scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.12) 55%, transparent); pointer-events: none; }
-.media.scrim > *:not(img):not(video) { z-index: 2; }
-/* full-bleed photo behind a section: <section class="has-photo"><img class="bg-photo" ...> */
-.has-photo { position: relative; isolation: isolate; color: #fff; }
-.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.has-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3)); }
-.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
-.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
-.ratio-portrait { aspect-ratio: 4 / 5; }
-.ratio-tall { aspect-ratio: 3 / 4.4; }
-.ratio-wide { aspect-ratio: 16 / 9; }
-.ratio-square { aspect-ratio: 1; }
-.media.zoom > img { transition: transform 0.9s var(--ease); }
-.media.zoom:hover > img { transform: scale(1.05); }
-/* caption on a dark gradient at the bottom of a photo */
-.media .caption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent); }
-/* small floating label on top of a photo: style="--x:20%;--y:65%" */
-.pin { position: absolute; left: var(--x, 50%); top: var(--y, 50%); padding: 0.4rem 0.8rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; color: #fff; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
-/* labelled placeholder, only for things stock cannot supply (product shots, app screens, maps) */
-.ph { display: grid; place-items: center; text-align: center; padding: 1rem; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
-  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 45%, #fff), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 40%, #fff), transparent 55%), var(--surface); }
-
-/* ---------- 8. SIGNATURE MOVES ---------- */
-
-/* 8.1 NOTCH - a tab in the page colour carved out of a panel's corner, with
-   smooth inverted corners. Put <div class="notch tl">...</div> inside any
-   position:relative panel (.island, .media). Variants: tl, tr, bl, br, tc.
-   --notch-bg must equal the colour BEHIND the panel. */
-.notch { position: absolute; z-index: 2; background: var(--notch-bg, var(--bg)); color: var(--ink); padding: var(--notch-pad, 0.75rem 1.25rem); --nr: var(--r-md); }
-.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
-.notch.tl { top: 0; left: 0; border-bottom-right-radius: var(--nr); padding-top: 0; padding-left: 0; }
-.notch.tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tl::after { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr { top: 0; right: 0; border-bottom-left-radius: var(--nr); padding-top: 0; padding-right: 0; }
-.notch.tr::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tr::after { right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl { bottom: 0; left: 0; border-top-right-radius: var(--nr); padding-bottom: 0; padding-left: 0; }
-.notch.bl::before { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.bl::after { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br { bottom: 0; right: 0; border-top-left-radius: var(--nr); padding-bottom: 0; padding-right: 0; }
-/* the two sides touching the panel edge have no padding by design; pad the content inside the notch if needed */
-.notch.br::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.br::after { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-/* top-centre notch that holds a floating nav */
-.notch.tc { top: 0; left: 50%; transform: translateX(-50%); border-radius: 0 0 var(--nr) var(--nr); padding-top: 0; }
-.notch.tc::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-.notch.tc::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
-
-/* 8.2 MARQUEE - duplicate the children once so the loop is seamless.
-   Horizontal: <div class="marquee"><div class="marquee-track">A B C A B C</div></div>
-   Vertical wall: <div class="marquee vertical" style="height:560px"> ... */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { display: flex; align-items: center; gap: var(--gap, 3rem); width: max-content; padding-right: var(--gap, 3rem); animation: marquee-x var(--speed, 32s) linear infinite; }
-.marquee.vertical { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-.marquee.vertical .marquee-track { flex-direction: column; align-items: stretch; width: auto; padding-right: 0; padding-bottom: var(--gap, 1.25rem); gap: var(--gap, 1.25rem); animation-name: marquee-y; }
-.marquee.reverse .marquee-track { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee.plain { -webkit-mask-image: none; mask-image: none; }
-@keyframes marquee-x { to { transform: translateX(-50%); } }
-@keyframes marquee-y { to { transform: translateY(-50%); } }
-
-/* 8.3 RIBBONS - two crossing diagonal bands of repeating text */
-.ribbons { position: relative; height: clamp(110px, 14vw, 170px); overflow: hidden; }
-.ribbon { position: absolute; left: -5%; width: 110%; top: 50%; padding: 0.7rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.04em; text-transform: uppercase; transform: translateY(-50%) rotate(var(--rot, -2.5deg)); }
-.ribbon + .ribbon { --rot: 2deg; background: color-mix(in srgb, var(--brand) 62%, #fff); }
-
-/* 8.4 FAN - a row of cards curved in 3D like a coverflow.
-   <div class="fan"><div class="fan-item" style="--i:-3">...</div> ... --i from -3 to 3 */
-.fan { display: flex; justify-content: center; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); perspective: 1400px; padding-block: 2rem; }
-.fan-item { --i: 0; flex: 0 0 clamp(120px, 14vw, 215px); aspect-ratio: 3 / 4.3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lift);
-  transform: rotateY(calc(var(--i) * -13deg)) translateZ(calc(max(var(--i), -1 * var(--i)) * 46px)) scale(calc(1 + max(var(--i), -1 * var(--i)) * 0.045));
-  transition: transform 0.6s var(--ease); }
-.fan-item:hover { transform: rotateY(0) translateZ(60px) scale(1.04); z-index: 2; }
-.fan-item > img { width: 100%; height: 100%; object-fit: cover; }
-
-/* 8.5 HANG - portraits at staggered heights hanging from thin lines.
-   <div class="hang"><figure style="--drop:60px">...</figure> ... */
-.hang { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.5rem, 1.4vw, 1.1rem); }
-.hang > * { position: relative; flex: 0 1 150px; aspect-ratio: 4 / 5; margin-top: calc(var(--drop, 0px) * var(--dk, 0.5)); border-radius: var(--r-md); overflow: visible; }
-.hang > * > img, .hang > * > .ph { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.hang > *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: var(--line); }
-/* faint vertical column lines behind a section */
-.col-lines { background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); }
-
-/* 8.6 POP-OUT - a cut-out person rising out of a coloured shape. The image
-   must be a transparent PNG; it overflows the top and is clipped at the bottom.
-   <div class="popout" style="--shape:#ff5a1f"><img src="person.png" alt=""></div> */
-.popout { position: relative; aspect-ratio: 1; }
-.popout::before { content: ""; position: absolute; inset: 22% 0 0 0; background: var(--shape, var(--brand)); border-radius: var(--shape-r, 46% 46% 12% 12% / 40% 40% 12% 12%); }
-.popout > img { position: absolute; inset: auto 0 0 0; width: 100%; height: 118%; object-fit: contain; object-position: bottom; clip-path: inset(-30% 0 0 0 round 0 0 12% 12%); }
-/* organic blob with a hard offset shadow behind a cut-out */
-.blob { position: relative; aspect-ratio: 1; }
-.blob::before, .blob::after { content: ""; position: absolute; inset: 8%; border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%; }
-.blob::before { background: var(--ink); transform: translate(10px, 10px); }
-.blob::after { background: radial-gradient(circle at 30% 30%, var(--accent) 0 58%, transparent 58.5%), var(--brand); }
-.blob > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
-
-/* 8.7 GHOST WORD - giant faint word behind a hero subject. The parent needs .has-ghost
-   (positioned + clipped). Not related to .btn.ghost, which is the outline button. */
-.has-ghost { position: relative; overflow: hidden; }
-.has-ghost > *:not(.ghost-word):not(.glow):not(.float) { position: relative; z-index: 1; }
-.ghost-word { position: absolute; inset-inline: 0; z-index: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, currentColor 9%, transparent); pointer-events: none; user-select: none; }
-.ghost-word.outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 22%, transparent); }
-
-/* 8.8 TAG ON MEGA TYPE - small label overlapping a giant word */
-.mega-wrap { position: relative; display: inline-block; }
-.mega-tag { position: absolute; left: 9%; top: 46%; padding: 0.35rem 0.9rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; border-radius: 4px; }
-
-/* 8.9 SPIN BADGE - circular rotating text. See css-toolkit.md for the SVG */
-.spin-badge { width: 110px; height: 110px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; position: relative; }
-.spin-badge svg { position: absolute; inset: 6px; animation: spin 16s linear infinite; }
-.spin-badge svg text { fill: currentColor; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* 8.10 CURSOR TAG + SELECTION BOX - design-tool motif */
-.cursor-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); display: inline-flex; align-items: flex-start; gap: 2px; font-size: var(--fs-xs); font-weight: 600; z-index: 3; pointer-events: none; }
-.cursor-tag::before { content: ""; width: 14px; height: 14px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 38%, 52% 52%, 38% 100%); }
-.cursor-tag span { margin-top: 10px; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--c, var(--accent)); color: var(--on-accent); }
-.select-box { position: relative; display: inline-block; padding: 0.05em 0.25em; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.select-box::before, .select-box::after { content: ""; position: absolute; width: 8px; height: 8px; background: #fff; border: 1px solid var(--accent); }
-.select-box::before { top: -5px; left: -5px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
-.select-box::after { bottom: -5px; right: -5px; }
-
-/* 8.11 CALLOUT - product annotation with a leader line: style="--x:62%;--y:30%" */
-.callout { position: absolute; left: var(--x); top: var(--y); padding: 0.25rem 0.5rem; background: color-mix(in srgb, var(--brand) 14%, #fff); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; }
-.callout::before { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 1px; background: var(--ink); }
-.callout::after { content: ""; position: absolute; right: calc(100% + 44px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-
-/* 8.12 GLOW - soft colour light behind content: style="--c:#ff7a3d;--x:0%;--y:60%" */
-.glow { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--size, 42vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--brand)) 55%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; z-index: 0; }
-/* pastel sky gradient for SaaS heroes */
-.sky { background: radial-gradient(60% 55% at 15% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%), radial-gradient(60% 60% at 85% 10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), linear-gradient(var(--bg), var(--bg)); }
-/* float decoration (emoji circles, sparkles): style="--x:8%;--y:20%;--d:1.2s" */
-.float { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / 0.38); font-size: 1.4rem; animation: bob 5s ease-in-out var(--d, 0s) infinite alternate; }
-@keyframes bob { to { transform: translateY(-14px) rotate(6deg); } }
-
-/* ---------- 9. COMPONENT PATTERNS ---------- */
-/* floating pill nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
-.nav-links { display: none; gap: clamp(1rem, 2.5vw, 2.25rem); font-size: var(--fs-sm); font-weight: 500; }
-.nav-links a { opacity: 0.72; transition: opacity 0.2s; }
-.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
-.nav.pill { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0.5rem 0.5rem 0.5rem 1.25rem; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
-/* numbered list where one row is active and the rest are dimmed */
-.steps > * { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: 0.42; transition: opacity 0.3s; }
-.steps > *:hover, .steps > .is-active { opacity: 1; }
-.steps .num { font-size: var(--fs-sm); font-weight: 600; opacity: 0.8; }
-/* accordion built on <details> so it works without JavaScript */
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-weight: 600; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 400; transition: transform 0.3s var(--ease); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 44rem; }
-.faq.boxed details { border: 1px solid var(--line); border-radius: var(--r-md); padding-inline: 1.25rem; background: var(--surface); margin-bottom: 0.75rem; }
-/* bento grid: 6 columns, children choose span */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
-.bento > * { grid-column: span 6; }
-/* horizontal snap carousel that peeks the next card */
-.rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
-/* heading followed by a long arrow line that fills the space */
-.arrow-line { flex: 1; min-width: 60px; height: 1px; background: currentColor; position: relative; }
-.arrow-line::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
-/* logo row */
-.logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 32%, transparent); }
-.logos > *:hover { color: var(--ink); }
-
-/* ---------- 10. MOTION ---------- */
-/* Add class "js" to <html> with the script in css-toolkit.md. Without JS, content stays visible. */
-.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; }
-}
-
-/* ---------- 11. ICONS (Tabler Icons webfont: <i class="ti ti-arrow-up-right"></i>) ---------- */
-.ti { font-size: 1.25em; line-height: 1; vertical-align: -0.15em; }
-.btn .ti, .link .ti, .chip .ti { font-size: 1.15em; }
-.icon-tile .ti { font-size: 1.5rem; color: var(--brand); }
-.icon-btn .ti { font-size: 1.25rem; }
-.link.no-arrow::after { display: none; }
-
-/* ---------- 12. FORMS ---------- */
-.field { display: grid; gap: 0.4rem; }
-.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: 600; }
-.field .hint { font-size: var(--fs-xs); color: var(--muted); }
-.field .error { font-size: var(--fs-xs); color: #c62828; display: none; }
-.input, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
-  width: 100%; min-height: 52px; padding: 0.8rem 1rem;
-  font: inherit; font-size: 1rem; /* 16px stops iOS zooming on focus */ color: var(--ink);
-  background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-sm);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.field textarea { min-height: 120px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.field input:focus, .field select:focus, .field textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #c62828; }
-.field.is-invalid .error { display: block; }
-/* input with a leading icon: <div class="input-icon"><i class="ti ti-mail"></i><input ...></div> */
-.input-icon { position: relative; }
-.input-icon > .ti { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.input-icon > input { padding-left: 2.9rem !important; }
-.input-icon > .peek { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
-.form { display: grid; gap: 1rem; }
-.form-row { display: grid; gap: 1rem; }
-.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
-.check input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
-.btn.block { width: 100%; }
-.btn[disabled], .btn.is-loading { opacity: 0.6; pointer-events: none; }
-.btn.is-loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
-.or { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-/* inline email capture: <form class="subscribe"><input ...><button class="btn">Join</button></form> */
-.subscribe { display: flex; gap: 0.4rem; padding: 0.35rem; background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-pill); max-width: 28rem; }
-.subscribe input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 0.9rem; font: inherit; font-size: 1rem; color: var(--ink); outline: none; }
-/* CUSTOM DROPDOWN - write a normal <select>; the script in components.md replaces it with
-   this themed menu and keeps the real select (hidden) for the form value. */
-.select { position: relative; }
-.select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 52px; padding: 0.8rem 1rem; text-align: left; font-size: 1rem; color: var(--ink); background: var(--field); border: 1.5px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
-.select-btn .ti { color: var(--muted); transition: transform 0.3s var(--ease); }
-.select-btn.is-placeholder > span { color: color-mix(in srgb, var(--muted) 70%, transparent); }
-.select.is-open .select-btn, .select-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
-.select.is-open .select-btn .ti { transform: rotate(180deg); }
-.select-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow: auto; padding: 0.35rem; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s; }
-.select.is-open .select-menu { opacity: 1; visibility: visible; transform: none; }
-.select.drop-up .select-menu { top: auto; bottom: calc(100% + 6px); }
-.select-menu > li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0.6rem 0.8rem; border-radius: calc(var(--r-md) - 6px); font-size: 0.95rem; cursor: pointer; }
-.select-menu > li.is-active { background: var(--surface); }
-.select-menu > li[aria-selected="true"] { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font-weight: 600; }
-.select-menu > li[aria-selected="true"]::after { content: "\ea5e"; font-family: "tabler-icons"; font-weight: 400; }
-.field.is-invalid .select-btn { border-color: #c62828; }
-/* CHOICE CHIPS - for five options or fewer use these instead of a dropdown:
-   <div class="choices"><label><input type="radio" name="time" value="am" checked><span>Morning</span></label> ... */
-.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.choices label { position: relative; cursor: pointer; }
-.choices input { position: absolute; opacity: 0; inset: 0; }
-.choices span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: var(--field); font-size: var(--fs-sm); font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
-.choices input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.choices input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
-/* date and time fields: themed, with a Tabler icon instead of the browser's glyph */
-.field input[type="date"], .field input[type="time"] { accent-color: var(--brand); }
-.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-/* segmented tabs (login / sign up, monthly / yearly) */
-.tabs { display: inline-flex; padding: 0.3rem; gap: 0.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
-.tabs > button { min-height: 40px; padding: 0.5rem 1.1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
-.tabs > button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
-[data-tab-panel][hidden] { display: none; }
-
-/* ---------- 13. OVERLAYS + SMALL SITE PARTS ---------- */
-/* 13.1 MODAL - native <dialog class="modal">. Bottom sheet on phones, centred card on larger screens. */
-.modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0 0; padding: 0; border: 0; color: var(--ink); background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-lift); overflow: auto; overscroll-behavior: contain; }
-.modal::backdrop { background: rgb(10 12 11 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.modal[open] { animation: sheet-up 0.45s var(--ease); }
-.modal[open]::backdrop { animation: fade-in 0.3s ease; }
-.modal-body { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
-.modal-body::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: -0.5rem auto 1rem; } /* sheet grabber */
-.modal-close { position: sticky; float: right; top: 0.75rem; margin: 0.75rem 0.75rem 0 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
-.modal-close:hover { background: var(--ink); color: var(--bg); }
-.modal h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; }
-@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
-@keyframes pop-in { from { transform: translateY(16px) scale(0.97); opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; } }
-html:has(dialog[open]) { overflow: hidden; }
-
-/* 13.2 MOBILE MENU - a full-height drawer, also a <dialog> */
-.nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.3rem; }
-.drawer { width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
-.drawer::backdrop { background: rgb(10 12 11 / 0.5); }
-.drawer[open] { animation: drawer-in 0.45s var(--ease); }
-@keyframes drawer-in { from { transform: translateX(100%); } }
-.drawer-body { display: flex; flex-direction: column; min-height: 100%; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
-.drawer-links { display: grid; margin-block: 1.5rem auto; }
-.drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.6rem; font-weight: var(--weight-display); letter-spacing: var(--track-tight); }
-
-/* 13.3 STICKY ACTION BAR - phones only; keeps the primary action under the thumb */
-.action-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; gap: 0.6rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.45s var(--ease); }
-.action-bar.is-shown { transform: none; }
-.action-bar .btn { flex: 1; }
-.action-bar .btn.icon-only { flex: 0 0 50px; padding: 0; }
-body:has(.action-bar) { padding-bottom: 76px; }
-
-/* 13.4 TOAST */
-.toast-zone { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: grid; gap: 0.5rem; width: min(100% - 2rem, 380px); pointer-events: none; }
-.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); box-shadow: var(--shadow-lift); animation: pop-in 0.4s var(--ease); }
-
-/* 13.5 COOKIE NOTICE */
-.cookie { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 420px; padding: 1.1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); font-size: var(--fs-sm); }
-.cookie[hidden] { display: none; }
-.cookie .row { margin-top: 0.9rem; --gap: 0.5rem; }
-.cookie .btn { min-height: 42px; padding: 0.6rem 1rem; flex: 1; }
-
-/* 13.6 BACK TO TOP + FLOATING CHAT / WHATSAPP */
-.to-top, .fab { position: fixed; right: 1rem; z-index: 35; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--shadow-soft); font-size: 1.3rem; }
-.to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); transform: translateY(10px); }
-.to-top.is-shown { opacity: 1; pointer-events: auto; transform: none; }
-.fab { bottom: calc(1rem + env(safe-area-inset-bottom)); background: var(--brand); color: var(--on-brand); }
-
-/* 13.7 OTHER SMALL PARTS */
-.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: 0.7rem 1rem; background: var(--ink); color: var(--bg); border-radius: var(--r-sm); }
-.skip-link:focus { top: 1rem; }
-.announce { display: flex; justify-content: center; align-items: center; gap: 0.6rem; padding: 0.6rem var(--gutter); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); text-align: center; }
-.badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
-.badge.solid { background: var(--brand); color: var(--on-brand); }
-.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
-.crumbs a:hover { color: var(--ink); }
-.crumbs > * + *::before { content: "/"; margin-right: 0.4rem; opacity: 0.5; }
-.pager { display: flex; justify-content: center; gap: 0.4rem; }
-.pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
-.pager > [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.dots { display: flex; gap: 0.4rem; }
-.dots > * { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.3s var(--ease); }
-.dots > .is-active { width: 26px; border-radius: 8px; background: currentColor; }
-.skeleton { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, color-mix(in srgb, var(--surface) 60%, #fff) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
-.empty { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding: 3rem 1rem; color: var(--muted); }
-.empty .ti { font-size: 2.5rem; }
-.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); }
-/* text that is clamped until "Read more" opens the full version in a modal */
-.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
-::selection { background: var(--brand); color: var(--on-brand); }
-.only-desktop { display: none !important; }
-/* slim themed scrollbars inside pop-ups, menus and rails instead of the chunky system ones */
-.modal, .drawer, .select-menu { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
-/* small visible marker for sample reviews, numbers and logos the owner must replace */
-.sample { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px dashed currentColor; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; vertical-align: middle; }
-/* let a block inside .wrap run to the right / left edge of the screen */
-.bleed-r { margin-right: calc(50% - 50vw); }
-.bleed-l { margin-left: calc(50% - 50vw); }
-section[id] { scroll-margin-top: 90px; }
-
-/* ---------- 14. RESPONSIVE - MOBILE FIRST ----------
-   Everything above is the phone layout (from 320px). The steps below only ADD
-   columns and size as the screen grows. Breakpoints: 480 large phone,
-   640 small tablet, 960 laptop, 1280 desktop, 1600 wide. */
-.fan-item:nth-child(-n + 2), .fan-item:nth-last-child(-n + 2) { display: none; }
-.hang > *:nth-child(n + 6) { display: none; }
-.rail > * { flex-basis: 82%; }
-.btn-row { display: grid; gap: 0.6rem; }             /* buttons stack and fill the width on phones */
-.btn-row > .btn { width: 100%; }
-
-@media (min-width: 480px) {
-  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-  .btn-row > .btn { width: auto; }
-  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 640px) {
-  .cols-2, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento > .w2, .bento > .w3, .bento > .w4 { grid-column: span 3; }
-  .island { border-radius: var(--r-xl); }
-  .notch { --nr: var(--r-lg); }
-  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  .stats > .stat:nth-child(odd) { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: clamp(1rem, 2.5vw, 2.25rem); }
-  .stats > .stat:first-child { border-left: 0; padding-left: 0; }
-  .fan-item:nth-child(2), .fan-item:nth-last-child(2) { display: block; }
-  .hang > *:nth-child(n + 6) { display: block; }
-  .hang { --dk: 1; }                                  /* full drop lengths from tablet up; halved on phones */
-  .rail > * { flex-basis: clamp(280px, 42vw, 380px); }
-  /* modal becomes a centred card */
-  .modal { width: min(100% - 2rem, var(--modal-w, 480px)); margin: auto; border-radius: var(--r-lg); max-height: 88dvh; }
-  .modal.wide { --modal-w: 860px; }
-  .modal[open] { animation-name: pop-in; }
-  .modal-body { padding: 2rem; }
-  .modal-body::before { display: none; }
-  .toast-zone { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; }
-  .cookie { right: auto; left: 1.5rem; bottom: 1.5rem; }
-}
-@media (min-width: 960px) {
-  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
-  .bento > .w2 { grid-column: span 2; }
-  .bento > .w3 { grid-column: span 3; }
-  .bento > .w4 { grid-column: span 4; }
-  .nav-links { display: flex; }
-  .nav-toggle { display: none; }
-  .fan-item:nth-child(1), .fan-item:nth-last-child(1) { display: block; }
-  .rail > * { flex-basis: clamp(280px, 30vw, 380px); }
-  .action-bar { display: none; }
-  body:has(.action-bar) { padding-bottom: 0; }
-  .to-top { bottom: 1.5rem; right: 1.5rem; }
-  .fab { right: 1.5rem; bottom: 1.5rem; }
-  .fab ~ .to-top, .to-top:has(~ .fab) { bottom: 5.5rem; }
-  .only-desktop { display: revert !important; }
-  .only-mobile { display: none !important; }
-}
-@media (min-width: 1600px) {
-  :root { --maxw: 1360px; }
-}
-/* touch devices: no hover lift, so nothing sticks after a tap */
-@media (hover: none) {
-  .btn:hover, .card.hover:hover { transform: none; box-shadow: none; }
-  .media.zoom:hover > img { transform: none; }
-}
-
-
-/* ==========================================================================
-   2. DIRECTION TOKENS: Pastel Product + palette "Graphite and Lime"
-   (re-theme the whole page by editing this block only)
-   ========================================================================== */
-:root {
-  --bg: #f7f8f5; --surface: #eceee7; --ink: #14160f; --muted: #585c4f; --line: #dde0d4;
-  --brand: #1c1f17; --on-brand: #ffffff; --accent: #c6f135; --on-accent: #14160f;
-  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --weight-display: 500; --track-tight: -0.035em;
-  --r-sm: 12px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
-  /* pastel tile set for the app UI */
-  --t-pink: #ffc9f0; --t-lilac: #d9cffc; --t-yellow: #ffe94d; --t-blue: #cfe3fb; --t-mint: #c8f2dc; --t-peach: #ffd9c2;
-  --nav-h: 68px;
-}
-
-/* ==========================================================================
-   3. PAGE CSS (mobile first; larger screens only add)
-   ========================================================================== */
-
-/* ---- buttons: small, 10-12px radius, dark fill + white outlined twin ---- */
-.btn { min-height: 44px; border-radius: var(--r-sm); padding: 0.7rem 1.15rem; }
-.btn.lg { min-height: 48px; padding: 0.8rem 1.4rem; font-size: 0.9375rem; }
-.btn.ghost { background: #fff; border-color: var(--line); color: var(--ink); }
-.btn.ghost:hover { border-color: var(--ink); }
-.btn.light { background: #fff; color: var(--ink); }
-.island.dark .btn.ghost, .plan.pop .btn.ghost { background: transparent; border-color: rgb(255 255 255 / 0.3); color: #fff; }
-.link { color: var(--ink); }
-.island { border-radius: var(--r-lg); }
-@media (min-width: 640px) { .island { border-radius: var(--r-xl); } }
-
-/* marker highlight for headline key words */
-.mk { background: linear-gradient(transparent 56%, var(--mk, var(--accent)) 56% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.05em; }
-.mk.lilac { --mk: var(--t-lilac); }
-.mk.pink { --mk: var(--t-pink); }
-
-/* sky: pastel gradient (uses the tile pastels, since the brand is graphite) */
-.sky { background:
-  radial-gradient(55% 48% at 10% 0%, color-mix(in srgb, var(--t-lilac) 90%, transparent), transparent 72%),
-  radial-gradient(50% 52% at 92% 4%, color-mix(in srgb, var(--t-pink) 70%, transparent), transparent 72%),
-  radial-gradient(60% 40% at 50% 34%, color-mix(in srgb, var(--t-blue) 62%, transparent), transparent 78%),
-  var(--bg); }
-
-/* ---- header / nav ---- */
-.site-head { position: sticky; top: 0; z-index: 30; height: var(--nav-h); transition: background 0.3s, box-shadow 0.3s; }
-[data-nav].is-stuck { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-.site-head .nav { height: 100%; padding-block: 0; }
-.logo { display: inline-flex; align-items: center; gap: 0.5rem; }
-.logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
-.logo-mark .ti { font-size: 1.1rem; }
-.nav-links a { opacity: 0.7; }
-.nav-actions { display: flex; align-items: center; gap: 0.5rem; }
-.nav-actions .btn, .nav-actions .link { display: none; }
-@media (min-width: 480px) { .nav-actions .btn { display: inline-flex; } }
-@media (min-width: 960px) { .nav-actions .link { display: inline-flex; margin-right: 0.75rem; } }
-
-/* ---- phone mockup (built in CSS; every inner size is in em, scaled by the phone width) ---- */
-.phone { --pw: 260px; width: var(--pw); flex: none; aspect-ratio: 9 / 19; border-radius: calc(var(--pw) * 0.16); background: #0f110b; padding: calc(var(--pw) * 0.03); box-shadow: var(--shadow-lift), inset 0 0 0 1.5px #3a3d33; container-type: inline-size; position: relative; }
-.ps { height: 100%; border-radius: calc(var(--pw) * 0.13); background: #fff; overflow: hidden; font-size: 4.5cqw; line-height: 1.25; position: relative; display: flex; flex-direction: column; color: var(--ink); font-family: var(--font-body); }
-.ps::before { content: ""; position: absolute; top: 0.7em; left: 50%; width: 26%; height: 1.45em; background: #0f110b; border-radius: 1em; transform: translateX(-50%); z-index: 3; }
-.ps-top { display: flex; justify-content: space-between; align-items: center; padding: 0.95em 1.7em 0.2em; font-size: 0.78em; font-weight: 600; }
-.ps-top span:last-child { display: flex; gap: 0.3em; }
-.ps-body { flex: 1; min-height: 0; padding: 0.7em 1em 0; display: grid; gap: 0.8em; align-content: start; overflow: hidden; }
-.ps-h { display: flex; justify-content: space-between; align-items: center; gap: 0.5em; }
-.ps-h b { font-family: var(--font-display); font-size: 1.3em; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; display: block; }
-.ps-h small { font-size: 0.75em; color: var(--muted); display: block; }
-.ps-h .ti { font-size: 1.3em; }
-.ps-bal { background: var(--ink); color: #fff; border-radius: 1.1em; padding: 1em; display: grid; gap: 0.25em; }
-.ps-bal small { opacity: 0.65; font-size: 0.75em; }
-.ps-bal strong { font-family: var(--font-display); font-size: 2.1em; letter-spacing: -0.04em; font-weight: 500; line-height: 1; }
-.ps-bal .r2 { display: flex; justify-content: space-between; align-items: center; margin-top: 0.6em; }
-.pillx { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.4em 0.85em; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 0.78em; white-space: nowrap; }
-.pillx.soft { background: var(--surface); color: var(--ink); }
-.pillx.dark { background: var(--ink); color: #fff; }
-.ps-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55em; }
-.ps-tile { border-radius: 1em; padding: 0.75em; display: grid; gap: 0.2em; font-size: 0.85em; background: var(--c, var(--t-pink)); }
-.ps-tile .ti { font-size: 1.5em; }
-.ps-tile b { font-family: var(--font-display); font-size: 1.2em; font-weight: 600; letter-spacing: -0.02em; }
-.ps-tile small { opacity: 0.7; font-size: 0.78em; }
-.pbar { height: 0.4em; border-radius: 9px; background: rgb(20 22 15 / 0.12); overflow: hidden; }
-.pbar i { display: block; height: 100%; width: var(--w, 50%); background: var(--ink); border-radius: inherit; }
-.ps-list { display: grid; }
-.ps-row { display: flex; align-items: center; gap: 0.65em; padding: 0.55em 0; border-bottom: 1px solid var(--line); font-size: 0.88em; }
-.ps-row:last-child { border-bottom: 0; }
-.ps-ico { width: 2.3em; height: 2.3em; border-radius: 0.75em; display: grid; place-items: center; flex: none; background: var(--c, var(--t-lilac)); }
-.ps-row > div { flex: 1; min-width: 0; line-height: 1.15; }
-.ps-row b { font-weight: 600; }
-.ps-row small { display: block; color: var(--muted); font-size: 0.78em; margin-top: 0.1em; }
-.ps-row em { font-style: normal; font-weight: 600; white-space: nowrap; }
-.ps-row em.pos { color: #1a7f4b; }
-.ps-tabs { display: flex; justify-content: space-around; padding: 0.75em 0 1.1em; border-top: 1px solid var(--line); margin-top: auto; font-size: 1.1em; color: #9a9e91; }
-.ps-tabs .on { color: var(--ink); }
-.ps-bars { display: flex; align-items: flex-end; gap: 0.45em; height: 7.5em; }
-.ps-bars i { flex: 1; height: var(--h); border-radius: 0.5em; background: var(--t-lilac); }
-.ps-bars i.on { background: var(--ink); }
-.ps-days { display: flex; gap: 0.45em; font-size: 0.7em; color: var(--muted); text-align: center; margin-top: -0.4em; }
-.ps-days span { flex: 1; }
-.ps-ring { width: 5.6em; height: 5.6em; border-radius: 50%; flex: none; background: conic-gradient(var(--ink) calc(var(--p) * 1%), var(--surface) 0); display: grid; place-items: center; position: relative; }
-.ps-ring::before { content: ""; position: absolute; inset: 0.7em; background: #fff; border-radius: 50%; }
-.ps-ring b { position: relative; font-size: 1.05em; font-family: var(--font-display); }
-.ps-card { border: 1px solid var(--line); border-radius: 1em; padding: 0.85em; display: flex; align-items: center; gap: 0.8em; font-size: 0.88em; }
-.ps-card b { display: block; font-size: 1.05em; }
-.ps-card small { color: var(--muted); font-size: 0.8em; }
-.ps-big { text-align: center; padding: 0.6em 0 0.2em; }
-.ps-big small { color: var(--muted); font-size: 0.78em; }
-.ps-big strong { display: block; font-family: var(--font-display); font-size: 3em; letter-spacing: -0.05em; font-weight: 500; line-height: 1.05; }
-.ps-btn { display: flex; align-items: center; justify-content: center; gap: 0.4em; background: var(--ink); color: #fff; border-radius: 0.9em; padding: 0.85em; font-weight: 600; font-size: 0.9em; }
-.ps-btn.lime { background: var(--accent); color: var(--on-accent); }
-.ps-seg { display: flex; padding: 0.25em; background: var(--surface); border-radius: 0.8em; font-size: 0.78em; font-weight: 600; text-align: center; }
-.ps-seg span { flex: 1; padding: 0.5em 0.2em; border-radius: 0.6em; color: var(--muted); }
-.ps-seg .on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
-.ps-chips { display: flex; flex-wrap: wrap; gap: 0.4em; font-size: 0.78em; font-weight: 600; }
-.ps-chips span { padding: 0.4em 0.8em; border-radius: 99px; background: var(--surface); }
-.ps-chips .on { background: var(--ink); color: #fff; }
-.ps-ok { width: 4em; height: 4em; border-radius: 50%; background: var(--accent); display: grid; place-items: center; margin: 0.4em auto 0; font-size: 1em; }
-.ps-ok .ti { font-size: 2em; }
-.avs { display: inline-flex; }
-.av { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; font-size: 0.72em; font-weight: 700; background: var(--c, var(--t-lilac)); color: var(--ink); border: 2px solid #fff; margin-left: -0.55em; }
-.av:first-child { margin-left: 0; }
-.ps-bal .av { border-color: var(--ink); }
-.mc { font-size: 1rem; background: #fff; border-radius: 1.1rem 1.1rem 0 0; padding: 1rem 1rem 0.5rem; box-shadow: 0 -6px 30px -14px rgb(20 22 15 / 0.3); color: var(--ink); display: grid; gap: 0.7rem; }
-
-/* ---- hero (H4 product rise, adapted to mobile) ---- */
-.hero { margin-top: calc(var(--nav-h) * -1); padding-top: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)); overflow: hidden; position: relative; }
-.hero-copy { display: grid; justify-items: center; gap: 1.25rem; }
-.hero h1 { font-size: clamp(2.5rem, 1.1rem + 6.6vw, 5.75rem); line-height: 1; max-width: 13ch; }
-.hero .lead { max-width: 30rem; color: var(--muted); }
-.proof { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.9rem 0.3rem 0.3rem; border-radius: var(--r-pill); background: #fff; border: 1px solid var(--line); font-size: 0.8125rem; font-weight: 500; box-shadow: var(--shadow-soft); text-align: left; }
-.proof .avs .av { font-size: 0.62rem; border-color: #fff; width: 28px; height: 28px; margin-left: -8px; }
-.proof .avs .av:first-child { margin-left: 0; }
-.hero .btn-row { justify-content: center; width: 100%; max-width: 26rem; }
-.free-note { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
-.free-note .ti { font-size: 1.2rem; color: var(--ink); }
-.free-note .dot-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: 0.5; }
-.stage { position: relative; display: flex; justify-content: center; align-items: flex-start; margin-top: clamp(2rem, 5vw, 3.5rem); height: clamp(340px, 66vw, 580px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 58%, transparent 98%); mask-image: linear-gradient(#000 58%, transparent 98%); }
-.stage .phone { --pw: clamp(150px, 44vw, 300px); }
-.stage .p-l, .stage .p-r { --pw: clamp(128px, 37vw, 262px); margin-top: clamp(2rem, 5vw, 4.5rem); }
-.stage .p-l { transform: rotate(-7deg); margin-right: calc(var(--pw) * -0.2); transform-origin: 80% 100%; }
-.stage .p-r { transform: rotate(7deg); margin-left: calc(var(--pw) * -0.2); transform-origin: 20% 100%; }
-.stage .p-m { z-index: 2; }
-
-/* ---- logo row ---- */
-.logo-row { padding-block: 1.5rem 3rem; }
-.logo-row .logos { justify-content: center; gap: 1.25rem 2.5rem; font-size: 1.2rem; }
-.logos span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.logos .on { color: var(--ink); }
-.logo-row p { margin-bottom: 1.25rem; }
-
-/* ---- problem to outcome (dark island) ---- */
-.pb-grid { display: grid; gap: 1rem; margin-top: 2rem; }
-.before, .after { border-radius: var(--r-lg); padding: 1.25rem; }
-.before { background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14); }
-.after { background: var(--bg); color: var(--ink); display: grid; gap: 0.25rem; align-content: start; }
-.tag-sm { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; opacity: 0.75; }
-.bub { width: fit-content; max-width: 84%; padding: 0.6rem 0.9rem; border-radius: 1rem 1rem 1rem 0.3rem; background: rgb(255 255 255 / 0.12); font-size: 0.875rem; margin-bottom: 0.5rem; }
-.bub.me { margin-left: auto; border-radius: 1rem 1rem 0.3rem 1rem; background: rgb(255 255 255 / 0.22); }
-.bub:nth-of-type(odd) { transform: rotate(-1.2deg); }
-.bub:nth-of-type(even) { transform: rotate(1deg); }
-.after .ps-row { font-size: 0.95rem; }
-.outs { display: grid; margin-top: 2rem; }
-.out { display: grid; gap: 0.3rem; padding: 1.25rem 0; border-top: 1px solid rgb(255 255 255 / 0.16); }
-.out .num { font-size: 0.8rem; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; }
-.out h3 { font-size: 1.25rem; }
-.island.dark .lead { max-width: 30rem; }
-
-/* ---- feature bento ---- */
-.bento { gap: 1rem; }
-.cell { border-radius: var(--r-lg); padding: 1.5rem 1.5rem 0; overflow: hidden; display: flex; flex-direction: column; gap: 0.4rem; min-height: 380px; position: relative; background: var(--cell, #fff); border: 1px solid var(--line); color: var(--ink); }
-.cell h3 { font-size: 1.3rem; line-height: 1.15; }
-.cell > p { color: color-mix(in srgb, currentColor 66%, transparent); font-size: 0.9375rem; max-width: 26rem; }
-.cell .link { margin-top: 0.5rem; }
-.cell .mini { margin-top: auto; padding-top: 1.5rem; max-height: 270px; overflow: hidden; }
-.cell.dk { --cell: var(--ink); color: #fff; border-color: var(--ink); }
-.cell.dk .link { color: #fff; }
-.cell.lilac { --cell: var(--t-lilac); border-color: transparent; }
-.cell.yellow { --cell: color-mix(in srgb, var(--t-yellow) 55%, #fff); border-color: transparent; }
-.cell.blue { --cell: var(--t-blue); border-color: transparent; }
-.cell.sf { --cell: var(--surface); }
-.seg-mini { display: grid; grid-template-columns: repeat(3, 1fr); }
-.receipt { width: min(78%, 220px); margin-inline: auto; background: #fff; padding: 1rem 1rem 1.25rem; font-size: 0.78rem; display: grid; gap: 0.4rem; transform: rotate(-3deg); box-shadow: 0 -6px 30px -14px rgb(20 22 15 / 0.35); position: relative; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-.receipt .ln { display: flex; justify-content: space-between; gap: 1rem; }
-.receipt .ln.hot { background: var(--t-yellow); margin-inline: -0.4rem; padding-inline: 0.4rem; font-weight: 700; }
-.receipt .ln.dash { border-top: 1px dashed var(--line); padding-top: 0.4rem; }
-.scan-frame { position: absolute; inset: -0.5rem -0.6rem; pointer-events: none; }
-.scan-frame::before, .scan-frame::after { content: ""; position: absolute; width: 22px; height: 22px; border: 3px solid var(--ink); }
-.scan-frame::before { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
-.scan-frame::after { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
-.pot { display: flex; align-items: center; gap: 1rem; }
-.cur { display: flex; gap: 0.4rem; flex-wrap: wrap; font-size: 0.78rem; font-weight: 600; }
-.cur span { padding: 0.35rem 0.7rem; border-radius: 99px; background: var(--surface); }
-.cur span.on { background: var(--ink); color: #fff; }
-
-/* ---- product tour ---- */
-.tour-wrap { background: var(--surface); }
-.tour { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 1rem var(--gutter) 1.75rem; scrollbar-width: none; }
-.tour::-webkit-scrollbar { display: none; }
-.tour > * { flex: 0 0 min(70vw, 270px); scroll-snap-align: center; display: grid; gap: 1.25rem; align-content: start; }
-.tour .phone { --pw: min(70vw, 270px); }
-.tour figcaption { display: grid; gap: 0.3rem; max-width: 17rem; }
-.tour .num { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; }
-.tour h3 { font-size: 1.25rem; }
-.tour p { font-size: 0.9375rem; color: var(--muted); }
-.swipe-hint { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; color: var(--muted); }
-
-/* ---- integrations orbit ---- */
-.int-grid { display: grid; gap: 2.5rem; align-items: center; }
-.orbit { container-type: inline-size; position: relative; width: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; }
-.orbit .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); transform: translate(-50%, -50%); }
-.orbit .r1 { width: 58cqw; height: 58cqw; }
-.orbit .r2 { width: 92cqw; height: 92cqw; }
-.orbit .core { position: absolute; left: 50%; top: 50%; width: 22cqw; height: 22cqw; border-radius: 28%; transform: translate(-50%, -50%); background: var(--ink); color: var(--accent); display: grid; place-items: center; box-shadow: var(--shadow-lift); }
-.orbit .core .ti { font-size: 11cqw; }
-.o-item { position: absolute; left: 50%; top: 50%; width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--c, #fff); display: grid; place-items: center; box-shadow: var(--shadow-soft); border: 1px solid var(--line); transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1)); }
-.o-item .ti { font-size: 6.5cqw; }
-.o-item.in { --r: 29cqw; }
-.o-item.out { --r: 46cqw; width: 12cqw; height: 12cqw; }
-.o-item.out .ti { font-size: 5.5cqw; }
-.int-list { display: grid; gap: 0.25rem; margin-top: 1.5rem; }
-.int-list li { display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-.int-list li b { display: block; font-weight: 600; }
-.int-list li span { font-size: 0.875rem; color: var(--muted); }
-
-/* ---- numbers ---- */
-.num-grid { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.num-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-.ntile { background: var(--c); border-radius: var(--r-lg); padding: 1.1rem; display: grid; gap: 0.5rem; align-content: space-between; min-height: 150px; }
-.ntile b { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); letter-spacing: -0.045em; line-height: 1; }
-.ntile span { font-size: 0.875rem; color: color-mix(in srgb, var(--ink) 72%, transparent); }
-.chart-card { background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: 1.5rem; display: grid; gap: 1.25rem; align-content: space-between; min-height: 300px; }
-.chart-card .ps-bars { height: 11rem; font-size: 1rem; gap: 0.6rem; }
-.chart-card .ps-bars i { background: rgb(255 255 255 / 0.16); }
-.chart-card .ps-bars i.on { background: var(--accent); }
-.chart-card .ps-days { color: rgb(255 255 255 / 0.6); font-size: 0.75rem; }
-
-/* ---- review wall ---- */
-.wall { display: grid; gap: 2rem; }
-.wall-head { display: grid; gap: 1rem; align-content: start; justify-items: start; }
-.wall-cols { display: grid; gap: 1.25rem; }
-.wall-cols > .marquee { height: 520px; }
-.wall-cols > .marquee:nth-child(n + 2) { display: none; }
-.rev { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.25rem; display: grid; gap: 0.9rem; }
-.rev p { font-size: 0.95rem; }
-.rev-who { display: flex; align-items: center; gap: 0.7rem; font-size: 0.875rem; }
-.rev-who b { display: block; font-weight: 600; }
-.rev-who small { color: var(--muted); }
-.media.ava { width: 44px; height: 44px; border-radius: 50%; flex: none; }
-.stars .ti { font-size: 1rem; letter-spacing: 0; }
-.score { display: flex; align-items: center; gap: 0.75rem; }
-.score b { font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
-
-/* ---- pricing ---- */
-.bill { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
-.plans { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.plan { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-.plan.pop { background: var(--ink); color: #fff; border-color: var(--ink); order: -1; position: relative; }
-.plan.pop .muted { color: rgb(255 255 255 / 0.66); }
-.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.plan h3 { font-size: 1.3rem; }
-.pop-badge { background: var(--accent); color: var(--on-accent); }
-.price { display: flex; align-items: baseline; gap: 0.35rem; font-family: var(--font-display); font-size: 3.5rem; letter-spacing: -0.05em; line-height: 1; font-weight: 500; }
-.price small { font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; opacity: 0.65; }
-.plan ul { display: grid; gap: 0.65rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font-size: 0.9375rem; }
-.plan li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.plan li .ti { margin-top: 0.1rem; flex: none; }
-.plan .btn { margin-top: auto; }
-
-/* ---- comparison ---- */
-.cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; margin-top: 2rem; -webkit-overflow-scrolling: touch; }
-.cmp table { border-collapse: collapse; width: 100%; min-width: 700px; }
-.cmp th, .cmp td { padding: 0.95rem 1rem; text-align: center; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
-.cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
-.cmp th:first-child { text-align: left; position: sticky; left: 0; background: #fff; font-weight: 500; z-index: 1; min-width: 190px; }
-.cmp thead th { font-family: var(--font-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.02em; }
-.cmp .us { background: color-mix(in srgb, var(--t-lilac) 38%, #fff); }
-.ck { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; }
-.ck .ti { font-size: 0.95rem; }
-.no { color: #9a9e91; }
-.part { font-size: 0.8125rem; color: var(--muted); }
-
-/* ---- FAQ ---- */
-.faq-grid { display: grid; gap: 2rem; }
-.faq summary { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; letter-spacing: -0.02em; }
-
-/* ---- app download CTA ---- */
-.cta { padding-bottom: 0; overflow: hidden; display: grid; gap: 2rem; }
-.cta-copy { display: grid; gap: 1.25rem; justify-items: start; padding-bottom: 0.5rem; }
-.cta-copy .lead { color: color-mix(in srgb, var(--on-accent) 72%, transparent); }
-.ticks { display: grid; gap: 0.6rem; font-weight: 500; }
-.ticks li { display: flex; gap: 0.6rem; align-items: center; }
-.ticks .ti { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--accent); display: grid; place-items: center; font-size: 0.9rem; flex: none; }
-.store-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-.store { min-height: 44px; padding: 0.55rem 1rem; }
-.cta-visual { position: relative; height: 300px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
-.cta-visual .phone { --pw: min(64vw, 250px); transform: rotate(-4deg); margin-top: 0.5rem; }
-.qr { background: #fff; border-radius: var(--r-md); padding: 0.7rem; display: grid; gap: 0.4rem; width: 132px; justify-items: center; font-size: 0.7rem; font-weight: 600; text-align: center; }
-.qr svg { width: 100%; height: auto; }
-
-/* ---- footer ---- */
-.site-foot { background: var(--ink); color: #e8eadf; margin-top: 0; padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; }
-.site-foot .muted { color: rgb(255 255 255 / 0.62); }
-.foot-news { display: grid; gap: 1.25rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgb(255 255 255 / 0.14); }
-.foot-news h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); color: #fff; }
-.foot-news .btn { background: var(--bg); color: var(--ink); }
-.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; padding-block: 2.5rem; }
-.foot-cols .brandcol { grid-column: 1 / -1; display: grid; gap: 1rem; max-width: 22rem; }
-.foot-cols h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.5); margin-bottom: 0.9rem; font-family: var(--font-body); }
-.foot-cols li + li { margin-top: 0.1rem; }
-.foot-cols a { display: inline-block; padding: 0.3rem 0; font-size: 0.9375rem; opacity: 0.85; }
-.foot-cols a:hover { opacity: 1; text-decoration: underline; }
-.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.14); font-size: 0.8125rem; align-items: center; }
-.foot-base .row { --gap: 1.25rem; }
-.social { display: flex; gap: 0.5rem; }
-.social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.2); font-size: 1.2rem; }
-.social a:hover { background: #fff; color: var(--ink); }
-
-/* ---- modal extras ---- */
-.store-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.store-btns .btn { padding-inline: 0.6rem; }
-.modal-body h2 + .muted { margin-top: -0.25rem; }
-.sheet-list { display: grid; gap: 0.6rem; }
-.sheet-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.sheet-list .ti { color: var(--ink); margin-top: 0.15rem; flex: none; }
-.modal-visual { border-radius: var(--r-lg); padding: 1.25rem 1.25rem 0; overflow: hidden; background: var(--cell, var(--t-lilac)); }
-
-/* ---- 480px: large phones ---- */
-@media (min-width: 480px) {
-  .store-btns .btn { padding-inline: 1.15rem; }
-}
-
-/* ---- 640px: small tablets ---- */
-@media (min-width: 640px) {
-  .pb-grid { grid-template-columns: 1fr 1fr; }
-  .outs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-  .out { border-top: 1px solid rgb(255 255 255 / 0.16); }
-  .num-tiles { gap: 1rem; }
-  .wall-cols { grid-template-columns: 1fr 1fr; }
-  .wall-cols > .marquee:nth-child(2) { display: block; }
-  .foot-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .foot-cols .brandcol { grid-column: 1 / -1; max-width: none; grid-template-columns: 1fr auto; align-items: start; }
-  .cta-visual { height: 380px; }
-  .modal-visual { padding: 1.5rem 1.5rem 0; }
-}
-
-/* ---- 960px: laptops, the full art direction ---- */
-@media (min-width: 960px) {
-  :root { --nav-h: 76px; }
-  .stage .p-l { margin-right: calc(var(--pw) * -0.14); }
-  .stage .p-r { margin-left: calc(var(--pw) * -0.14); }
-  .tour { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 3.5rem 0 0; gap: 1.5rem; }
-  .tour > * { flex: none; justify-items: center; }
-  .tour figcaption { text-align: center; }
-  .tour .phone { --pw: clamp(190px, 18.5vw, 250px); }
-  .tour > :nth-child(2), .tour > :nth-child(3) { transform: translateY(-2.5rem); }
-  .swipe-hint { display: none; }
-  .int-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; }
-  .num-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .wall { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); gap: 3rem; align-items: start; }
-  .wall-head { position: sticky; top: 6rem; }
-  .wall-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wall-cols > .marquee { height: 640px; }
-  .wall-cols > .marquee:nth-child(3) { display: block; }
-  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-  .plan { padding: 2rem; }
-  .plan.pop { order: 0; transform: translateY(-14px); padding-bottom: calc(2rem + 14px); margin-bottom: -14px; }
-  .faq-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
-  .faq-head { position: sticky; top: 6rem; align-self: start; }
-  .cta { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 3rem; padding-bottom: 0; }
-  .cta-copy { padding-block: 1rem 3rem; }
-  .cta-visual { height: 470px; align-self: end; }
-  .cta-visual .phone { --pw: 280px; margin-top: 3rem; }
-  .foot-news { grid-template-columns: 1fr auto; align-items: end; }
-  .foot-cols { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
-  .foot-cols .brandcol { grid-column: auto; display: grid; grid-template-columns: none; max-width: 20rem; }
-}
-
-@media (min-width: 1280px) {
-  .stage { height: 600px; }
-}
-
-/* phones: the sticky action bar must not leave a gap under the dark footer */
-body:has(.action-bar) { padding-bottom: 0; }
-.site-foot { padding-bottom: calc(2rem + 76px); }
-@media (min-width: 960px) { .site-foot { padding-bottom: 2rem; } }
-
-</style>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ===== SECTION: NAV ===== -->
 <header class="site-head" id="nav" data-nav>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Pocketly home"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#features">Features</a><a href="#tour">How it works</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
-    </nav>
+    <a class="logo" href="index.html" aria-label="Pocketly home"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
+    <nav class="nav-links" aria-label="Main"><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="help.html">Help</a><a href="about.html">About</a></nav>
     <div class="nav-actions">
-      <a class="link no-arrow" href="#top" data-modal-open="#auth" data-tab="login">Log in</a>
-      <a class="btn" href="#get" data-modal-open="#get-app">Get the app</a>
-      <button class="nav-toggle" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <a class="link no-arrow" href="help.html#contact" data-modal-open="#auth" data-tab="login">Log in</a>
+      <a class="btn" href="download.html" data-modal-open="#get-app">Get the app</a>
+      <a class="nav-toggle" href="#footer" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></a>
     </div>
   </div>
 </header>
 <main id="main">
-
 <!-- ===== SECTION: HERO (H4 product rise: three CSS phone mockups) ===== -->
 <section class="hero sky" id="hero" data-hero>
   <div class="wrap center">
@@ -1081,8 +92,8 @@ body:has(.action-bar) { padding-bottom: 0; }
       <h1 class="display">Split the <span class="mk">bills</span>, keep the <span class="mk lilac">peace</span></h1>
       <p class="lead">Pocketly tracks who paid what across your flat, your trips and your friends, then settles up in one tap.</p>
       <div class="btn-row">
-        <a class="btn lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-        <a class="btn lg ghost" href="#tour">See how it works <i class="ti ti-player-play" aria-hidden="true"></i></a>
+        <a class="btn lg" href="download.html" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn lg ghost" href="how-it-works.html">See how it works <i class="ti ti-player-play" aria-hidden="true"></i></a>
       </div>
       <p class="free-note"><i class="ti ti-brand-apple" aria-hidden="true"></i><i class="ti ti-brand-android" aria-hidden="true"></i><span>Free on iOS and Android</span><span class="dot-sep" aria-hidden="true"></span><span>No card needed</span></p>
     </div>
@@ -1150,49 +161,38 @@ body:has(.action-bar) { padding-bottom: 0; }
   </div>
 </section>
 
-<!-- ===== SECTION: FEATURE BENTO ===== -->
+
 <section class="section-lg" id="features" style="padding-top:0">
   <div class="wrap">
     <div class="center stack" style="--gap:1rem;margin-bottom:2.5rem">
       <span class="eyebrow">Features</span>
       <h2 class="h2">Everything shared money needs, <span class="tone">nothing it does not</span></h2>
-      <p class="lead measure">Five small tools that quietly replace the spreadsheet, the notes app and the chasing.</p>
     </div>
     <div class="bento">
-      <article class="cell w3" data-reveal>
+      <article class="cell w2" data-reveal>
         <h3>Split it your way</h3>
         <p>Equally, by share or item by item. Change your mind and every balance updates.</p>
-        <a class="link" href="#features" data-modal-open="#more" data-more="#more-split">Learn more</a>
+        <a class="link" href="features.html" data-modal-open="#more" data-more="#more-split">Learn more</a>
         <div class="mini"><div class="mc">
           <div class="ps-row" style="padding-top:0"><span class="ps-ico" style="--c:var(--t-pink)"><i class="ti ti-pizza" aria-hidden="true"></i></span><div><b>Pizza night</b><small>Paid by Maya, Friday</small></div><em>$48.00</em></div>
           <div class="ps-seg"><span class="on">Equally</span><span>By share</span><span>By item</span></div>
           <div class="ps-list"><div class="ps-row"><span class="av" style="--c:var(--t-lilac)">M</span><div><b>Maya</b></div><em>$12.00</em></div><div class="ps-row"><span class="av" style="--c:var(--t-pink)">S</span><div><b>Sam</b></div><em>$12.00</em></div><div class="ps-row"><span class="av" style="--c:var(--t-yellow)">J</span><div><b>Jonas</b></div><em>$12.00</em></div></div>
         </div></div>
       </article>
-      <article class="cell lilac w3" data-reveal style="--i:1">
+      <article class="cell lilac w2" data-reveal style="--i:1">
         <h3>Budgets that cheer, not nag</h3>
         <p>Pastel tiles show what is left in each category, with a nudge before you overspend, not after.</p>
-        <a class="link" href="#features" data-modal-open="#more" data-more="#more-budget">Learn more</a>
+        <a class="link" href="features.html" data-modal-open="#more" data-more="#more-budget">Learn more</a>
         <div class="mini"><div class="mc">
           <div class="ps-row" style="padding-top:0"><span class="ps-ico" style="--c:var(--t-lilac)"><i class="ti ti-shopping-cart" aria-hidden="true"></i></span><div><b>Groceries</b><small>$214 of $300</small><div class="pbar" style="--w:71%;margin-top:.4em"></div></div><em>71%</em></div>
           <div class="ps-row"><span class="ps-ico" style="--c:var(--t-yellow)"><i class="ti ti-bolt" aria-hidden="true"></i></span><div><b>Bills</b><small>$96 of $140</small><div class="pbar" style="--w:68%;margin-top:.4em"></div></div><em>68%</em></div>
           <div class="ps-row"><span class="ps-ico" style="--c:var(--t-blue)"><i class="ti ti-movie" aria-hidden="true"></i></span><div><b>Fun</b><small>$58 of $120</small><div class="pbar" style="--w:48%;margin-top:.4em"></div></div><em>48%</em></div>
         </div></div>
       </article>
-      <article class="cell yellow w2" data-reveal>
-        <h3>Settle up in one tap</h3>
-        <p>See who owes whom, remind politely, pay back in the app.</p>
-        <a class="link" href="#features" data-modal-open="#more" data-more="#more-settle">Learn more</a>
-        <div class="mini"><div class="mc">
-          <div class="ps-card"><span class="avs"><span class="av" style="--c:var(--t-pink)">S</span></span><div><b>Sam owes you</b><small>$18.20 for groceries</small></div><span class="pillx dark">Remind</span></div>
-          <div class="ps-btn lime"><i class="ti ti-check" aria-hidden="true"></i> Mark as settled</div>
-          <div class="ps-card"><span class="avs"><span class="av" style="--c:var(--t-yellow)">J</span></span><div><b>Jonas paid</b><small>$22.75, 2 min ago</small></div><i class="ti ti-circle-check" aria-hidden="true"></i></div>
-        </div></div>
-      </article>
       <article class="cell sf w2" data-reveal style="--i:1">
         <h3>Scan the receipt</h3>
         <p>Point, shoot, and the items are split before you leave the shop.</p>
-        <a class="link" href="#features" data-modal-open="#more" data-more="#more-scan">Learn more</a>
+        <a class="link" href="features.html" data-modal-open="#more" data-more="#more-scan">Learn more</a>
         <div class="mini" style="padding-top:2rem"><div class="receipt">
           <span class="scan-frame" aria-hidden="true"></span>
           <div class="ln"><b>Corner Market</b><span>12 Mar</span></div>
@@ -1204,72 +204,32 @@ body:has(.action-bar) { padding-bottom: 0; }
           <div class="ln"><span>Split 4 ways</span><span>2.58</span></div>
         </div></div>
       </article>
-      <article class="cell dk w2" data-reveal style="--i:2">
-        <h3>Trips and shared pots</h3>
-        <p>Pool money for a holiday, in any currency, and watch it fill up.</p>
-        <a class="link" href="#features" data-modal-open="#more" data-more="#more-trips">Learn more</a>
-        <div class="mini"><div class="mc">
-          <div class="pot"><div class="ps-ring" style="--p:71"><b>71%</b></div><div><b>Lisbon trip</b><div class="muted small">$640 of $900</div><span class="avs"><span class="av" style="--c:var(--t-peach)">T</span><span class="av" style="--c:var(--t-lilac)">A</span><span class="av" style="--c:var(--t-yellow)">K</span></span></div></div>
-          <div class="cur"><span class="on">EUR</span><span>USD</span><span>GBP</span><span>JPY</span></div>
-        </div></div>
-      </article>
     </div>
-    <div class="row" style="justify-content:center;margin-top:2.5rem">
-      <a class="btn lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-    </div>
+    <div class="row more-row"><a class="btn lg ghost" href="features.html">All features <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
-<!-- ===== SECTION: PRODUCT TOUR ===== -->
 <section class="section-lg tour-wrap" id="tour">
   <div class="wrap">
-    <div class="split">
-      <div class="stack" style="--gap:1rem">
-        <span class="eyebrow">How it works</span>
-        <h2 class="h2">Add it, split it, settle it. <span class="tone">That is the whole app.</span></h2>
-      </div>
-      <p class="lead">Four screens from receipt to settled. Most people finish the first lap in under a minute.</p>
-    </div>
-    <div class="tour" role="list">
+    <div class="split"><div class="stack" style="--gap:1rem"><span class="eyebrow">How it works</span><h2 class="h2">Add it, split it, settle it. <span class="tone">That is the whole app.</span></h2></div><p class="lead">Three screens from receipt to settled. Most people finish the first lap in under a minute.</p></div>
+    <div class="tour three" role="list">
       <figure role="listitem"><div class="phone " aria-hidden="true"><div class="ps"><div class="ps-top"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i><i class="ti ti-battery-3" aria-hidden="true"></i></span></div><div class="ps-body"><div class="ps-h"><b>New expense</b><i class="ti ti-x" aria-hidden="true"></i></div><div class="ps-big"><small>Amount</small><strong>$42.80</strong></div><div class="ps-chips"><span class="on">Dinner</span><span>Groceries</span><span>Bills</span><span>Trip</span></div><div class="ps-card"><i class="ti ti-user" aria-hidden="true"></i><div><small>Paid by</small><b>You</b></div></div><div class="ps-card"><span class="avs"><span class="av" style="--c:var(--t-lilac)">M</span><span class="av" style="--c:var(--t-pink)">S</span><span class="av" style="--c:var(--t-yellow)">J</span><span class="av" style="--c:var(--t-blue)">L</span></span><div><b>Split equally</b><small>4 people, $10.70 each</small></div></div><div class="ps-btn lime"><i class="ti ti-check" aria-hidden="true"></i> Add expense</div></div></div></div><figcaption><span class="num">01</span><h3>Add it</h3><p>Snap the receipt or type the amount. About six seconds, start to finish.</p></figcaption></figure>
       <figure role="listitem"><div class="phone " aria-hidden="true"><div class="ps"><div class="ps-top"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i><i class="ti ti-battery-3" aria-hidden="true"></i></span></div><div class="ps-body"><div class="ps-h"><div><small>Dinner, $42.80</small><b>Split</b></div></div><div class="ps-seg"><span>Equally</span><span class="on">By share</span><span>By item</span></div><div class="ps-list"><div class="ps-row"><span class="av" style="--c:var(--t-lilac)">M</span><div><b>Maya</b><div class="pbar" style="--w:40%;margin-top:.4em"></div></div><em>$17.12</em></div><div class="ps-row"><span class="av" style="--c:var(--t-pink)">S</span><div><b>Sam</b><div class="pbar" style="--w:20%;margin-top:.4em"></div></div><em>$8.56</em></div><div class="ps-row"><span class="av" style="--c:var(--t-yellow)">J</span><div><b>Jonas</b><div class="pbar" style="--w:20%;margin-top:.4em"></div></div><em>$8.56</em></div><div class="ps-row"><span class="av" style="--c:var(--t-blue)">L</span><div><b>Lena</b><div class="pbar" style="--w:20%;margin-top:.4em"></div></div><em>$8.56</em></div></div><div class="ps-btn"><i class="ti ti-check" aria-hidden="true"></i> Save split</div></div></div></div><figcaption><span class="num">02</span><h3>Split it</h3><p>Equal, by share or by item. Everyone sees the same maths.</p></figcaption></figure>
       <figure role="listitem"><div class="phone " aria-hidden="true"><div class="ps"><div class="ps-top"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i><i class="ti ti-battery-3" aria-hidden="true"></i></span></div><div class="ps-body"><div class="ps-h"><b>Settle up</b></div><div class="ps-ok"><i class="ti ti-check" aria-hidden="true"></i></div><div class="ps-big" style="padding-top:0"><small>You owe Sam</small><strong>$18.20</strong></div><div class="ps-btn lime">Pay Sam <i class="ti ti-arrow-up-right" aria-hidden="true"></i></div><div class="ps-list"><div class="ps-row"><span class="av" style="--c:var(--t-yellow)">J</span><div><b>Jonas owes you</b><small>$22.75</small></div><span class="pillx soft">Remind</span></div><div class="ps-row"><span class="av" style="--c:var(--t-blue)">L</span><div><b>Lena</b><small>All settled</small></div><i class="ti ti-circle-check" aria-hidden="true"></i></div></div></div><div class="ps-tabs"><span class=""><i class="ti ti-home" aria-hidden="true"></i></span><span class="on"><i class="ti ti-users" aria-hidden="true"></i></span><span class=""><i class="ti ti-chart-pie" aria-hidden="true"></i></span><span class=""><i class="ti ti-user" aria-hidden="true"></i></span></div></div></div><figcaption><span class="num">03</span><h3>Settle it</h3><p>See who owes whom, nudge politely, pay back in one tap.</p></figcaption></figure>
-      <figure role="listitem"><div class="phone " aria-hidden="true"><div class="ps"><div class="ps-top"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i><i class="ti ti-battery-3" aria-hidden="true"></i></span></div><div class="ps-body"><div class="ps-h"><b>Groups</b><i class="ti ti-plus" aria-hidden="true"></i></div><div class="ps-card" style="background:var(--t-lilac);border-color:transparent"><span class="avs"><span class="av" style="--c:var(--t-pink)">S</span><span class="av" style="--c:var(--t-yellow)">J</span><span class="av" style="--c:var(--t-blue)">L</span></span><div><b>Flat 4B</b><small>You are owed $128.40</small></div></div><div class="ps-card" style="background:var(--t-mint);border-color:transparent"><span class="avs"><span class="av" style="--c:var(--t-peach)">T</span><span class="av" style="--c:var(--t-lilac)">A</span><span class="av" style="--c:var(--t-yellow)">K</span></span><div><b>Lisbon trip</b><small>You owe $42.00</small></div></div><div class="ps-card" style="background:var(--t-peach);border-color:transparent"><span class="avs"><span class="av" style="--c:var(--t-blue)">D</span><span class="av" style="--c:var(--t-pink)">C</span></span><div><b>Friday football</b><small>All settled</small></div></div><div class="ps-h"><b style="font-size:1em">Activity</b><small>Today</small></div><div class="ps-list"><div class="ps-row"><span class="ps-ico" style="--c:var(--t-yellow)"><i class="ti ti-coffee" aria-hidden="true"></i></span><div><b>Coffee run</b><small>Flat 4B</small></div><em class="">-$4.50</em></div></div></div><div class="ps-tabs"><span class=""><i class="ti ti-home" aria-hidden="true"></i></span><span class="on"><i class="ti ti-users" aria-hidden="true"></i></span><span class=""><i class="ti ti-chart-pie" aria-hidden="true"></i></span><span class=""><i class="ti ti-user" aria-hidden="true"></i></span></div></div></div><figcaption><span class="num">04</span><h3>Keep your groups</h3><p>Flat, trip, football. One app, every group, separate balances.</p></figcaption></figure>
     </div>
-    <p class="swipe-hint"><i class="ti ti-arrows-horizontal" aria-hidden="true"></i> Swipe to see every screen</p>
+    <p class="swipe-hint"><i class="ti ti-arrows-horizontal" aria-hidden="true"></i> Swipe to see the screens</p>
+    <div class="row more-row"><a class="btn lg ghost" href="how-it-works.html">Follow a whole month <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
-
-<!-- ===== SECTION: INTEGRATIONS ===== -->
-<section class="section-lg" id="integrations">
-  <div class="wrap int-grid">
-    <div data-reveal>
-      <span class="eyebrow">Integrations <span class="sample" style="margin-left:.25rem">Sample</span></span>
-      <h2 class="h2" style="margin-top:1rem">Plays well with <span class="tone">the rest of your money life</span></h2>
-      <p class="lead measure" style="margin-top:1rem">Bring in the bills your home already pays and let Pocketly do the sharing.</p>
-      <ul class="int-list">
-        <li><span class="icon-tile"><i class="ti ti-building-bank" aria-hidden="true"></i></span><div><b>Bank and card sync</b><span>Shared bills appear on their own, ready to split.</span></div></li>
-        <li><span class="icon-tile"><i class="ti ti-calendar-event" aria-hidden="true"></i></span><div><b>Recurring bills</b><span>Rent, energy and internet on a schedule, never forgotten.</span></div></li>
-        <li><span class="icon-tile"><i class="ti ti-message-circle" aria-hidden="true"></i></span><div><b>Share by link</b><span>Invite people without the app. They see their balance in a browser.</span></div></li>
-      </ul>
-    </div>
-    <div class="orbit" data-reveal style="--i:1">
-      <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
-      <span class="core" role="img" aria-label="Pocketly"><i class="ti ti-coin" aria-hidden="true"></i></span>
-      <span class="o-item in" role="img" aria-label="Bank sync" style="--a:60deg;--c:var(--t-pink)"><i class="ti ti-building-bank" aria-hidden="true"></i></span><span class="o-item in" role="img" aria-label="Cards" style="--a:180deg;--c:var(--t-yellow)"><i class="ti ti-credit-card" aria-hidden="true"></i></span><span class="o-item in" role="img" aria-label="Calendar" style="--a:300deg;--c:var(--t-blue)"><i class="ti ti-calendar-event" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Rent" style="--a:30deg;--c:var(--t-lilac)"><i class="ti ti-home" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Energy" style="--a:90deg;--c:var(--t-yellow)"><i class="ti ti-bolt" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Internet" style="--a:150deg;--c:var(--t-blue)"><i class="ti ti-wifi" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Streaming" style="--a:210deg;--c:var(--t-pink)"><i class="ti ti-movie" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Travel" style="--a:270deg;--c:var(--t-mint)"><i class="ti ti-plane" aria-hidden="true"></i></span><span class="o-item out" role="img" aria-label="Chat" style="--a:330deg;--c:var(--t-peach)"><i class="ti ti-message-circle" aria-hidden="true"></i></span>
-    </div>
-  </div>
-</section>
-
 <!-- ===== SECTION: NUMBERS ===== -->
-<section class="section-lg tour-wrap" id="numbers">
+<section class="section-lg" id="numbers">
   <div class="wrap">
     <div class="split">
       <div class="stack" style="--gap:1rem">
         <span class="eyebrow">By the numbers <span class="sample" style="margin-left:.25rem">Sample</span></span>
         <h2 class="h2">Small amounts, <span class="tone">settled millions of times</span></h2>
       </div>
-      <p class="lead">Replace these with your real figures before launch.</p>
+      <p class="lead">Sample figures for the layout. <a class="link" href="about.html">Meet the team behind them</a></p>
     </div>
     <div class="num-grid">
       <div class="num-tiles">
@@ -1287,14 +247,14 @@ body:has(.action-bar) { padding-bottom: 0; }
 </section>
 
 <!-- ===== SECTION: REVIEWS (vertical review wall) ===== -->
-<section class="section-lg" id="reviews">
+<section class="section-lg tour-wrap" id="reviews">
   <div class="wrap wall">
     <div class="wall-head">
       <span class="eyebrow">Reviews</span>
       <h2 class="h2">Households run smoother <span class="tone">on Pocketly</span></h2>
       <p class="lead">Flatmates, trip crews and couples on why they stopped chasing each other for money.</p>
       <div class="score"><b>4.8</b><div><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><div class="small muted">from 31,000 ratings <span class="sample">Sample</span></div></div></div>
-      <a class="btn lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a class="btn lg" href="download.html" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
     </div>
     <div class="wall-cols">
       <div class="marquee vertical" style="--speed:38s"><div class="marquee-track"><article class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>We stopped arguing about the electric bill the week we installed it. Everyone can see what they owe, so nobody has to ask.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Maya R." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=5'"></span><div><b>Maya R. <span class="sample">Sample</span></b><small>Flat of four, Leeds</small></div></div></article><article class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I scan the receipt in the shop and by the time I am home it is already split four ways.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Jonas K." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=14'"></span><div><b>Jonas K. <span class="sample">Sample</span></b><small>Flatmate</small></div></div></article><article class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I moved in with three strangers. A shared ledger made money the easy part of living together.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Amara O." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=47'"></span><div><b>Amara O. <span class="sample">Sample</span></b><small>New in town</small></div></div></article><article class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Our group chat went from money arguments back to memes. That alone is worth it.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Sofia L." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=36'"></span><div><b>Sofia L. <span class="sample">Sample</span></b><small>Housemate</small></div></div></article><article class="rev" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>We stopped arguing about the electric bill the week we installed it. Everyone can see what they owe, so nobody has to ask.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Maya R." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=5'"></span><div><b>Maya R. <span class="sample">Sample</span></b><small>Flat of four, Leeds</small></div></div></article><article class="rev" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I scan the receipt in the shop and by the time I am home it is already split four ways.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Jonas K." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=14'"></span><div><b>Jonas K. <span class="sample">Sample</span></b><small>Flatmate</small></div></div></article><article class="rev" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>I moved in with three strangers. A shared ledger made money the easy part of living together.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Amara O." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=47'"></span><div><b>Amara O. <span class="sample">Sample</span></b><small>New in town</small></div></div></article><article class="rev" aria-hidden="true"><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><p>Our group chat went from money arguments back to memes. That alone is worth it.</p><div class="rev-who"><span class="media tone-soft ava"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=120&amp;h=120&amp;crop=faces&amp;q=75" alt="Portrait of Sofia L." width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://i.pravatar.cc/120?img=36'"></span><div><b>Sofia L. <span class="sample">Sample</span></b><small>Housemate</small></div></div></article></div></div>
@@ -1304,8 +264,7 @@ body:has(.action-bar) { padding-bottom: 0; }
   </div>
 </section>
 
-<!-- ===== SECTION: PRICING (monthly / yearly toggle) ===== -->
-<section class="section-lg tour-wrap" id="pricing">
+<section class="section-lg" id="pricing">
   <div class="wrap">
     <div class="center stack" style="--gap:1rem">
       <span class="eyebrow">Pricing <span class="sample" style="margin-left:.25rem">Sample prices</span></span>
@@ -1324,80 +283,47 @@ body:has(.action-bar) { padding-bottom: 0; }
         <p class="muted small">For one flat or one trip.</p>
         <div class="price"><span aria-hidden="true">$</span><span data-price data-m="0" data-y="0">0</span><small>/ month</small></div>
         <p class="small muted">Free forever</p>
-        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>One active group</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited expenses</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Equal and by-share splits</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Balances and reminders</span></li></ul>
-        <a class="btn lg ghost" href="#get" data-modal-open="#get-app">Get the app</a>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>One active group</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited expenses</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Balances and reminders</span></li></ul>
+        <a class="btn lg ghost" href="download.html" data-modal-open="#get-app">Get the app</a>
       </article>
       <article class="plan pop" data-reveal style="--i:1">
         <div class="plan-top"><h3>Plus</h3><span class="badge pop-badge">Most popular</span></div>
         <p class="muted small">For people who share a lot.</p>
         <div class="price"><span aria-hidden="true">$</span><span data-price data-m="4" data-y="3">4</span><small>/ month</small></div>
         <p class="small muted" data-bill-note data-m="Billed monthly, cancel any time" data-y="Billed $36 a year">Billed monthly, cancel any time</p>
-        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Everything in Free</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited groups</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Receipt scanning</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Budgets and goals</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Multi-currency trips</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Export to CSV</span></li></ul>
-        <a class="btn lg light" href="#get" data-modal-open="#get-app">Get the app</a>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited groups</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Receipt scanning</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Budgets and goals</span></li></ul>
+        <a class="btn lg light" href="download.html" data-modal-open="#get-app">Get the app</a>
       </article>
       <article class="plan" data-reveal style="--i:2">
         <div class="plan-top"><h3>Household</h3></div>
         <p class="muted small">One plan for the whole home.</p>
         <div class="price"><span aria-hidden="true">$</span><span data-price data-m="9" data-y="7">9</span><small>/ month</small></div>
         <p class="small muted" data-bill-note data-m="Billed monthly, up to 8 members" data-y="Billed $84 a year, up to 8 members">Billed monthly, up to 8 members</p>
-        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Everything in Plus</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Up to 8 members on one plan</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Shared budgets</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Recurring bills</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Priority support</span></li></ul>
-        <a class="btn lg ghost" href="#get" data-modal-open="#get-app">Get the app</a>
+        <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Up to 8 members</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Shared budgets</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Recurring bills</span></li></ul>
+        <a class="btn lg ghost" href="download.html" data-modal-open="#get-app">Get the app</a>
       </article>
     </div>
+    <div class="row more-row"><a class="btn lg ghost" href="pricing.html">Compare every plan <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
-<!-- ===== SECTION: COMPARISON TABLE ===== -->
-<section class="section-lg" id="compare">
-  <div class="wrap">
-    <div class="split">
-      <div class="stack" style="--gap:1rem">
-        <span class="eyebrow">Compare <span class="sample" style="margin-left:.25rem">Illustrative</span></span>
-        <h2 class="h2">Why not a spreadsheet <span class="tone">and a group chat?</span></h2>
-      </div>
-      <p class="lead">You could. Here is what you give up. Check every claim against the real product before launch.</p>
-    </div>
-    <div class="cmp" tabindex="0" role="region" aria-label="Feature comparison, scrolls sideways on small screens">
-      <table>
-        <thead><tr><th scope="col" class="muted small">Feature</th><th class="us" scope="col">Pocketly</th><th scope="col">Spreadsheet</th><th scope="col">Chat and notes</th><th scope="col">Typical splitter app</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Split by share, percent or item</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="part">Manual formulas</span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="part">Equal only</span></td></tr>
-          <tr><th scope="row">Live balances for everyone</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td></tr>
-          <tr><th scope="row">Receipt scanning</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="part">Paid plan</span></td></tr>
-          <tr><th scope="row">Monthly budgets and goals</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="part">Manual</span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td></tr>
-          <tr><th scope="row">Multi-currency trips</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="part">Manual</span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="part">Paid plan</span></td></tr>
-          <tr><th scope="row">Settle up inside the app</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="no" role="img" aria-label="Not included"><i class="ti ti-minus" aria-hidden="true"></i></span></td><td><span class="part">Some regions</span></td></tr>
-          <tr><th scope="row">Free for everyday use</th><td class="us"><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="ck" role="img" aria-label="Included"><i class="ti ti-check" aria-hidden="true"></i></span></td><td><span class="part">Ads or limits</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="swipe-hint" style="margin-top:.75rem"><i class="ti ti-arrows-horizontal" aria-hidden="true"></i> Scroll the table sideways</p>
-  </div>
-</section>
-
-<!-- ===== SECTION: FAQ ===== -->
 <section class="section-lg tour-wrap" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-head stack" style="--gap:1rem">
       <span class="eyebrow">FAQ</span>
       <h2 class="h2">Questions, <span class="tone">answered</span></h2>
-      <p class="lead">Cannot see yours? Write to <a href="mailto:hello@pocketly.example" style="text-decoration:underline">hello@pocketly.example</a>.</p>
-      <a class="btn lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <p class="lead">Cannot see yours? Write to <a href="mailto:hello@pocketly.example" class="u">hello@pocketly.example</a>.</p>
+      <a class="btn lg ghost" href="help.html">Search the help centre <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
     </div>
     <div class="faq">
       <details open><summary>Is Pocketly really free?</summary><p>Yes. Free covers one active group with unlimited expenses. Plus and Household add scanning, budgets and more groups.</p></details>
       <details><summary>Do my flatmates need the app too?</summary><p>No. You can invite people with a link and they see their balance in a browser. They only need the app to pay or add expenses.</p></details>
-      <details><summary>Which currencies are supported?</summary><p>Trips can mix currencies, and balances convert at the rate on the day. Check the supported list in the app before launch.</p></details>
       <details><summary>How does settling up work?</summary><p>Pocketly shows who owes whom and records payments. Moving money happens through the payment method you choose, so replace this answer with how your product works.</p></details>
-      <details><summary>Is my bank information safe?</summary><p>Describe your real security practices here: encryption, read-only bank access, and what you never store.</p></details>
-      <details><summary>Can I export my data?</summary><p>Plus and Household can export every expense to CSV at any time.</p></details>
-      <details><summary>What if someone leaves the flat?</summary><p>Remove them from the group. Their balance stays visible until it is settled, so nobody loses track.</p></details>
     </div>
   </div>
 </section>
-
 <!-- ===== SECTION: APP DOWNLOAD CTA ===== -->
-<section class="section-lg" id="get" data-bar-hide style="padding-bottom:clamp(2rem,5vw,4rem)">
+<section class="section-lg" id="get" data-bar-hide style="padding-bottom:0">
   <div class="wrap">
     <div class="island accent cta">
       <div class="cta-copy">
@@ -1411,10 +337,10 @@ body:has(.action-bar) { padding-bottom: 0; }
         </ul>
         <div class="row" style="--gap:1.25rem;align-items:flex-end">
           <div class="stack" style="--gap:.75rem">
-            <a class="btn lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn lg" href="download.html" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
             <div class="store-row">
-              <a class="btn ghost store" href="#" rel="noopener"><i class="ti ti-brand-apple" aria-hidden="true"></i> App Store</a>
-              <a class="btn ghost store" href="#" rel="noopener"><i class="ti ti-brand-google-play" aria-hidden="true"></i> Google Play</a>
+              <a class="btn ghost store" href="https://apps.apple.com/" rel="noopener"><i class="ti ti-brand-apple" aria-hidden="true"></i> App Store</a>
+              <a class="btn ghost store" href="https://play.google.com/store/apps" rel="noopener"><i class="ti ti-brand-google-play" aria-hidden="true"></i> Google Play</a>
             </div>
             <!-- TODO: point the two store buttons at the real store listings -->
           </div>
@@ -1427,36 +353,47 @@ body:has(.action-bar) { padding-bottom: 0; }
 </section>
 </main>
 
-<!-- ===== SECTION: FOOTER with newsletter ===== -->
-<footer class="site-foot" id="footer">
+<!-- ===== FOOTER: floating island ===== -->
+<footer class="site-foot isle-foot" id="footer">
   <div class="wrap">
-    <div class="foot-news">
-      <div class="stack" style="--gap:.75rem"><h2>Money talk, once a month.</h2><p class="muted">One short email: budgeting tips, flatmate etiquette and what we shipped.</p></div>
-      <a class="btn lg" href="#footer" data-modal-open="#news">Subscribe <i class="ti ti-mail" aria-hidden="true"></i></a>
-    </div>
-    <div class="foot-cols">
-      <div class="brandcol">
-        <a class="logo" href="#top" style="color:#fff"><span class="logo-mark" style="background:var(--accent);color:var(--ink)"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
-        <p class="muted small">Expense splitting and budgeting for flatmates and friends. Free on iOS and Android.</p>
-        <a class="small" href="mailto:hello@pocketly.example" style="text-decoration:underline">hello@pocketly.example</a>
+    <div class="isle">
+      <div class="isle-peek" aria-hidden="true">
+        <div class="phone " aria-hidden="true"><div class="ps"><div class="ps-top"><span>9:41</span><span><i class="ti ti-wifi" aria-hidden="true"></i><i class="ti ti-battery-3" aria-hidden="true"></i></span></div><div class="ps-body"><div class="ps-h"><div><small>Flat 4B</small><b>All settled</b></div><i class="ti ti-bell" aria-hidden="true"></i></div><div class="ps-ok"><i class="ti ti-check" aria-hidden="true"></i></div><div class="ps-big"><small>Left to chase</small><strong>$0.00</strong></div><div class="ps-card"><span class="avs"><span class="av" style="--c:var(--t-pink)">S</span></span><div><b>Sam paid you</b><small>$18.20, just now</small></div></div><div class="ps-card"><span class="avs"><span class="av" style="--c:var(--t-yellow)">J</span></span><div><b>Jonas paid you</b><small>$22.75, today</small></div></div></div></div></div>
+        <span class="isle-ping p1"><i class="ti ti-coin" aria-hidden="true"></i> +$18.20 from Sam</span>
+        <span class="isle-ping p2"><i class="ti ti-circle-check" aria-hidden="true"></i> Rent split</span>
       </div>
-      <div><h4>Product</h4><ul><li><a href="#">Features</a></li><li><a href="#">How it works</a></li><li><a href="#">Pricing</a></li><li><a href="#">Integrations</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
-      <div><h4>Support</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Status</a></li><li><a href="#">Community</a></li><li><a href="#">Download</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Security</a></li></ul></div>
-    </div>
-    <div class="foot-base">
-      <span class="muted">&copy; <span data-year>2026</span> Pocketly. All rights reserved. <span class="sample">Dummy brand</span></span>
-      <div class="social" aria-label="Social media">
-        <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a><a href="#" aria-label="X"><i class="ti ti-brand-x" aria-hidden="true"></i></a><a href="#" aria-label="TikTok"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a><a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+      <div class="isle-lead">
+        <h2>Pocket the app. <span>Drop the awkward.</span></h2>
+        <p>Free on iOS and Android for one flat or one trip. No card needed.</p>
+        <div class="isle-stores">
+          <a class="isle-store" href="https://apps.apple.com/" rel="noopener"><i class="ti ti-brand-apple" aria-hidden="true"></i><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="isle-store" href="https://play.google.com/store/apps" rel="noopener"><i class="ti ti-brand-google-play" aria-hidden="true"></i><span><small>Get it on</small><b>Google Play</b></span></a>
+          <!-- TODO: point the store buttons at the real store listings -->
+        </div>
+      </div>
+      <nav class="isle-pills" aria-label="All pages"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="help.html">Help</a><a href="about.html">About</a><a href="download.html">Download</a></nav>
+      <div class="isle-contact">
+        <a href="mailto:hello@pocketly.example"><i class="ti ti-mail" aria-hidden="true"></i><span><small>Write to us</small>hello@pocketly.example</span></a>
+        <a href="tel:+442079460018"><i class="ti ti-phone" aria-hidden="true"></i><span><small>Call, Mon to Fri 9 to 6 <span class="sample">Sample</span></small>+44 20 7946 0018</span></a>
+        <a href="https://www.openstreetmap.org/search?query=Leeds%20Dock" rel="noopener"><i class="ti ti-map-pin" aria-hidden="true"></i><span><small>Studio <span class="sample">Sample</span></small>4 Canal Yard, Leeds</span></a>
+        <a href="mailto:hello@pocketly.example?subject=Subscribe%20me%20to%20the%20monthly%20email" data-modal-open="#news"><i class="ti ti-send" aria-hidden="true"></i><span><small>Once a month</small>Get the money email</span></a>
+      </div>
+      <div class="isle-base">
+        <a class="isle-status" href="help.html#status"><span class="dot" aria-hidden="true"></span>All systems normal <span class="sample">Sample</span></a>
+        <div class="isle-legal"><a href="help.html#privacy">Privacy</a><a href="help.html#terms">Terms</a><a href="help.html#cookies">Cookies</a><a href="help.html#security">Security</a></div>
+        <div class="isle-social" aria-label="Social media">
+          <!-- TODO: real profile links -->
+          <a href="https://www.instagram.com/" rel="noopener" aria-label="Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a><a href="https://x.com/" rel="noopener" aria-label="X"><i class="ti ti-brand-x" aria-hidden="true"></i></a><a href="https://www.tiktok.com/" rel="noopener" aria-label="TikTok"><i class="ti ti-brand-tiktok" aria-hidden="true"></i></a><a href="https://www.youtube.com/" rel="noopener" aria-label="YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+        </div>
       </div>
     </div>
+    <p class="isle-copy">&copy; <span data-year>2026</span> Pocketly. All rights reserved. <span class="sample">Dummy brand</span></p>
   </div>
 </footer>
 
 <div class="action-bar" data-action-bar>
-  <a class="btn ghost icon-only" href="#top" data-modal-open="#auth" data-tab="login" aria-label="Log in"><i class="ti ti-user" aria-hidden="true"></i></a>
-  <a class="btn" href="#get" data-modal-open="#get-app">Get the app</a>
+  <a class="btn ghost icon-only" href="help.html#contact" data-modal-open="#auth" data-tab="login" aria-label="Log in"><i class="ti ti-user" aria-hidden="true"></i></a>
+  <a class="btn" href="download.html" data-modal-open="#get-app">Get the app</a>
 </div>
 <button class="to-top" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
 
@@ -1470,11 +407,11 @@ body:has(.action-bar) { padding-bottom: 0; }
     <h2 id="get-title">Get the Pocketly app</h2>
     <p class="muted small">Open your store, or we text you the link. Takes ten seconds.</p>
     <div class="store-btns">
-      <a class="btn ink lg" href="#" rel="noopener"><i class="ti ti-brand-apple" aria-hidden="true"></i> App Store</a>
-      <a class="btn ink lg" href="#" rel="noopener"><i class="ti ti-brand-google-play" aria-hidden="true"></i> Google Play</a>
+      <a class="btn ink lg" href="https://apps.apple.com/" rel="noopener"><i class="ti ti-brand-apple" aria-hidden="true"></i> App Store</a>
+      <a class="btn ink lg" href="https://play.google.com/store/apps" rel="noopener"><i class="ti ti-brand-google-play" aria-hidden="true"></i> Google Play</a>
     </div>
     <div class="or">or text me the link</div>
-    <form class="form" data-form novalidate>
+    <form class="form" method="post" data-form novalidate>
       <div class="form-row">
         <div class="field">
           <label for="g-country">Country</label>
@@ -1491,8 +428,13 @@ body:has(.action-bar) { padding-bottom: 0; }
         <span class="field-label" id="g-os">My phone is</span>
         <div class="choices" role="radiogroup" aria-labelledby="g-os"><label><input type="radio" name="os" value="iphone" checked><span>iPhone</span></label><label><input type="radio" name="os" value="android"><span>Android</span></label></div>
       </div>
+      <div class="field">
+        <label for="g-date">Next rent day <span class="muted">(optional)</span></label>
+        <input id="g-date" name="rentday" type="date" data-future data-placeholder="Pick a day for your first reminder">
+      </div>
+      <label class="check"><input type="checkbox" name="news"> <span>Also send me the monthly money email</span></label>
       <button class="btn block lg" type="submit">Text me the link <i class="ti ti-send" aria-hidden="true"></i></button>
-      <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> One message, no marketing. We do not keep your number.</p>
+      <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> One text with the link. We do not keep your number after sending it.</p>
     </form>
     <div class="empty" data-form-done hidden><i class="ti ti-circle-check" aria-hidden="true"></i><h2 style="color:var(--ink)">Link on its way</h2><p>Check your messages in a moment. Open it on your phone to install Pocketly.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
   </div>
@@ -1502,7 +444,7 @@ body:has(.action-bar) { padding-bottom: 0; }
 <dialog class="modal" id="auth" aria-labelledby="auth-title">
   <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
   <div class="modal-body stack" style="--gap:1.1rem" data-tabs-root>
-    <a class="logo" href="#top"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
+    <a class="logo" href="index.html"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
     <h2 id="auth-title" data-tab-title>Welcome back</h2>
     <div class="tabs" role="tablist" data-tabs>
       <button type="button" role="tab" aria-selected="true" data-tab-target="login" data-title="Welcome back">Log in</button>
@@ -1510,7 +452,7 @@ body:has(.action-bar) { padding-bottom: 0; }
     </div>
 
     <div data-tab-panel="login">
-      <form class="form" data-form novalidate>
+      <form class="form" method="post" data-form novalidate>
         <div class="field">
           <label for="l-email">Email</label>
           <div class="input-icon"><i class="ti ti-mail" aria-hidden="true"></i><input id="l-email" name="email" type="email" autocomplete="email" required></div>
@@ -1528,7 +470,7 @@ body:has(.action-bar) { padding-bottom: 0; }
         </div>
         <div class="row" style="justify-content:space-between">
           <span class="small muted"><i class="ti ti-shield-check" aria-hidden="true"></i> Secure sign-in</span>
-          <a class="small" href="#" style="font-weight:600">Forgot password?</a>
+          <a class="small" href="help.html#contact" style="font-weight:600">Forgot password?</a>
         </div>
         <button class="btn block lg" type="submit">Log in</button>
       </form>
@@ -1536,7 +478,7 @@ body:has(.action-bar) { padding-bottom: 0; }
     </div>
 
     <div data-tab-panel="signup" hidden>
-      <form class="form" data-form novalidate>
+      <form class="form" method="post" data-form novalidate>
         <div class="field">
           <label for="s-name">Full name</label>
           <input id="s-name" name="name" autocomplete="name" required>
@@ -1563,7 +505,7 @@ body:has(.action-bar) { padding-bottom: 0; }
           <span class="field-label" id="s-with">I will mostly split with</span>
           <div class="choices" role="radiogroup" aria-labelledby="s-with"><label><input type="radio" name="with" value="flatmates" checked><span>Flatmates</span></label><label><input type="radio" name="with" value="friends"><span>Friends</span></label><label><input type="radio" name="with" value="partner"><span>Partner</span></label><label><input type="radio" name="with" value="trips"><span>Trips</span></label></div>
         </div>
-        <label class="check"><input type="checkbox" required> <span>I agree to the <a href="#" style="text-decoration:underline">Terms</a> and <a href="#" style="text-decoration:underline">Privacy Policy</a></span></label>
+        <label class="check"><input type="checkbox" required> <span>I agree to the <a href="help.html#terms" style="text-decoration:underline">Terms</a> and <a href="help.html#privacy" style="text-decoration:underline">Privacy Policy</a></span></label>
         <button class="btn block lg" type="submit">Create account</button>
       </form>
       <div class="empty" data-form-done hidden><i class="ti ti-circle-check" aria-hidden="true"></i><h2 style="color:var(--ink)">Account created</h2><p>Check your email to confirm it, then open the app and add your first group.</p><button class="btn ghost" type="button" data-modal-close>Close</button></div>
@@ -1571,18 +513,18 @@ body:has(.action-bar) { padding-bottom: 0; }
 
     <div class="or">or</div>
     <div class="store-btns">
-      <button class="btn ghost" type="button"><i class="ti ti-brand-google" aria-hidden="true"></i> Google</button>
-      <button class="btn ghost" type="button"><i class="ti ti-brand-apple" aria-hidden="true"></i> Apple</button>
+      <button class="btn ghost" type="button" data-demo="Connect Google sign-in before launch."><i class="ti ti-brand-google" aria-hidden="true"></i> Google</button>
+      <button class="btn ghost" type="button" data-demo="Connect Apple sign-in before launch."><i class="ti ti-brand-apple" aria-hidden="true"></i> Apple</button>
     </div>
   </div>
 </dialog>
 
-<!-- Shared read-more modal: content is copied from the <template> next to each bento cell -->
+<!-- Shared read-more modal: content comes from the <template> elements below -->
 <dialog class="modal" id="more" aria-label="Feature details">
   <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
   <div class="modal-body stack" style="--gap:1rem">
     <div class="stack" style="--gap:1rem" data-more-body></div>
-    <a class="btn block lg" href="#get" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    <a class="btn block lg" href="download.html" data-modal-open="#get-app">Get the app <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
   </div>
 </dialog>
 
@@ -1593,7 +535,7 @@ body:has(.action-bar) { padding-bottom: 0; }
     <span class="badge"><i class="ti ti-mail" aria-hidden="true"></i> Once a month</span>
     <h2 id="news-title">Money talk, once a month</h2>
     <p class="muted small">One short email. Unsubscribe whenever you like.</p>
-    <form class="form" data-form novalidate>
+    <form class="form" method="post" data-form novalidate>
       <div class="field">
         <label for="n-email">Email</label>
         <div class="input-icon"><i class="ti ti-mail" aria-hidden="true"></i><input id="n-email" name="email" type="email" autocomplete="email" required></div>
@@ -1619,20 +561,23 @@ body:has(.action-bar) { padding-bottom: 0; }
 <dialog class="drawer" id="menu" aria-label="Menu">
   <div class="drawer-body">
     <div class="row" style="justify-content:space-between">
-      <a class="logo" href="#top" data-modal-close><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
+      <a class="logo" href="index.html"><span class="logo-mark"><i class="ti ti-coin" aria-hidden="true"></i></span>Pocketly</a>
       <button class="nav-toggle" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
     </div>
     <nav class="drawer-links" aria-label="Mobile">
-      <a href="#features" data-modal-close>Features <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#tour" data-modal-close>How it works <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#pricing" data-modal-close>Pricing <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#reviews" data-modal-close>Reviews <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
-      <a href="#faq" data-modal-close>FAQ <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="index.html" aria-current="page">Home <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="features.html">Features <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="how-it-works.html">How it works <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="pricing.html">Pricing <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="help.html">Help <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="about.html">About <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      <a href="download.html">Download <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
     </nav>
     <div class="stack" style="--gap:.75rem;margin-top:1.5rem">
-      <a class="btn block lg" href="#get" data-modal-open="#get-app">Get the app</a>
-      <a class="btn block lg ghost" href="#top" data-modal-open="#auth" data-tab="login">Log in</a>
+      <a class="btn block lg" href="download.html" data-modal-open="#get-app">Get the app</a>
+      <a class="btn block lg ghost" href="help.html#contact" data-modal-open="#auth" data-tab="login">Log in</a>
       <p class="small muted"><i class="ti ti-brand-apple" aria-hidden="true"></i> <i class="ti ti-brand-android" aria-hidden="true"></i> Free on iOS and Android</p>
+      <a class="small drawer-mail" href="mailto:hello@pocketly.example"><i class="ti ti-mail" aria-hidden="true"></i> hello@pocketly.example</a>
     </div>
   </div>
 </dialog>
@@ -1645,174 +590,7 @@ body:has(.action-bar) { padding-bottom: 0; }
 <template id="more-trips"><span class="badge"><i class="ti ti-plane" aria-hidden="true"></i> Trips and pots</span><h2>Trips and shared pots</h2><p class="muted">Create a trip, add everyone, and spend in any currency. Balances convert on the day, and a shared pot shows how close you are to the goal.</p><ul class="sheet-list"><li><i class="ti ti-check" aria-hidden="true"></i>Mix currencies in one trip</li><li><i class="ti ti-check" aria-hidden="true"></i>Shared pots with a target and a progress ring</li><li><i class="ti ti-check" aria-hidden="true"></i>Close the trip and settle everyone at once</li></ul></template>
 
 <div class="toast-zone" aria-live="polite"></div>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
-  // --- Modals and drawer (native <dialog>) ---
-  const selectTab = (root, name) => {
-    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
-    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
-    // keep the dialog heading in step with the tab (login: "Welcome back", signup: "Create your account")
-    const active = $(`[data-tab-target="${name}"]`, root), title = $('[data-tab-title]', root);
-    if (active && title && active.dataset.title) title.textContent = active.dataset.title;
-  };
-  document.addEventListener('click', (e) => {
-    const opener = e.target.closest('[data-modal-open]');
-    if (opener) {
-      const dlg = $(opener.dataset.modalOpen);
-      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
-      e.preventDefault();
-      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
-      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
-      dlg.showModal();
-      return;
-    }
-    const closer = e.target.closest('[data-modal-close]');
-    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
-    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
-    const tab = e.target.closest('[data-tab-target]');
-    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
-    const peek = e.target.closest('[data-peek]');
-    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
-  });
-
-  // --- Read-more: copy a <template> into the shared modal before it opens (capture phase) ---
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-more]'); if (!t) return;
-    const src = $(t.dataset.more), body = $('#more [data-more-body]');
-    if (src && body) body.replaceChildren(src.content.cloneNode(true));
-  }, true);
-
-  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
-  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
-  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
-    if (sel.multiple || sel.closest('.select')) return;
-    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
-    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
-    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
-    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
-    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
-    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
-    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
-    const items = [...sel.options].map((o, i) => {
-      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
-      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
-      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
-    }).filter(Boolean);
-    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
-    let active = -1;
-    const render = () => {
-      const o = sel.options[sel.selectedIndex];
-      $('span', btn).textContent = o ? o.textContent : '';
-      btn.classList.toggle('is-placeholder', !o || o.value === '');
-      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
-    };
-    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
-    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
-    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
-    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
-    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
-    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
-    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
-    btn.addEventListener('keydown', (e) => {
-      const isOpen = wrap.classList.contains('is-open');
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
-      if (!isOpen) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
-      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-      else if (e.key === 'Tab') close();
-      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
-    });
-    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
-    render();
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
-
-  // --- Toast ---
-  window.toast = (msg) => {
-    const z = $('.toast-zone'); if (!z) return;
-    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
-    z.append(t); setTimeout(() => t.remove(), 4000);
-  };
-
-  // --- Forms: validate, loading state, success state ---
-  $$('form[data-form]').forEach((form) => {
-    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
-    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fields = $$('input, select, textarea', form);
-      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
-      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
-      try {
-        // TODO: send new FormData(form) to the real endpoint here (text-me-the-link SMS, auth, newsletter).
-        // These forms are front-end only. Real authentication needs a back end; never store passwords in page scripts.
-        await new Promise((r) => setTimeout(r, 700));
-        const done = form.parentElement.querySelector('[data-form-done]');
-        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
-      } catch { toast('Could not send. Please try again.'); }
-      finally { btn.classList.remove('is-loading'); }
-    });
-  });
-
-  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
-  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
-  const onScroll = () => {
-    const y = scrollY;
-    if (nav) nav.classList.toggle('is-stuck', y > 20);
-    if (top) top.classList.toggle('is-shown', y > 600);
-    if (bar) {
-      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
-      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
-      bar.classList.toggle('is-shown', pastHero && !atEnd);
-    }
-  };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // --- Cookie notice (only if the element exists; this template has none) ---
-  const cookie = $('.cookie');
-  if (cookie) {
-    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
-    cookie.hidden = !!saved;
-    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
-  }
-
-  // --- Pricing: monthly / yearly toggle ---
-  const bill = $('[data-billing]');
-  if (bill) bill.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-bill]'); if (!b) return;
-    $$('[data-bill]', bill).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    const yearly = b.dataset.bill === 'yearly';
-    $$('[data-price]').forEach((p) => { p.textContent = yearly ? p.dataset.y : p.dataset.m; });
-    $$('[data-bill-note]').forEach((n) => { n.textContent = yearly ? n.dataset.y : n.dataset.m; });
-  });
-
-  // --- Reveal on scroll (mark elements with data-reveal; stagger with style="--i:1") ---
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('[data-reveal]').forEach((el) => io.observe(el));
-
-  // --- Count up (final value is already in the HTML) ---
-  const co = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return; co.unobserve(e.target);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const endv = parseFloat(e.target.dataset.count), suf = e.target.dataset.suffix || '', t0 = performance.now();
-    const step = (t) => { const p = Math.min((t - t0) / 1400, 1); const v = endv * (1 - Math.pow(1 - p, 3));
-      e.target.textContent = (endv % 1 ? v.toFixed(1) : Math.round(v).toLocaleString()) + suf; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }));
-  $$('[data-count]').forEach((el) => co.observe(el));
-
-  // --- Footer year ---
-  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
-})();
-</script>
+<script src="assets/ui.js"></script>
+<script src="assets/page.js"></script>
 </body>
 </html>
