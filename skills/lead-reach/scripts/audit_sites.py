@@ -18,6 +18,7 @@ import ssl
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -48,6 +49,23 @@ TEMPLATES = [  # (substring in category, template folder)
 def template_for(category: str) -> str:
     c = (category or "").lower()
     return next((t for key, t in TEMPLATES if key in c), "showcase-web-design skill")
+
+
+_NET: list[bool] = []
+
+
+def is_dns_error(r: dict) -> bool:
+    e = (r.get("error") or "").lower()
+    return not r.get("ok") and not r.get("status") and any(
+        k in e for k in ("getaddrinfo", "name or service", "nodename", "name resolution"))
+
+
+def network_ok() -> bool:
+    """Can this machine load well-known pages the same way the audit does?
+    Separates our own network/proxy trouble from a genuinely dead domain."""
+    if not _NET:
+        _NET.append(all(fetch(u)["status"] for u in ("https://example.com/", "https://www.wikipedia.org/")))
+    return _NET[0]
 
 
 def fetch(url: str) -> dict:
@@ -90,9 +108,27 @@ def audit(website: str, category: str) -> dict:
                 "audit_notes": f"{what}; confirm with a web search for the business name before pitching"}
     url = website if "://" in website else "http://" + website
     r = fetch(url)
+    if r["status"] == 404 and urllib.parse.urlparse(url).path not in ("", "/"):
+        p = urllib.parse.urlparse(url)  # listing points at a deep link: judge the home page
+        r = fetch(f"{p.scheme}://{p.netloc}/")
+    for wait in (2, 5):  # flaky DNS is common: only a repeatable lookup failure counts
+        if not is_dns_error(r):
+            break
+        time.sleep(wait)
+        r = fetch(url)
     if not r["ok"] and not r["html"]:
+        err = r["error"] or str(r["status"])
+        if r["status"] in (401, 403, 406, 429, 503) or "reset" in err.lower() or "timed out" in err.lower():
+            return {"opportunity_score": 0, "pitch_angle": "manual-check",
+                    "audit_notes": f"check blocked or timed out ({err}); open the site yourself"}
+        if is_dns_error(r):
+            if not network_ok():
+                return {"opportunity_score": 0, "pitch_angle": "manual-check",
+                        "audit_notes": "not checked: this computer's DNS/network is unreliable; rerun later"}
+            return {"opportunity_score": 80, "pitch_angle": "broken-site",
+                    "audit_notes": "domain does not resolve (expired or misconfigured?); confirm in a browser"}
         return {"opportunity_score": 75, "pitch_angle": "broken-site",
-                "audit_notes": f"site not reachable: {r['error'] or r['status']}"}
+                "audit_notes": f"site not reachable: {err}; confirm in a browser"}
 
     html = r["html"]
     low = html.lower()
@@ -139,8 +175,23 @@ def audit(website: str, category: str) -> dict:
     if not r["ok"]:
         hit(40, "broken-site", f"error page: {r['error']}")
 
-    angle = max(angles)[1] if angles else "polish"
-    if not angles:
+    # Not scored: talking points for the Growth tier and monthly plans (offers-and-pricing.md).
+    upsell = []
+    if not re.search(r"(googletagmanager|google-analytics|gtag\(|clarity\.ms|plausible|matomo|fbq\()", low):
+        upsell.append("no analytics")
+    if not re.search(r"application/ld\+json", low):
+        upsell.append("no Google business markup (schema)")
+    if not re.search(r"property=[\"']og:image", low):
+        upsell.append("no social share image")
+    if not re.search(r"(google\.[a-z.]+/maps|maps\.google|maps\.app\.goo\.gl|openstreetmap\.org)", low):
+        upsell.append("no map")
+    if not re.search(r"(instagram\.com|facebook\.com|linkedin\.com|youtube\.com)/", low):
+        upsell.append("no social links")
+    if upsell:
+        notes.append("upsell: " + ", ".join(upsell))
+
+    angle = max(angles)[1] if angles else ("growth" if upsell else "polish")
+    if not angles and not upsell:
         notes.append("site looks healthy: pitch SEO, speed or conversion instead")
     return {"opportunity_score": min(100, score), "pitch_angle": angle, "audit_notes": "; ".join(notes)}
 

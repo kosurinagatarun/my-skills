@@ -5,7 +5,7 @@
 | Finding | Points | Pitch angle |
 |---|---|---|
 | No website, or only a social/directory link | 85 flat | `no-website`: "Customers who search for you find nothing" |
-| Site unreachable (75 flat) or serving an error page (+40) | 75 / +40 | `broken-site`: "Your site is down for visitors" |
+| Site unreachable (75), domain does not resolve after retries (80), or error page (+40). Blocked checks and our own network trouble give `manual-check` (0), never a false "broken" | 75–80 / +40 | `broken-site`: "Your site is down for visitors" |
 | No HTTPS | +15 | `security`: "Browsers mark your site 'Not secure'" |
 | No mobile viewport | +20 | `mobile`: "On a phone your site is hard to use" |
 | Slow (> 3 s to load HTML) or heavy (> 3 MB HTML) | +10 | `speed` |
