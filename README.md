@@ -9,7 +9,8 @@ On a new computer, all at once:
 ```powershell
 git clone https://github.com/kosurinagatarun/my-skills.git $env:TEMP\my-skills
 New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
-Copy-Item -Recurse -Force $env:TEMP\my-skills\skills\* $HOME\.claude\skills\n```
+Copy-Item -Recurse -Force $env:TEMP\my-skills\skills\* $HOME\.claude\skills\
+```
 
 One skill only: copy just its folder, for example `skills\healthcare-platform-design`. For a single project, copy it into that project's `.claude\skills\` instead. Restart Claude Code afterwards.
 
