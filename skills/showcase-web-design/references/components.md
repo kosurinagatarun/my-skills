@@ -336,6 +336,24 @@ document.addEventListener('click', (e) => {
 }, true);   // capture phase, so it runs before the modal opens
 ```
 
+## 6b. Shops: cart drawer, quick view, tabs on the page
+
+- **A shop has no action form behind its primary button.** The primary actions are "Add to
+  cart" on every product and "Shop" in the hero. Build instead: a cart drawer (the `.drawer`
+  shell, opened from the nav cart button with a live count; rows with photo, name, a
+  quantity stepper, remove, then subtotal and a Checkout link), a quick-view modal (wide
+  `.modal` with photo, price, option `.choices`, quantity stepper, Add to cart) and the
+  login modal. Keep one small enquiry form ("Ask the team") for the help section.
+- **Quantity stepper**: two `.icon-btn` buttons (`ti-minus`, `ti-plus`) around a number, in
+  one pill-shaped border; 44px tall.
+- **Tabs on the page** (menus, timetables, monthly/yearly prices): wrap the `.tabs` buttons
+  and their panels in an element with `data-tabs-root`; the script switches them. Leave
+  every panel visible in the HTML and hide the inactive ones from the script at load, so
+  the content still shows without JavaScript. With five or more tabs give `.tabs`
+  `overflow-x: auto` on phones.
+- **Re-opened forms**: reset a form and hide its success message when its dialog closes,
+  so a second visit to the pop-up shows the empty form again.
+
 ## 7. Success and error states
 
 Every form shows what happened:

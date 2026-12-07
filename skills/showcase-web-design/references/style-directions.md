@@ -336,6 +336,23 @@ bright accents.
 
 ## Notes that apply to every direction
 
+- **Immersive Colour needs two scopes.** The white-on-colour tokens in its block belong to the
+  filled areas only. Keep `:root` for the pale page (dark `--ink`, a muted grey, a light
+  `--line`, `--field: #fff`, all checked with `scripts/palettes.py --check`) and put the
+  block's white ink, white-alpha muted and line, and dark `--field` in a `.deep` class that
+  you add to every filled card, island and band. Modals, the drawer and the action bar stay
+  on the pale tokens. Put the gradient's darkest stop behind the headline. The "subject" in
+  the hero can be a round, from-above photo (a plate, a product) when there is no cut-out.
+- **Playful Pop uses hard edges everywhere.** In its token block also set
+  `--shadow-soft` and `--shadow-lift` to hard offsets (`4px 4px 0 var(--ink)` and
+  `6px 6px 0 var(--ink)`) and give cards, fields, modals and FAQ boxes a 2px ink border, so
+  nothing on the page has a soft blurred shadow. Keep the palette's `--line` for hairlines.
+  Without cut-out photos, the "people bursting out of shapes" move is a photo in an arch
+  frame (`border-radius: 999px 999px var(--r-md) var(--r-md)`, 2px ink border) sitting on a
+  larger offset colour shape of the same outline.
+- **Buttons in a sharp direction** are at least 44px tall on touch screens whatever the
+  direction's desktop size says. "Black pill" always means `.btn.ink`.
+
 - **Dark versions of any direction.** When the palette is dark (light `--ink` on a dark `--bg`),
   add `--field: var(--surface);` to the token block. `--field` is the background of inputs,
   dropdown menus, choice chips, icon tiles and `.card.white`; left at white, light ink on it

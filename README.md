@@ -108,6 +108,10 @@ script; no build step). Open it in a browser to preview.
 | [templates/gym](templates/gym/index.html) | Gym and fitness club | Dark, giant-word hero | Archivo Black, Urbanist |
 | [templates/sports](templates/sports/index.html) | Sports club / academy | Sharp hero with crossing ribbons | Archivo, Inter |
 | [templates/saas-mobile-app](templates/saas-mobile-app/index.html) | Mobile app landing page | Pastel hero, phone mock-ups built in CSS | Inter Tight, Inter |
+| [templates/restaurant](templates/restaurant/index.html) | Restaurant and bar | Full-colour crimson hero card, tabbed menu with prices | Outfit |
+| [templates/real-estate](templates/real-estate/index.html) | Real-estate agency | Editorial hero with a working property search | Source Sans 3 |
+| [templates/ecommerce](templates/ecommerce/index.html) | Online shop | Fan of tilted product cards, cart drawer, quick view, login | Poppins |
+| [templates/school](templates/school/index.html) | K-12 school | Pupils in coloured arch shapes, hard-edged playful style | Urbanist |
 
 ### Reusing a template
 

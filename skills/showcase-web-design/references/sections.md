@@ -381,6 +381,16 @@ A full homepage uses 10 to 14 of these, in this order, each in a different conta
   download CTA, footer with newsletter.
 - **Shop**: announcement, nav with cart, hero, categories, bestsellers, benefits strip,
   story, reviews, FAQ, newsletter, footer.
+- **Restaurant / cafe**: nav with Reserve, hero, opening hours and location strip, signature
+  dishes, menu with category tabs and prices, our story and chef, gallery, private dining
+  and events, reviews, reservation with map, FAQ, CTA, footer.
+- **Real estate**: nav, hero with property search (location, type, budget), featured
+  listings, browse by neighbourhood or type, why us, how buying or renting works, numbers,
+  agents, client stories, valuation or sell-with-us band, guides, FAQ, CTA, footer.
+- **School / education**: announcement (admissions open), nav, hero, quick facts strip,
+  programmes by stage, why this school, campus and facilities gallery, a day at school,
+  results and numbers, faculty, admissions steps with dates, fees and scholarships, parent
+  stories, news and events, FAQ, visit or apply CTA, footer.
 - **Service business / agency**: nav, hero, logo row, services, selected work, process,
   statement, numbers, reviews, team, FAQ, CTA, footer.
 

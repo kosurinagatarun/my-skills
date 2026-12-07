@@ -216,7 +216,7 @@ Deliver every page with real photographs in place so the design can be judged as
 look. A page of grey placeholder boxes cannot be evaluated and looks unfinished.
 
 1. Use the user's own images or product screenshots when they exist.
-2. Otherwise choose stock photos from `references/stock-photos.md`: 160 checked Unsplash
+2. Otherwise choose stock photos from `references/stock-photos.md`: 206 checked Unsplash
    photos listed by subject, with the address pattern, crop sizes and an automatic fallback.
    Use only IDs from that file, because a guessed ID gives a broken image.
 3. For SaaS and apps, build the product visual in HTML/CSS (a mock dashboard with stat tiles,

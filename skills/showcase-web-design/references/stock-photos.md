@@ -1,7 +1,7 @@
 # Stock photos
 
 Pages are delivered with real stock photographs, not grey boxes, so the design can be judged
-as it will look. This file is a library of 160 Unsplash photos. Every ID here was checked to
+as it will look. This file is a library of 206 Unsplash photos. Every ID here was checked to
 load and was looked at, so the description matches the picture.
 
 **Use only IDs from this file.** Unsplash IDs cannot be guessed: an invented ID returns a
@@ -196,6 +196,22 @@ within a row.
 | `1495474472287-4d71bcdd2085` | latte art cups held in hands |
 | `1509042239860-f550ce710b93` | coffee cup beside a plant |
 | `1556740738-b6a63e27c4df` | cafe counter with a tablet till |
+| `1577219491135-ce391730fb2c` | chef plating under copper lamps |
+| `1551218808-94e220e084d2` | hands chopping herbs on a board |
+| `1559339352-11d035aa65de` | terrace restaurant by the water |
+| `1565299624946-b28f40a0ae38` | pizza on a wooden board, from above |
+| `1563379926898-05f4575a45d8` | prawn pasta in a black pan, from above |
+| `1585937421612-70a008356fbe` | curry bowls with rice, from above |
+| `1601050690597-df0568f70950` | samosas with green chilli on a wooden plate |
+| `1544025162-d76694265947` | grilled ribs with tomato and sides on a board |
+| `1600891964092-4316c288032e` | steak and fries on a white plate |
+| `1540189549336-e6e99c3679fe` | salad in a dark bowl, from above |
+| `1546069901-ba9599a7e63c` | colourful grain bowl on white |
+| `1473093295043-cdd812d0e601` | pasta salad on a white plate |
+| `1482049016688-2d3e1b311543` | egg and avocado toast on a dark plate |
+| `1567620905732-2d1ec7ab7445` | pancake stack with syrup, dark background |
+| `1565958011703-44f9829ba187` | slice of raspberry cake |
+| `1551024601-bec78aea704b` | stacked sprinkle doughnuts |
 
 ## Retail, fashion, products
 
@@ -216,6 +232,11 @@ within a row.
 | `1491553895911-0055eca6402d` | sneaker on white |
 | `1526170375885-4d8ecf77b99f` | instant camera on grey |
 | `1572635196237-14b3f281503f` | sunglasses on white |
+| `1583394838336-acd977736f90` | grey headphones on white, from above |
+| `1553062407-98eeb64c6a62` | navy backpack on a light floor |
+| `1602143407151-7111542de6e8` | green steel water bottle on white |
+| `1608571423902-eed4a5ad8108` | amber dropper bottle on a pedestal, warm shadows |
+| `1581235720704-06d3acfcb36f` | white toy car on yellow |
 
 ## Beauty, salon, skincare
 
@@ -236,6 +257,20 @@ within a row.
 | `1512917774080-9991f1c4c750` | white modern house |
 | `1576013551627-0cc20b96c2a7` | villa garden with pool |
 | `1560518883-ce09059eeffa` | model house and keys |
+| `1600566753190-17f0baa2a6c3` | modern timber and black house, street view |
+| `1545324418-cc1a3fa10c00` | dark apartment block against the sky |
+| `1582407947304-fd86f028f716` | glass apartment towers |
+| `1600607687939-ce8a6c25118c` | open-plan living room with grey sofa |
+| `1560448204-e02f11c3d0e2` | bright living room with large windows |
+| `1560185127-6ed189bf02f4` | living room opening to a kitchen |
+| `1502672260266-1c1ef2d93688` | cosy living room with plants and shelves |
+| `1493809842364-78817add7ffb` | apartment living room with blue sofa, wood floor |
+| `1522708323590-d24dbb6b0267` | small apartment dining and living area |
+| `1586023492125-27b2c045efd7` | yellow armchair in a minimal room |
+| `1484154218962-a197022b5858` | white kitchen with island and stools |
+| `1556909114-f6e7ad7d3136` | couple cooking in a kitchen |
+| `1505693416388-ac5ce068fe85` | bedroom with upholstered bed |
+| `1560520653-9e0e4c89eb11` | model house on floor plans with a magnifier |
 | `1486406146926-c627a92ad1ab` | skyscrapers from below |
 | `1487958449943-2429e8be8625` | white modern architecture detail |
 | `1449824913935-59a10b8d2000` | city street between towers |
@@ -269,6 +304,17 @@ within a row.
 | `1513258496099-48168024aec0` | student with headphones at a laptop |
 | `1427504494785-3a9ca7044f45` | library aisle |
 | `1503676260728-1c00da094a0b` | books with an apple on a desk |
+| `1577896851231-70ef18881754` | primary classroom, children with hands up |
+| `1509062522246-3755977927d7` | teacher and pupils in a classroom, from behind |
+| `1588072432836-e10032774350` | young children doing craft at a table |
+| `1529390079861-591de354faf5` | boy writing at a school desk |
+| `1571260899304-425eee4c7efc` | teenage students in class, one standing with books |
+| `1596495578065-6e0763fa1178` | smiling student at a desk |
+| `1580582932707-520aed937b7b` | empty classroom with desks and blackboard |
+| `1453749024858-4bca89bd9edc` | child drawing, crayons in front |
+| `1503454537195-1dcabb73ffb9` | happy child with paint on her face, outdoors |
+| `1497633762265-9d179a990aa6` | stack of colourful books |
+| `1546410531-bb4caa6b424d` | "Love to learn" pencil sign outside a school |
 
 ## Finance, legal
 
