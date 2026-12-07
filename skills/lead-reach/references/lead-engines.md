@@ -56,8 +56,10 @@ elsewhere. Use `--area` with the city's name as it appears in OSM, or `--around 
 
 **Step B: fill gaps (optional)**
 
-- Google Maps has better coverage. If the user has a Maps / Places API key or DataForSEO
-  (`seo-dataforseo`, `seo-maps` skills), use it with their consent and cost estimate. Do not
+- **Google Maps** has better coverage plus ratings and review counts. With the user's Places API
+  key: `python $S/places_leads.py --city "<city>" --preset clinic --dry-run`, get a yes on the
+  request count, then rerun with `--out leads/gmaps-clinic.csv`. Setup, cost and terms:
+  `google-maps.md`. DataForSEO (`seo-dataforseo`, `seo-maps` skills) is another option. Never
   scrape Google Maps pages.
 - Instagram / Facebook: `agent-reach instagram search "<category> <city>"`, then
   `agent-reach instagram profile <handle>`. A business with an active profile but **no link in

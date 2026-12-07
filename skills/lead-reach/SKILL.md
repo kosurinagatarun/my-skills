@@ -6,7 +6,7 @@ description: >
   agent normally cannot reach (Reddit, X/Twitter, Instagram, Facebook, LinkedIn jobs, YouTube,
   GitHub, Bilibili, Xiaohongshu, V2EX) through the Agent Reach CLI. Three lead engines: intent
   leads (people asking for a website or web designer right now), local-business leads
-  (OpenStreetMap businesses with no or weak website, scored by a site audit) and hiring leads
+  (Google Maps Places API or free OpenStreetMap businesses with no or weak website, scored by a site audit) and hiring leads
   (companies hiring web designers who may hire an agency). Produces a deduplicated, scored lead
   CSV with a pitch angle and matching site template for each lead, a printable free website
   check report, drafted outreach the user sends, industry packages and pricing tiers, call
@@ -16,7 +16,7 @@ description: >
   pipeline, proposal, pricing packages, more clients, grow my agency, referrals, Agent Reach, or pastes a Reddit / X / Instagram / Facebook / LinkedIn link to read.
   Read-only: never posts, comments, likes, messages or sends email on the user's behalf.
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
   based-on: "Agent Reach (MIT) https://github.com/Panniantong/Agent-Reach"
 ---
 
@@ -47,6 +47,9 @@ platforms behind logins, plus four local scripts that need only Python 3.10+ sta
 | `references/offers-and-pricing.md` | In step 0 (once) and step 4: industry packages, 3 tiers, monthly plans, risk reversal, upsell ladder |
 | `references/close-the-deal.md` | Step 6: discovery call, one-page proposal, objection answers, onboarding, testimonials, referrals |
 | `references/inbound-and-partners.md` | Step 7, or when outbound is slow: inbound, partners, past leads, tenders, new-business signals |
+| `references/crm.md` | When the user wants a dashboard: how `leads.csv` flows into the Laravel + Next.js + MySQL CRM and back |
+| `references/google-maps.md` | Before the first Google Maps run: key setup (user-side), cost consent, terms |
+| `scripts/places_leads.py` | Local-business engine with Google Maps (Places API, user's key): ratings, reviews, phones, websites |
 | `scripts/osm_leads.py` | Local-business engine: businesses by category in a city from OpenStreetMap (free, no key) |
 | `scripts/audit_sites.py` | Qualify step: fetches each website and scores how much it needs a redesign |
 | `scripts/leads.py` | Agent Reach JSON → intent leads; `merge`, `stats`, `today` (daily list), `update` (log a touch), `plan` (funnel maths) |
@@ -92,7 +95,10 @@ results from a platform behind a login, comment threads, profiles or a result yo
 
 - Agent Reach results: save the raw JSON (`agent-reach reddit search "..." > leads/raw/reddit-<slug>.json`),
   then `python scripts/leads.py from-reach leads/raw/*.json --out leads/intent.csv`.
-- Local businesses: `python scripts/osm_leads.py --category clinic --area "Hyderabad" --out leads/local-clinic.csv`.
+- Local businesses: Google Maps if the user has a key (`python scripts/places_leads.py --city "Hyderabad"
+  --preset clinic --out leads/gmaps-clinic.csv`, after a `--dry-run` and the user's yes), else
+  OpenStreetMap (`python scripts/osm_leads.py --category clinic --area "Hyderabad" --out leads/local-clinic.csv`).
+  Running both and merging gives the best coverage.
 - Merge everything: `python scripts/leads.py merge leads/*.csv --into leads/leads.csv`.
 
 Scripts live in this skill's `scripts/` folder; call them by their full path.
@@ -147,6 +153,10 @@ Anyone who says no or asks not to be contacted goes to `do-not-contact` and is n
 again; `merge` keeps that status when the same lead turns up later, and `update` refuses to
 change it without `--force`.
 
+**Dashboard:** if the user runs the Lead CRM (`references/crm.md`), import `leads.csv` there and work
+the pipeline in the browser: follow-ups, call logging, drafts, deal values. Re-importing never
+overwrites its statuses or notes.
+
 ### 6. Close
 
 When a lead replies, read `references/close-the-deal.md`: prepare a call sheet with what is
@@ -192,7 +202,8 @@ Suggest these when they fit; each is a few commands:
 ## Red lines (from Agent Reach, plus lead-gen rules)
 
 - Read only. Never post, comment, like, message, email or submit a form for the user.
-- Never log in for the user; never ask for or print passwords, cookies or keys. Recommend a
+- Never log in for the user; never ask for or print passwords, cookies or keys. API keys are
+  saved by the user on their own machine (`references/google-maps.md`); scripts read them from there. Recommend a
   spare account for logged-in platforms: platforms may restrict accounts used for automation.
 - Collect **business** contact details that the business itself published (site, listing,
   profile). Do not hunt for personal phone numbers, home addresses or private emails, and do

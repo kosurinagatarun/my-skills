@@ -110,7 +110,8 @@ def priority(r: dict) -> int:
     """Strongest signal leads (a hot post beats a cold listing); +5 if we can reach them."""
     o, i = to_int(r.get("opportunity_score")), to_int(r.get("intent_score"))
     reachable = any(r.get(k) for k in ("phone", "email", "post_url", "handle"))
-    return min(100, round(0.8 * max(o, i) + 0.2 * min(o, i)) + (5 if reachable else 0))
+    busy = to_int(r.get("reviews")) >= 50  # many Google reviews = established, can pay
+    return min(100, round(0.8 * max(o, i) + 0.2 * min(o, i)) + (5 if reachable else 0) + (5 if busy else 0))
 
 
 POSITIVE = [

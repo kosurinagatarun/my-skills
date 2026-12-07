@@ -10,3 +10,6 @@ showcase-web-design-workspace/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# lead lists (private working data)
+leads/
