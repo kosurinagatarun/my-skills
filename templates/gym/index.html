@@ -1,0 +1,1876 @@
+<!doctype html>
+<!--
+  =====================================================================
+  TEMPLATE: IRONHOUSE - gym / fitness club website template
+  DIRECTION: Mega Type (dark). Hero recipe H6 (mega word, four shaped photo frames, stats + copy strip, corner glows)
+  PALETTE:   Lime Signal (dark). Tokens live in the :root block after base.css, nine colours + radii + fonts
+  FONTS:     Archivo Black (mega word + headings), Urbanist (body). Rectangular buttons (.btn.square)
+  PHOTO TREATMENT: .tone-mono on every photo (avatars use the same grayscale filter)
+  SIGNATURE MOVES: 1 mega word with tag + shaped photo row (hero), 2 keyword marquee (the one ambient animation), 3 cropped ghost wordmark (footer)
+
+  SECTIONS, IN ORDER
+    1  nav            (header#nav)
+    2  hero           (#hero)         mega word, 4 shaped photos, stats strip, copy + buttons
+    3  marquee        (#marquee)      lime keyword ticker
+    4  programmes     (#programmes)   interactive list + swapping photo, read-more modals
+    5  timetable      (#timetable)    day tabs, class rows, Book button on each row
+    6  coaches        (#coaches)      four photo cards, read-more modals
+    7  results        (#results)      inverted light band: numbers + member milestones
+    8  plans          (#plans)        membership plans, monthly / quarterly toggle
+    9  gallery        (#gallery)      masonry that opens a wide photo modal
+    10 reviews        (#reviews)      card rail with arrow controls
+    11 faq            (#faq)          boxed two-column accordion
+    12 trial CTA      (#trial)        lime island, final Book a free trial
+    13 footer         (footer#footer) details, links, ghost wordmark
+
+  POP-UPS: #book action form (behind every Book a free trial button), #more shared read-more modal
+  (programmes, coaches, plans via <template>), #photo gallery lightbox, #menu mobile drawer,
+  sticky phone action bar. No login modal: a gym brochure site has no accounts. Add one from
+  components.md section 5 if you add a member portal.
+
+  WHAT TO REPLACE
+    - Brand name IRONHOUSE (logo, title, meta, footer, ghost wordmark, favicon letter) and the mega word TRAIN
+    - Phone (+91 22 5555 0142 / tel:+912255550142), email (hello@ironhouse.example), address, opening hours
+    - Every photo: all are Unsplash stock from the skill library (hot-linked, for drafts only)
+    - Sample content tagged .sample: coach names and bios, reviews and reviewer names, member stats, prices (INR),
+      milestones, FAQ answers, class names and times in the timetable
+    - Form endpoint: the booking form has NO back end. Search for "TODO: send new FormData(form)" in the script
+      and post it to your endpoint. Add the same fields to the CRM or WhatsApp flow
+    - Social links in the footer (all href="#"), Privacy and Terms pages
+    - Replace @latest in the Tabler icons link with a fixed version before launch
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IRONHOUSE Gym Mumbai: Book a free trial</title>
+  <meta name="description" content="Ironhouse is a coached strength and conditioning gym in Lower Parel, Mumbai. Open 5am to 11pm, no contracts. Book a free trial.">
+  <meta name="theme-color" content="#090b08">
+  <meta property="og:title" content="IRONHOUSE Gym Mumbai: Book a free trial">
+  <meta property="og:description" content="Coached strength, HIIT, boxing, yoga and recovery in Lower Parel. No contracts.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23a3e635'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23090b08'%3EI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Urbanist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   SHOWCASE WEB DESIGN - base.css
+   Paste this whole file into a <style> tag (or import it), then override the
+   tokens in :root with the chosen style direction. Every class below is
+   documented in references/css-toolkit.md.
+   ========================================================================== */
+
+/* ---------- 1. TOKENS (override per style direction) ---------- */
+:root {
+  /* colour */
+  --bg: #ffffff;            /* page background */
+  --surface: #f6f6f4;       /* cards, soft panels */
+  --ink: #111312;           /* headings, primary text */
+  --muted: #6b716e;         /* body copy, captions */
+  --line: #e4e6e3;          /* hairlines, card borders */
+  --brand: #255c43;         /* the one dominant brand colour */
+  --on-brand: #ffffff;      /* text on brand */
+  --accent: #ffcc00;        /* the single spark colour, used rarely */
+  --on-accent: #111312;
+
+  /* type */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --fs-mega: clamp(4rem, 1rem + 15vw, 15rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 6rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --track-tight: -0.035em;  /* headings */
+  --weight-display: 600;
+
+  /* shape and space */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);      /* page side padding */
+  --section: clamp(4.5rem, 9vw, 9rem);      /* vertical gap between sections */
+  --maxw: 1240px;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. RESET + BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+[hidden] { display: none !important; }
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--track-tight);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 3. LAYOUT ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+.section { padding-block: calc(var(--section) / 2); }
+.section-lg { padding-block: var(--section); }
+.stack > * + * { margin-top: var(--gap, 1rem); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 1rem); }
+.grid { display: grid; gap: var(--gap, 1.25rem); }
+/* MOBILE FIRST: every grid is one column by default and gains columns in section 14 */
+.grid > *, .split > *, .bento > * { min-width: 0; }
+/* heading on the left, supporting copy on the right (see Axion / Talk To Wes) */
+.split { display: grid; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+/* big rounded colour block inset from the page edges ("island") */
+.island { border-radius: var(--r-lg); padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--surface); position: relative; }
+.island.brand { background: var(--brand); color: var(--on-brand); }
+.island.accent { background: var(--accent); color: var(--on-accent); }
+.island.dark { background: var(--ink); color: var(--bg); }
+.center { text-align: center; }
+.center > * { margin-inline: auto; }
+.measure { max-width: 34rem; }
+.measure-sm { max-width: 24rem; }
+
+/* ---------- 4. TYPE ---------- */
+.mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.05em; }
+.display { font-size: var(--fs-display); line-height: 0.98; }
+.h1 { font-size: var(--fs-h1); }
+.h2 { font-size: var(--fs-h2); line-height: 1.06; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
+.lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.55; }
+.small { font-size: var(--fs-sm); }
+.muted { color: var(--muted); }
+.island.brand .muted, .island.dark .muted, .island.accent .muted, .on-dark .muted, .on-brand .muted,
+.island.brand .lead, .island.dark .lead, .island.accent .lead, .on-dark .lead, .on-brand .lead, .has-photo .lead, .has-photo .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
+/* two-tone heading: wrap the quieter half in <span class="tone"> */
+.tone { color: color-mix(in srgb, currentColor 55%, transparent); }
+.hl { color: var(--brand); }                       /* coloured key words */
+.hl-grad { background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; transform: rotate(-6deg); display: inline-block; }
+/* small uppercase label. Add data-prefix="/" for the slash style */
+.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.label[data-prefix]::before { content: attr(data-prefix); margin-right: 0.15em; color: var(--brand); }
+/* eyebrow pill with a dot */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.85rem; border-radius: var(--r-pill);
+  font-size: var(--fs-sm); font-weight: 500;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+}
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.eyebrow.plain::before { display: none; }
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.8rem 1.4rem;
+  border-radius: var(--r-pill); border: 1.5px solid transparent;
+  background: var(--brand); color: var(--on-brand);
+  font-weight: 600; font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn:active { transform: translateY(0); }
+.btn.ink { background: var(--ink); color: var(--bg); }
+.btn.accent { background: var(--accent); color: var(--on-accent); }
+.btn.light { background: #fff; color: #111; }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn.square { border-radius: var(--r-sm); }
+/* text link with arrow */
+.link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
+.link::after { content: "\2192"; transition: transform 0.3s var(--ease); }
+.link:hover::after { transform: translateX(4px); }
+@media (pointer: coarse) { .link { min-height: 44px; } }   /* finger-sized on touch screens */
+/* button with a circle icon nested at the end: <a class="btn has-dot">Book <span class="dot">&#8599;</span></a> */
+.btn.has-dot { padding-right: 0.4rem; }
+.btn .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--on-brand); color: var(--brand); font-size: 0.95rem; transition: transform 0.4s var(--ease); }
+.btn:hover .dot { transform: rotate(45deg); }
+/* round icon button (arrows, carousel controls) */
+.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s; }
+.icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.icon-btn.square { border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); border-color: transparent; }
+/* dashed ring (spa / craft feel) */
+.btn.ring { outline: 1.5px dashed var(--brand); outline-offset: 5px; }
+/* hard offset shadow (playful pop) */
+.btn.pop { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn.pop:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- 6. CARDS + SMALL PARTS ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 2.2vw, 2rem); }
+.card.white { background: #fff; box-shadow: var(--shadow-soft); }
+.card.hover { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.card.hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.sticker { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--ink); padding: 1rem 1.15rem; transform: rotate(var(--tilt, -3deg)); }
+.glass { background: color-mix(in srgb, #fff 14%, transparent); border: 1px solid color-mix(in srgb, #fff 26%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-radius: var(--r-md); }
+.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid currentColor; font-size: var(--fs-sm); font-weight: 500; }
+.chip.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.icon-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 1.3rem; }
+.avatars { display: inline-flex; }
+.avatars > * { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; overflow: hidden; margin-left: -10px; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
+.avatars > *:first-child { margin-left: 0; }
+.stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.95rem; }
+.divider { height: 1px; background: var(--line); border: 0; }
+/* stat: big number + caption. Put several in .stats to get vertical rules */
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); font-weight: var(--weight-display); letter-spacing: -0.04em; line-height: 1; }
+.stat span { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 14rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+.stats > .stat { padding: 0.25rem clamp(1rem, 2.5vw, 2.25rem); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.stats > .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+
+/* ---------- 7. MEDIA ---------- */
+.media { position: relative; overflow: hidden; border-radius: var(--r-lg);
+  /* soft brand gradient shows while a photo loads, or if it fails */
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, var(--surface)), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 26%, var(--surface)), transparent 55%), var(--surface); }
+/* one photo treatment per page, so mixed stock photos look like one shoot */
+.tone-soft > img { filter: saturate(0.85) contrast(0.96) brightness(1.03); }
+.tone-warm > img { filter: saturate(0.9) sepia(0.14) contrast(0.97) brightness(1.03); }
+.tone-cool > img { filter: saturate(0.82) hue-rotate(-6deg) contrast(1.03) brightness(1.02); }
+.tone-mono > img { filter: grayscale(1) contrast(1.08); }
+.media.tint > img { filter: grayscale(1) contrast(1.1); }
+.media.tint::after { content: ""; position: absolute; inset: 0; background: var(--brand); mix-blend-mode: multiply; opacity: 0.72; pointer-events: none; }
+.media.tint.light::after { mix-blend-mode: screen; opacity: 0.5; }
+.media.scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.12) 55%, transparent); pointer-events: none; }
+.media.scrim > *:not(img):not(video) { z-index: 2; }
+/* full-bleed photo behind a section: <section class="has-photo"><img class="bg-photo" ...> */
+.has-photo { position: relative; isolation: isolate; color: #fff; }
+.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.has-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3)); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+.ratio-portrait { aspect-ratio: 4 / 5; }
+.ratio-tall { aspect-ratio: 3 / 4.4; }
+.ratio-wide { aspect-ratio: 16 / 9; }
+.ratio-square { aspect-ratio: 1; }
+.media.zoom > img { transition: transform 0.9s var(--ease); }
+.media.zoom:hover > img { transform: scale(1.05); }
+/* caption on a dark gradient at the bottom of a photo */
+.media .caption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent); }
+/* small floating label on top of a photo: style="--x:20%;--y:65%" */
+.pin { position: absolute; left: var(--x, 50%); top: var(--y, 50%); padding: 0.4rem 0.8rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; color: #fff; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
+/* labelled placeholder, only for things stock cannot supply (product shots, app screens, maps) */
+.ph { display: grid; place-items: center; text-align: center; padding: 1rem; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 45%, #fff), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 40%, #fff), transparent 55%), var(--surface); }
+
+/* ---------- 8. SIGNATURE MOVES ---------- */
+
+/* 8.1 NOTCH - a tab in the page colour carved out of a panel's corner, with
+   smooth inverted corners. Put <div class="notch tl">...</div> inside any
+   position:relative panel (.island, .media). Variants: tl, tr, bl, br, tc.
+   --notch-bg must equal the colour BEHIND the panel. */
+.notch { position: absolute; z-index: 2; background: var(--notch-bg, var(--bg)); color: var(--ink); padding: var(--notch-pad, 0.75rem 1.25rem); --nr: var(--r-md); }
+.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
+.notch.tl { top: 0; left: 0; border-bottom-right-radius: var(--nr); padding-top: 0; padding-left: 0; }
+.notch.tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tl::after { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tr { top: 0; right: 0; border-bottom-left-radius: var(--nr); padding-top: 0; padding-right: 0; }
+.notch.tr::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tr::after { right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.bl { bottom: 0; left: 0; border-top-right-radius: var(--nr); padding-bottom: 0; padding-left: 0; }
+.notch.bl::before { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.bl::after { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.br { bottom: 0; right: 0; border-top-left-radius: var(--nr); padding-bottom: 0; padding-right: 0; }
+/* the two sides touching the panel edge have no padding by design; pad the content inside the notch if needed */
+.notch.br::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.br::after { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+/* top-centre notch that holds a floating nav */
+.notch.tc { top: 0; left: 50%; transform: translateX(-50%); border-radius: 0 0 var(--nr) var(--nr); padding-top: 0; }
+.notch.tc::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tc::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+
+/* 8.2 MARQUEE - duplicate the children once so the loop is seamless.
+   Horizontal: <div class="marquee"><div class="marquee-track">A B C A B C</div></div>
+   Vertical wall: <div class="marquee vertical" style="height:560px"> ... */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; align-items: center; gap: var(--gap, 3rem); width: max-content; padding-right: var(--gap, 3rem); animation: marquee-x var(--speed, 32s) linear infinite; }
+.marquee.vertical { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.marquee.vertical .marquee-track { flex-direction: column; align-items: stretch; width: auto; padding-right: 0; padding-bottom: var(--gap, 1.25rem); gap: var(--gap, 1.25rem); animation-name: marquee-y; }
+.marquee.reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee.plain { -webkit-mask-image: none; mask-image: none; }
+@keyframes marquee-x { to { transform: translateX(-50%); } }
+@keyframes marquee-y { to { transform: translateY(-50%); } }
+
+/* 8.3 RIBBONS - two crossing diagonal bands of repeating text */
+.ribbons { position: relative; height: clamp(110px, 14vw, 170px); overflow: hidden; }
+.ribbon { position: absolute; left: -5%; width: 110%; top: 50%; padding: 0.7rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.04em; text-transform: uppercase; transform: translateY(-50%) rotate(var(--rot, -2.5deg)); }
+.ribbon + .ribbon { --rot: 2deg; background: color-mix(in srgb, var(--brand) 62%, #fff); }
+
+/* 8.4 FAN - a row of cards curved in 3D like a coverflow.
+   <div class="fan"><div class="fan-item" style="--i:-3">...</div> ... --i from -3 to 3 */
+.fan { display: flex; justify-content: center; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); perspective: 1400px; padding-block: 2rem; }
+.fan-item { --i: 0; flex: 0 0 clamp(120px, 14vw, 215px); aspect-ratio: 3 / 4.3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lift);
+  transform: rotateY(calc(var(--i) * -13deg)) translateZ(calc(max(var(--i), -1 * var(--i)) * 46px)) scale(calc(1 + max(var(--i), -1 * var(--i)) * 0.045));
+  transition: transform 0.6s var(--ease); }
+.fan-item:hover { transform: rotateY(0) translateZ(60px) scale(1.04); z-index: 2; }
+.fan-item > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 8.5 HANG - portraits at staggered heights hanging from thin lines.
+   <div class="hang"><figure style="--drop:60px">...</figure> ... */
+.hang { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.5rem, 1.4vw, 1.1rem); }
+.hang > * { position: relative; flex: 0 1 150px; aspect-ratio: 4 / 5; margin-top: calc(var(--drop, 0px) * var(--dk, 0.5)); border-radius: var(--r-md); overflow: visible; }
+.hang > * > img, .hang > * > .ph { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.hang > *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: var(--line); }
+/* faint vertical column lines behind a section */
+.col-lines { background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); }
+
+/* 8.6 POP-OUT - a cut-out person rising out of a coloured shape. The image
+   must be a transparent PNG; it overflows the top and is clipped at the bottom.
+   <div class="popout" style="--shape:#ff5a1f"><img src="person.png" alt=""></div> */
+.popout { position: relative; aspect-ratio: 1; }
+.popout::before { content: ""; position: absolute; inset: 22% 0 0 0; background: var(--shape, var(--brand)); border-radius: var(--shape-r, 46% 46% 12% 12% / 40% 40% 12% 12%); }
+.popout > img { position: absolute; inset: auto 0 0 0; width: 100%; height: 118%; object-fit: contain; object-position: bottom; clip-path: inset(-30% 0 0 0 round 0 0 12% 12%); }
+/* organic blob with a hard offset shadow behind a cut-out */
+.blob { position: relative; aspect-ratio: 1; }
+.blob::before, .blob::after { content: ""; position: absolute; inset: 8%; border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%; }
+.blob::before { background: var(--ink); transform: translate(10px, 10px); }
+.blob::after { background: radial-gradient(circle at 30% 30%, var(--accent) 0 58%, transparent 58.5%), var(--brand); }
+.blob > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+
+/* 8.7 GHOST WORD - giant faint word behind a hero subject. The parent needs .has-ghost
+   (positioned + clipped). Not related to .btn.ghost, which is the outline button. */
+.has-ghost { position: relative; overflow: hidden; }
+.has-ghost > *:not(.ghost-word):not(.glow):not(.float) { position: relative; z-index: 1; }
+.ghost-word { position: absolute; inset-inline: 0; z-index: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, currentColor 9%, transparent); pointer-events: none; user-select: none; }
+.ghost-word.outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 22%, transparent); }
+
+/* 8.8 TAG ON MEGA TYPE - small label overlapping a giant word */
+.mega-wrap { position: relative; display: inline-block; }
+.mega-tag { position: absolute; left: 9%; top: 46%; padding: 0.35rem 0.9rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; border-radius: 4px; }
+
+/* 8.9 SPIN BADGE - circular rotating text. See css-toolkit.md for the SVG */
+.spin-badge { width: 110px; height: 110px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; position: relative; }
+.spin-badge svg { position: absolute; inset: 6px; animation: spin 16s linear infinite; }
+.spin-badge svg text { fill: currentColor; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 8.10 CURSOR TAG + SELECTION BOX - design-tool motif */
+.cursor-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); display: inline-flex; align-items: flex-start; gap: 2px; font-size: var(--fs-xs); font-weight: 600; z-index: 3; pointer-events: none; }
+.cursor-tag::before { content: ""; width: 14px; height: 14px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 38%, 52% 52%, 38% 100%); }
+.cursor-tag span { margin-top: 10px; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--c, var(--accent)); color: var(--on-accent); }
+.select-box { position: relative; display: inline-block; padding: 0.05em 0.25em; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.select-box::before, .select-box::after { content: ""; position: absolute; width: 8px; height: 8px; background: #fff; border: 1px solid var(--accent); }
+.select-box::before { top: -5px; left: -5px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
+.select-box::after { bottom: -5px; right: -5px; }
+
+/* 8.11 CALLOUT - product annotation with a leader line: style="--x:62%;--y:30%" */
+.callout { position: absolute; left: var(--x); top: var(--y); padding: 0.25rem 0.5rem; background: color-mix(in srgb, var(--brand) 14%, #fff); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; }
+.callout::before { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 1px; background: var(--ink); }
+.callout::after { content: ""; position: absolute; right: calc(100% + 44px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+/* 8.12 GLOW - soft colour light behind content: style="--c:#ff7a3d;--x:0%;--y:60%" */
+.glow { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--size, 42vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--brand)) 55%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; z-index: 0; }
+/* pastel sky gradient for SaaS heroes */
+.sky { background: radial-gradient(60% 55% at 15% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%), radial-gradient(60% 60% at 85% 10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), linear-gradient(var(--bg), var(--bg)); }
+/* float decoration (emoji circles, sparkles): style="--x:8%;--y:20%;--d:1.2s" */
+.float { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / 0.38); font-size: 1.4rem; animation: bob 5s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes bob { to { transform: translateY(-14px) rotate(6deg); } }
+
+/* ---------- 9. COMPONENT PATTERNS ---------- */
+/* floating pill nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
+.nav-links { display: none; gap: clamp(1rem, 2.5vw, 2.25rem); font-size: var(--fs-sm); font-weight: 500; }
+.nav-links a { opacity: 0.72; transition: opacity 0.2s; }
+.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+.nav.pill { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0.5rem 0.5rem 0.5rem 1.25rem; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
+/* numbered list where one row is active and the rest are dimmed */
+.steps > * { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: 0.42; transition: opacity 0.3s; }
+.steps > *:hover, .steps > .is-active { opacity: 1; }
+.steps .num { font-size: var(--fs-sm); font-weight: 600; opacity: 0.8; }
+/* accordion built on <details> so it works without JavaScript */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 400; transition: transform 0.3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 44rem; }
+.faq.boxed details { border: 1px solid var(--line); border-radius: var(--r-md); padding-inline: 1.25rem; background: var(--surface); margin-bottom: 0.75rem; }
+/* bento grid: 6 columns, children choose span */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.bento > * { grid-column: span 6; }
+/* horizontal snap carousel that peeks the next card */
+.rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
+/* heading followed by a long arrow line that fills the space */
+.arrow-line { flex: 1; min-width: 60px; height: 1px; background: currentColor; position: relative; }
+.arrow-line::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+/* logo row */
+.logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 32%, transparent); }
+.logos > *:hover { color: var(--ink); }
+
+/* ---------- 10. MOTION ---------- */
+/* Add class "js" to <html> with the script in css-toolkit.md. Without JS, content stays visible. */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- 11. ICONS (Tabler Icons webfont: <i class="ti ti-arrow-up-right"></i>) ---------- */
+.ti { font-size: 1.25em; line-height: 1; vertical-align: -0.15em; }
+.btn .ti, .link .ti, .chip .ti { font-size: 1.15em; }
+.icon-tile .ti { font-size: 1.5rem; color: var(--brand); }
+.icon-btn .ti { font-size: 1.25rem; }
+.link.no-arrow::after { display: none; }
+
+/* ---------- 12. FORMS ---------- */
+.field { display: grid; gap: 0.4rem; }
+.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: 600; }
+.field .hint { font-size: var(--fs-xs); color: var(--muted); }
+.field .error { font-size: var(--fs-xs); color: #c62828; display: none; }
+.input, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 0.8rem 1rem;
+  font: inherit; font-size: 1rem; /* 16px stops iOS zooming on focus */ color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.field input:focus, .field select:focus, .field textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #c62828; }
+.field.is-invalid .error { display: block; }
+/* input with a leading icon: <div class="input-icon"><i class="ti ti-mail"></i><input ...></div> */
+.input-icon { position: relative; }
+.input-icon > .ti { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.input-icon > input { padding-left: 2.9rem !important; }
+.input-icon > .peek { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.form { display: grid; gap: 1rem; }
+.form-row { display: grid; gap: 1rem; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
+.check input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
+.btn.block { width: 100%; }
+.btn[disabled], .btn.is-loading { opacity: 0.6; pointer-events: none; }
+.btn.is-loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+.or { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* inline email capture: <form class="subscribe"><input ...><button class="btn">Join</button></form> */
+.subscribe { display: flex; gap: 0.4rem; padding: 0.35rem; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-pill); max-width: 28rem; }
+.subscribe input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 0.9rem; font: inherit; font-size: 1rem; color: var(--ink); outline: none; }
+/* CUSTOM DROPDOWN - write a normal <select>; the script in components.md replaces it with
+   this themed menu and keeps the real select (hidden) for the form value. */
+.select { position: relative; }
+.select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 52px; padding: 0.8rem 1rem; text-align: left; font-size: 1rem; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+.select-btn .ti { color: var(--muted); transition: transform 0.3s var(--ease); }
+.select-btn.is-placeholder > span { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.select.is-open .select-btn, .select-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.select.is-open .select-btn .ti { transform: rotate(180deg); }
+.select-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow: auto; padding: 0.35rem; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s; }
+.select.is-open .select-menu { opacity: 1; visibility: visible; transform: none; }
+.select.drop-up .select-menu { top: auto; bottom: calc(100% + 6px); }
+.select-menu > li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0.6rem 0.8rem; border-radius: calc(var(--r-md) - 6px); font-size: 0.95rem; cursor: pointer; }
+.select-menu > li.is-active { background: var(--surface); }
+.select-menu > li[aria-selected="true"] { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font-weight: 600; }
+.select-menu > li[aria-selected="true"]::after { content: "\ea5e"; font-family: "tabler-icons"; font-weight: 400; }
+.field.is-invalid .select-btn { border-color: #c62828; }
+/* CHOICE CHIPS - for five options or fewer use these instead of a dropdown:
+   <div class="choices"><label><input type="radio" name="time" value="am" checked><span>Morning</span></label> ... */
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; inset: 0; }
+.choices span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: var(--fs-sm); font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.choices input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.choices input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
+/* date and time fields: themed, with a Tabler icon instead of the browser's glyph */
+.field input[type="date"], .field input[type="time"] { accent-color: var(--brand); }
+.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+/* segmented tabs (login / sign up, monthly / yearly) */
+.tabs { display: inline-flex; padding: 0.3rem; gap: 0.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
+.tabs > button { min-height: 40px; padding: 0.5rem 1.1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.tabs > button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+[data-tab-panel][hidden] { display: none; }
+
+/* ---------- 13. OVERLAYS + SMALL SITE PARTS ---------- */
+/* 13.1 MODAL - native <dialog class="modal">. Bottom sheet on phones, centred card on larger screens. */
+.modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0 0; padding: 0; border: 0; color: var(--ink); background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-lift); overflow: auto; overscroll-behavior: contain; }
+.modal::backdrop { background: rgb(10 12 11 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal[open] { animation: sheet-up 0.45s var(--ease); }
+.modal[open]::backdrop { animation: fade-in 0.3s ease; }
+.modal-body { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+.modal-body::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: -0.5rem auto 1rem; } /* sheet grabber */
+.modal-close { position: sticky; float: right; top: 0.75rem; margin: 0.75rem 0.75rem 0 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+.modal-close:hover { background: var(--ink); color: var(--bg); }
+.modal h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes pop-in { from { transform: translateY(16px) scale(0.97); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+html:has(dialog[open]) { overflow: hidden; }
+
+/* 13.2 MOBILE MENU - a full-height drawer, also a <dialog> */
+.nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.3rem; }
+.drawer { width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+.drawer::backdrop { background: rgb(10 12 11 / 0.5); }
+.drawer[open] { animation: drawer-in 0.45s var(--ease); }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+.drawer-body { display: flex; flex-direction: column; min-height: 100%; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.drawer-links { display: grid; margin-block: 1.5rem auto; }
+.drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.6rem; font-weight: var(--weight-display); letter-spacing: var(--track-tight); }
+
+/* 13.3 STICKY ACTION BAR - phones only; keeps the primary action under the thumb */
+.action-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; gap: 0.6rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.45s var(--ease); }
+.action-bar.is-shown { transform: none; }
+.action-bar .btn { flex: 1; }
+.action-bar .btn.icon-only { flex: 0 0 50px; padding: 0; }
+body:has(.action-bar) { padding-bottom: 76px; }
+
+/* 13.4 TOAST */
+.toast-zone { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: grid; gap: 0.5rem; width: min(100% - 2rem, 380px); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); box-shadow: var(--shadow-lift); animation: pop-in 0.4s var(--ease); }
+
+/* 13.5 COOKIE NOTICE */
+.cookie { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 420px; padding: 1.1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); font-size: var(--fs-sm); }
+.cookie[hidden] { display: none; }
+.cookie .row { margin-top: 0.9rem; --gap: 0.5rem; }
+.cookie .btn { min-height: 42px; padding: 0.6rem 1rem; flex: 1; }
+
+/* 13.6 BACK TO TOP + FLOATING CHAT / WHATSAPP */
+.to-top, .fab { position: fixed; right: 1rem; z-index: 35; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--shadow-soft); font-size: 1.3rem; }
+.to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); transform: translateY(10px); }
+.to-top.is-shown { opacity: 1; pointer-events: auto; transform: none; }
+.fab { bottom: calc(1rem + env(safe-area-inset-bottom)); background: var(--brand); color: var(--on-brand); }
+
+/* 13.7 OTHER SMALL PARTS */
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: 0.7rem 1rem; background: var(--ink); color: var(--bg); border-radius: var(--r-sm); }
+.skip-link:focus { top: 1rem; }
+.announce { display: flex; justify-content: center; align-items: center; gap: 0.6rem; padding: 0.6rem var(--gutter); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); text-align: center; }
+.badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
+.badge.solid { background: var(--brand); color: var(--on-brand); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs > * + *::before { content: "/"; margin-right: 0.4rem; opacity: 0.5; }
+.pager { display: flex; justify-content: center; gap: 0.4rem; }
+.pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
+.pager > [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dots { display: flex; gap: 0.4rem; }
+.dots > * { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.3s var(--ease); }
+.dots > .is-active { width: 26px; border-radius: 8px; background: currentColor; }
+.skeleton { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, color-mix(in srgb, var(--surface) 60%, #fff) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.empty { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.empty .ti { font-size: 2.5rem; }
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); }
+/* text that is clamped until "Read more" opens the full version in a modal */
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
+::selection { background: var(--brand); color: var(--on-brand); }
+.only-desktop { display: none !important; }
+/* slim themed scrollbars inside pop-ups, menus and rails instead of the chunky system ones */
+.modal, .drawer, .select-menu { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
+/* small visible marker for sample reviews, numbers and logos the owner must replace */
+.sample { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px dashed currentColor; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; vertical-align: middle; }
+/* let a block inside .wrap run to the right / left edge of the screen */
+.bleed-r { margin-right: calc(50% - 50vw); }
+.bleed-l { margin-left: calc(50% - 50vw); }
+section[id] { scroll-margin-top: 90px; }
+
+/* ---------- 14. RESPONSIVE - MOBILE FIRST ----------
+   Everything above is the phone layout (from 320px). The steps below only ADD
+   columns and size as the screen grows. Breakpoints: 480 large phone,
+   640 small tablet, 960 laptop, 1280 desktop, 1600 wide. */
+.fan-item:nth-child(-n + 2), .fan-item:nth-last-child(-n + 2) { display: none; }
+.hang > *:nth-child(n + 6) { display: none; }
+.rail > * { flex-basis: 82%; }
+.btn-row { display: grid; gap: 0.6rem; }             /* buttons stack and fill the width on phones */
+.btn-row > .btn { width: 100%; }
+
+@media (min-width: 480px) {
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .btn-row > .btn { width: auto; }
+  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento > .w2, .bento > .w3, .bento > .w4 { grid-column: span 3; }
+  .island { border-radius: var(--r-xl); }
+  .notch { --nr: var(--r-lg); }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .stats > .stat:nth-child(odd) { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: clamp(1rem, 2.5vw, 2.25rem); }
+  .stats > .stat:first-child { border-left: 0; padding-left: 0; }
+  .fan-item:nth-child(2), .fan-item:nth-last-child(2) { display: block; }
+  .hang > *:nth-child(n + 6) { display: block; }
+  .hang { --dk: 1; }                                  /* full drop lengths from tablet up; halved on phones */
+  .rail > * { flex-basis: clamp(280px, 42vw, 380px); }
+  /* modal becomes a centred card */
+  .modal { width: min(100% - 2rem, var(--modal-w, 480px)); margin: auto; border-radius: var(--r-lg); max-height: 88dvh; }
+  .modal.wide { --modal-w: 860px; }
+  .modal[open] { animation-name: pop-in; }
+  .modal-body { padding: 2rem; }
+  .modal-body::before { display: none; }
+  .toast-zone { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; }
+  .cookie { right: auto; left: 1.5rem; bottom: 1.5rem; }
+}
+@media (min-width: 960px) {
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+  .bento > .w2 { grid-column: span 2; }
+  .bento > .w3 { grid-column: span 3; }
+  .bento > .w4 { grid-column: span 4; }
+  .nav-links { display: flex; }
+  .nav-toggle { display: none; }
+  .fan-item:nth-child(1), .fan-item:nth-last-child(1) { display: block; }
+  .rail > * { flex-basis: clamp(280px, 30vw, 380px); }
+  .action-bar { display: none; }
+  body:has(.action-bar) { padding-bottom: 0; }
+  .to-top { bottom: 1.5rem; right: 1.5rem; }
+  .fab { right: 1.5rem; bottom: 1.5rem; }
+  .fab ~ .to-top, .to-top:has(~ .fab) { bottom: 5.5rem; }
+  .only-desktop { display: revert !important; }
+  .only-mobile { display: none !important; }
+}
+@media (min-width: 1600px) {
+  :root { --maxw: 1360px; }
+}
+/* touch devices: no hover lift, so nothing sticks after a tap */
+@media (hover: none) {
+  .btn:hover, .card.hover:hover { transform: none; box-shadow: none; }
+  .media.zoom:hover > img { transform: none; }
+}
+
+
+/* ==========================================================================
+   DIRECTION: MEGA TYPE (dark)   PALETTE: LIME SIGNAL
+   Everything below re-themes from this one block.
+   ========================================================================== */
+:root {
+  --bg: #090b08; --surface: #12150f; --ink: #f1f5ec; --muted: #8e9686; --line: #242a1f;
+  --brand: #a3e635; --on-brand: #090b08; --accent: #38bdf8; --on-accent: #090b08;
+  --font-display: "Archivo Black", "Archivo", system-ui, sans-serif;
+  --font-body: "Urbanist", system-ui, sans-serif;
+  /* Archivo Black ships one weight (400). Asking for 900 would fake-bold it. */
+  --weight-display: 400; --track-tight: -0.04em;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px;
+  --r-pill: 8px;            /* Mega Type avoids pills: chips, tabs and badges are squared off */
+  /* one distinct tone per hero frame */
+  --s1: var(--brand); --s2: var(--accent); --s3: var(--ink); --s4: color-mix(in srgb, var(--brand) 55%, var(--bg));
+  /* page tokens (dark theme helpers) */
+  --paper: #f1f5ec;         /* the one inverted band (results) */
+  --paper-ink: #0a0d08;
+  --paper-muted: #4a5243;
+  --paper-line: #c2cbb6;
+  --field: #171b12;         /* input, dropdown and chip fill */
+  --danger: #ff8a80;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   PAGE CSS (mobile first)
+   ========================================================================== */
+h2, .h2 { text-transform: uppercase; line-height: 1; }
+.h2 { font-size: clamp(2rem, 1.1rem + 3.6vw, 4.1rem); }
+.h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; }
+.hl { color: var(--brand); }
+.lead { max-width: 36rem; }
+.logo { font-weight: 400; display: inline-flex; align-items: center; gap: 0.5rem; text-transform: uppercase; letter-spacing: -0.02em; }
+.logo .ti { color: var(--brand); font-size: 1.6rem; }
+.btn { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; font-size: 0.8rem; min-height: 52px; }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.dark-btn, .island.brand .btn { background: var(--bg); color: var(--ink); }
+.island.brand .btn.ghost { background: transparent; color: var(--on-brand); border-color: currentColor; }
+.stars { color: var(--brand); letter-spacing: 0.15em; }
+.eyebrow { border-radius: var(--r-sm); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; font-weight: 700; }
+.eyebrow::before { border-radius: 1px; }
+.badge { text-transform: uppercase; letter-spacing: 0.08em; }
+section { position: relative; }
+
+/* ---- dark-theme form surfaces: base.css paints fields white, so re-skin them here ---- */
+.field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea, .input { background: var(--field); color: var(--ink); border-color: var(--line); }
+.field input:not([type="checkbox"]):not([type="radio"]):focus, .field select:focus, .field textarea:focus { border-color: var(--brand); }
+.field .error { color: var(--danger); }
+.field.is-invalid input, .field.is-invalid .select-btn { border-color: var(--danger); }
+.select-btn { background: var(--field); color: var(--ink); }
+.select-menu { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.select-menu > li.is-active { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.choices span { background: var(--field); border-color: var(--line); color: var(--ink); }
+.icon-tile { background: var(--field); border-color: var(--line); }
+.modal { background: var(--surface); border: 1px solid var(--line); }
+.modal-close { background: var(--bg); }
+.tabs > button[aria-selected="true"] { background: var(--brand); color: var(--on-brand); }
+.empty .ti { color: var(--brand); }
+.drawer-links a { text-transform: uppercase; font-size: 1.5rem; }
+
+/* ---- 1. NAV ---- */
+.site-header { position: sticky; top: 0; z-index: 30; transition: background 0.3s, box-shadow 0.3s; }
+[data-nav].is-stuck { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.site-header .nav { padding-block: 0.85rem; }
+.nav-right { display: flex; align-items: center; gap: 0.9rem; }
+.nav-tel { display: none; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
+.nav-tel .ti { color: var(--brand); }
+.nav-cta { display: none; min-height: 46px; }
+.nav-toggle { border-radius: var(--r-sm); border-color: var(--line); }
+.nav-links a:nth-child(n + 5) { display: none; }
+@media (min-width: 640px) { .nav-cta { display: inline-flex; } }
+@media (min-width: 1100px) { .nav-links a:nth-child(n + 5) { display: inline; } }
+@media (min-width: 1180px) { .nav-tel { display: inline-flex; } }
+
+/* ---- 2. HERO (H6 mega word) ---- */
+.hero { overflow: hidden; padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.hero .glow { --size: 62vw; opacity: 0.5; }
+.hero-body { position: relative; z-index: 1; display: grid; gap: 1.75rem; padding-top: 0.5rem; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "word" "copy" "photos" "stats"; }
+.hero-word { grid-area: word; min-width: 0; }
+.hero-copy { grid-area: copy; min-width: 0; }
+.hero-photos { grid-area: photos; }
+.hero-stats { grid-area: stats; }
+/* the mega word: JS (data-fit) scales it to the exact column width; the CSS size is the no-JS fallback */
+.hero .mega { --fs-mega: min(24vw, 21rem); display: inline-block; white-space: nowrap; text-transform: uppercase; color: var(--ink); }
+.hero .mega-tag { transform: rotate(-3deg); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6); font-weight: 700; white-space: nowrap; left: 7%; top: 44%; }
+.hero-copy .lead { max-width: 30rem; color: var(--muted); }
+.hero-proof { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.25rem; font-size: var(--fs-sm); color: var(--muted); flex-wrap: wrap; }
+.hero-proof b { color: var(--ink); }
+.avatars > * { background: var(--field); border-color: var(--bg); color: var(--ink); }
+
+.hero-photos { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: end; }
+.shape { margin: 0; }
+.f-arch { aspect-ratio: 4 / 5.4; border-radius: 999px 999px var(--r-md) var(--r-md); }
+.f-circle { aspect-ratio: 1; border-radius: 50%; }
+.f-leaf { aspect-ratio: 4 / 5; border-radius: 100% 0 100% 0; }
+.f-cut { aspect-ratio: 4 / 5.2; border-radius: 0; clip-path: polygon(0 0, 66% 0, 100% 22%, 100% 100%, 34% 100%, 0 78%); }
+.shape-tag { position: absolute; z-index: 2; padding: 0.3rem 0.65rem; border-radius: var(--r-sm); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; background: var(--tag-bg, var(--brand)); color: var(--tag-ink, var(--on-brand)); }
+
+.hero-stats.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: end; }
+.hero-stats.stats > .stat:nth-child(n) { border-left: 1px solid color-mix(in srgb, var(--ink) 24%, transparent); padding-inline: clamp(0.6rem, 2vw, 2rem); }
+.hero-stats.stats > .stat:first-child { border-left: 0; padding-left: 0; }
+.hero-stats .stat b { font-size: clamp(1.6rem, 0.9rem + 3vw, 3.6rem); font-weight: 400; }
+.hero-stats .stat span { font-size: 0.78rem; line-height: 1.35; }
+@media (min-width: 640px) {
+  .hero-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (min-width: 960px) {
+  .hero-body { gap: 2.25rem 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); grid-template-areas: "word word" "photos photos" "stats copy"; align-items: end; }
+  .hero-photos { margin-top: clamp(-4.5rem, -5vw, -1rem); }
+  .hero-copy, .hero-stats { padding-top: 2rem; border-top: 1px solid var(--line); }
+  .hero-stats.stats { align-self: stretch; }
+}
+
+/* ---- 3. MARQUEE (the page's one ambient animation) ---- */
+.ticker { background: var(--brand); color: var(--on-brand); overflow: hidden; padding-block: clamp(0.9rem, 2.4vw, 1.6rem); }
+.ticker .marquee { -webkit-mask-image: none; mask-image: none; }
+.ticker .marquee-track { --gap: clamp(1.25rem, 3vw, 2.75rem); --speed: 38s; font-family: var(--font-display); font-size: clamp(1.7rem, 1rem + 3.4vw, 3.9rem); text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
+.ticker .ti { font-size: 0.7em; }
+
+/* ---- 4. PROGRAMMES ---- */
+#programmes { background: var(--bg); }
+.prog-grid { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); }
+.prog-media { order: -1; position: relative; }
+.prog-media .media { aspect-ratio: 4 / 3; border-radius: var(--r-lg); }
+.prog-media .shape-tag { left: 1rem; bottom: 1rem; }
+.prog.steps > * , .steps.prog-list > * { opacity: 0.5; gap: 0.35rem; }
+.prog-list > .prog { padding: 1.25rem 0; }
+.prog-list > .prog:first-child { border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.prog-list > .prog:hover, .prog-list > .prog.is-active { opacity: 1; }
+.prog-head { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; text-align: left; width: 100%; min-height: 44px; }
+.prog-head .num { color: var(--brand); font-family: var(--font-display); font-size: 0.95rem; }
+.prog-head .h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem); }
+.prog > p, .prog > .link { margin-left: 2.5rem; }
+.prog > .link { color: var(--brand); width: fit-content; min-height: 44px; }
+@media (min-width: 960px) {
+  .prog-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 5rem; align-items: start; }
+  .prog-media { order: 0; position: sticky; top: 6.5rem; }
+  .prog-media .media { aspect-ratio: 4 / 5; }
+}
+
+/* ---- 5. TIMETABLE ---- */
+#timetable { background: var(--surface); }
+.tt-grid { display: grid; gap: 2rem; }
+.tt-side p { margin-top: 1rem; }
+.tt-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-bottom: 1.25rem; }
+.tt-tabs::-webkit-scrollbar { display: none; }
+.tt-tabs > button { flex: none; }
+.tt-list { display: grid; gap: 0.75rem; }
+.tt-row { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 1.1rem; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); }
+.tt-time { font-family: var(--font-display); color: var(--brand); font-size: 1.05rem; grid-column: 1 / -1; }
+.tt-name b { display: block; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.15; }
+.tt-name span { color: var(--muted); font-size: var(--fs-sm); }
+.tt-coach { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: var(--fs-sm); grid-column: 1 / -1; }
+.tt-btn { grid-column: 1 / -1; margin-top: 0.75rem; width: 100%; }
+@media (min-width: 960px) {
+  .tt-grid { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); gap: 4.5rem; align-items: start; }
+  .tt-side { position: sticky; top: 6.5rem; }
+  .tt-list { gap: 0; }
+  .tt-row { grid-template-columns: 6.5rem minmax(0, 1fr) 10rem auto; align-items: center; gap: 1rem; padding: 1.2rem 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .tt-row:first-child { border-top: 1px solid var(--line); }
+  .tt-time, .tt-coach { grid-column: auto; }
+  .tt-btn { grid-column: auto; margin-top: 0; width: auto; min-height: 46px; padding-inline: 1rem; }
+}
+
+/* ---- 6. COACHES ---- */
+#coaches { background: var(--bg); }
+.head-arrow { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.head-arrow .arrow-line { display: none; color: var(--brand); }
+.head-arrow p { max-width: 24rem; }
+@media (min-width: 960px) { .head-arrow { display: flex; align-items: center; gap: 2rem; } .head-arrow .arrow-line { display: block; } }
+.coach { display: grid; gap: 0.75rem; align-content: start; }
+.coach .media { aspect-ratio: 3 / 4; }
+.coach .caption .h3 { font-size: 1.35rem; color: #fff; }
+.coach .caption span { font-size: var(--fs-sm); opacity: 0.8; }
+.coach .link { color: var(--brand); min-height: 44px; width: fit-content; }
+@media (min-width: 960px) {
+  .coach-row.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin-right: 0; padding-right: 0; gap: 1.5rem; }
+  .coach:nth-child(2n) { margin-top: 3.5rem; }
+}
+
+/* ---- 7. RESULTS AND NUMBERS (the one inverted band) ---- */
+.band-light { --ink: var(--paper-ink); --muted: var(--paper-muted); --line: var(--paper-line); --surface: #e3eadb; background: var(--paper); color: var(--paper-ink); }
+.band-light .label[data-prefix]::before { color: var(--paper-ink); }
+.res-stats { margin-top: clamp(2rem, 5vw, 4rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 2px solid var(--paper-ink); }
+.res-stats .stat b { font-size: clamp(2.75rem, 1.6rem + 5vw, 6.5rem); font-weight: 400; }
+.res-stats .stat span { color: var(--paper-muted); }
+.milestones { display: grid; gap: 1rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+.mile { background: var(--surface); border: 1px solid var(--paper-line); border-radius: var(--r-md); padding: 1.35rem; display: grid; gap: 0.6rem; }
+.mile .row { justify-content: space-between; }
+.mile b.big { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; }
+.bar { height: 10px; background: var(--paper-line); border-radius: 2px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: var(--w, 50%); background: var(--paper-ink); }
+@media (min-width: 760px) { .milestones { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- 8. MEMBERSHIP PLANS ---- */
+#plans { background: var(--bg); }
+.plans-head { max-width: 40rem; margin-inline: auto; }
+.plans-head .tabs { margin-top: 1.5rem; }
+.plans-grid { display: grid; gap: 1.25rem; margin-top: clamp(2rem, 5vw, 3.5rem); align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--r-lg); background: linear-gradient(180deg, var(--surface), var(--bg)); }
+.plan.is-hot { order: -1; background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.plan.is-hot .muted { color: color-mix(in srgb, var(--on-brand) 70%, transparent); }
+.plan.is-hot .btn { background: var(--bg); color: var(--ink); }
+.plan.is-hot .link { color: var(--on-brand); }
+.plan.is-hot hr { background: color-mix(in srgb, var(--on-brand) 25%, transparent); }
+.plan-flag { position: absolute; top: -0.8rem; left: 1.5rem; padding: 0.3rem 0.7rem; border-radius: var(--r-sm); background: var(--bg); color: var(--brand); border: 1px solid var(--brand); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.plan h3 { font-size: 1.4rem; }
+.price { font-family: var(--font-display); font-size: clamp(2.6rem, 2rem + 2.2vw, 3.6rem); line-height: 1; letter-spacing: -0.04em; }
+.price small { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0; opacity: 0.7; }
+.plan ul { display: grid; gap: 0.65rem; font-size: var(--fs-sm); }
+.plan li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.plan li .ti { color: var(--brand); margin-top: 0.1rem; flex: none; }
+.plan.is-hot li .ti { color: var(--on-brand); }
+.plan .btn { margin-top: auto; }
+.plan .link { min-height: 44px; }
+@media (min-width: 960px) {
+  .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan.is-hot { order: 0; transform: translateY(-16px); box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--brand) 60%, transparent); }
+}
+
+/* ---- 9. GALLERY ---- */
+#gallery { background: var(--surface); }
+.gal-head { display: grid; gap: 1rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(130px, 38vw, 200px); gap: 0.6rem; }
+.gal a { position: relative; display: block; overflow: hidden; border-radius: var(--r-md); background: var(--field); }
+.gal a img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.gal a:hover img { transform: scale(1.05); }
+.gal .g1 { grid-column: span 2; grid-row: span 2; }
+.gal .g2 { grid-row: span 2; }
+.gal .g5, .gal .g6 { grid-column: span 2; }
+.gal .shape-tag { left: 0.75rem; bottom: 0.75rem; }
+@media (min-width: 960px) {
+  .gal { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 17vw, 250px); gap: 1rem; }
+  .gal .g1 { grid-column: span 2; grid-row: span 2; }
+  .gal .g2 { grid-column: auto; grid-row: span 2; }
+  .gal .g5, .gal .g6 { grid-column: span 2; }
+}
+#photo .modal-body img { width: 100%; border-radius: var(--r-md); }
+
+/* ---- 10. REVIEWS ---- */
+#reviews { background: var(--bg); }
+.rev-grid { display: grid; gap: 2rem; }
+.quote-mark { font-family: var(--font-display); font-size: 8rem; line-height: 0.7; color: color-mix(in srgb, var(--ink) 12%, transparent); height: 4.5rem; }
+.rev-score { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.5rem; }
+.rev-score b { font-family: var(--font-display); font-weight: 400; font-size: 3.2rem; line-height: 1; }
+.rev-ctrl { display: flex; gap: 0.6rem; margin-top: 1.75rem; }
+.rev-card { display: flex; flex-direction: column; gap: 1.25rem; justify-content: space-between; min-height: 16rem; background: var(--surface); }
+.rev-card p { font-size: 1.05rem; line-height: 1.5; }
+.rev-who { display: flex; align-items: center; gap: 0.75rem; font-size: var(--fs-sm); }
+.rev-who b { display: block; }
+.rev-who span.m { color: var(--muted); }
+.avatar { filter: grayscale(1) contrast(1.08); }
+@media (min-width: 960px) { .rev-grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr); gap: 4rem; align-items: center; } }
+
+/* ---- 11. FAQ ---- */
+#faq { background: var(--surface); }
+.faq-head { max-width: 38rem; margin-inline: auto; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.faq.boxed details { background: var(--bg); border-color: var(--line); }
+.faq summary { text-transform: none; font-size: 1.02rem; min-height: 56px; }
+.faq summary::after { border-color: var(--line); }
+.faq.boxed { align-self: start; }
+
+/* ---- 12. FREE-TRIAL CTA ---- */
+#trial { background: var(--bg); }
+.cta { overflow: hidden; display: grid; gap: 2rem; }
+.cta h2 { font-size: clamp(2.4rem, 1.2rem + 5.2vw, 5.6rem); line-height: 0.96; }
+.cta .lead { color: color-mix(in srgb, var(--on-brand) 72%, transparent); }
+.cta-info { display: grid; gap: 1rem; margin-top: 0.5rem; }
+.cta-info li { display: flex; gap: 0.8rem; align-items: center; font-size: var(--fs-sm); font-weight: 600; }
+.cta .icon-tile { flex: none; width: 44px; height: 44px; background: var(--bg); border-color: var(--bg); }
+.cta .link { color: var(--on-brand); }
+@media (min-width: 960px) { .cta { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: 4rem; } }
+
+/* ---- 13. FOOTER ---- */
+.site-footer { position: relative; background: var(--surface); border-top: 1px solid var(--line); padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(7rem, 17vw, 15rem); }
+.site-footer .ghost-word { font-weight: 400; font-size: 13.4vw; color: color-mix(in srgb, var(--ink) 10%, transparent); bottom: -0.1em; }
+.foot-grid { display: grid; gap: 2.25rem; }
+.foot-grid h3 { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1rem; font-family: var(--font-body); font-weight: 700; }
+.foot-grid ul { display: grid; gap: 0.5rem; font-size: var(--fs-sm); }
+.foot-grid a:hover { color: var(--brand); }
+.foot-grid li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.foot-grid li .ti { color: var(--brand); margin-top: 0.15rem; }
+.social { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 1.2rem; transition: background 0.2s, color 0.2s; }
+.social a:hover { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
+.foot-bottom nav { display: flex; gap: 1.25rem; }
+@media (min-width: 640px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 3rem; } }
+
+/* ---- shared read-more modal layout ---- */
+.more-grid { display: grid; gap: 1.25rem; }
+.more-grid .media { aspect-ratio: 4 / 3; border-radius: var(--r-md); }
+.more-list { display: grid; gap: 0.55rem; font-size: var(--fs-sm); }
+.more-list li { display: flex; gap: 0.6rem; }
+.more-list .ti { color: var(--brand); margin-top: 0.1rem; flex: none; }
+@media (min-width: 640px) { .more-grid.has-img { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; } .more-grid .media { aspect-ratio: 3 / 4; } }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== SECTION: nav ===== -->
+  <header class="site-header" id="nav" data-nav>
+    <div class="wrap nav">
+      <a class="logo" href="#hero" aria-label="IRONHOUSE home"><i class="ti ti-barbell" aria-hidden="true"></i> IRONHOUSE</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#programmes">Programmes</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#plans">Membership</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-tel" href="tel:+912255550142"><i class="ti ti-phone" aria-hidden="true"></i> +91 22 5555 0142</a>
+        <a class="btn square nav-cta" href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <button class="nav-toggle" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ===== SECTION: hero (H6 mega word) ===== -->
+  <section class="hero" id="hero" data-hero aria-labelledby="hero-title">
+    <span class="glow" style="--c:var(--brand);--x:0%;--y:80%" aria-hidden="true"></span>
+    <span class="glow" style="--c:var(--accent);--x:100%;--y:92%" aria-hidden="true"></span>
+    <div class="wrap hero-body">
+      <div class="hero-word"><h1 class="mega mega-wrap" id="hero-title" data-fit>Train<span class="mega-tag">Ironhouse &middot; Lower Parel, Mumbai</span></h1></div>
+
+      <div class="hero-copy" data-reveal>
+        <p class="lead">A coached strength and conditioning club in Lower Parel. Real racks, small classes, honest programming and no contracts.</p>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn square " href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="btn square ghost" href="#plans">View membership</a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatars" aria-hidden="true"><span>AN</span><span>RK</span><span>FS</span><span>KP</span></div>
+          <span><b>4.9</b> from 600+ Google reviews <span class="sample">Sample</span></span>
+        </div>
+      </div>
+
+      <div class="hero-photos">
+        <figure class="media shape f-arch tone-mono zoom"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&amp;fit=crop&amp;w=600&amp;h=810&amp;q=75" alt="Trainer guiding a client through a floor exercise" width="600" height="810" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-h1/600/810'"><span class="shape-tag" style="left:.75rem;bottom:.9rem;--tag-bg:var(--s1)">Coached</span></figure>
+        <figure class="media shape f-circle tone-mono zoom"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=75" alt="Athlete lifting a barbell" width="600" height="600" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-h2/600/600'"><span class="shape-tag" style="left:50%;bottom:13%;transform:translateX(-50%);--tag-bg:var(--s3);--tag-ink:var(--bg)">Strength</span></figure>
+        <figure class="media shape f-leaf tone-mono zoom"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=75" alt="Gym floor with rows of equipment" width="600" height="750" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-h3/600/750'"><span class="shape-tag" style="left:.75rem;bottom:.9rem;--tag-bg:var(--s2);--tag-ink:var(--on-accent)">The floor</span></figure>
+        <figure class="media shape f-cut tone-mono zoom"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=600&amp;h=780&amp;q=75" alt="Close-up of weight plates" width="600" height="780" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-h4/600/780'"><span class="shape-tag" style="left:.75rem;top:.9rem;--tag-bg:var(--s4);--tag-ink:var(--ink)">Free weights</span></figure>
+      </div>
+
+      <div class="stats hero-stats">
+        <div class="stat"><b>2,400+</b><span>Active members <span class="sample">Sample</span></span></div>
+        <div class="stat"><b>38</b><span>Coached classes every week</span></div>
+        <div class="stat"><b>18h</b><span>Open daily, 5am to 11pm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: marquee ===== -->
+  <section class="ticker" id="marquee" aria-label="What we train">
+    <div class="marquee plain"><div class="marquee-track"><span>Strength</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Conditioning</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Mobility</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Boxing</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Spin</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Recovery</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Coached floors</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>No contracts</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span>Open 5am to 11pm</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Strength</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Conditioning</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Mobility</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Boxing</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Spin</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Recovery</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Coached floors</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">No contracts</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span><span aria-hidden="true">Open 5am to 11pm</span><span aria-hidden="true"><i class="ti ti-bolt" aria-hidden="true"></i></span></div></div>
+  </section>
+
+  <!-- ===== SECTION: programmes ===== -->
+  <section class="section-lg" id="programmes" aria-labelledby="programmes-title">
+    <div class="wrap">
+      <div class="split" data-reveal>
+        <div class="stack" style="--gap:1rem"><span class="label" data-prefix="/">Programmes</span><h2 class="h2" id="programmes-title">Four ways to get <span class="hl">stronger</span></h2></div>
+        <p class="lead">Pick a programme, or mix them. Every class is coached, capped and scaled to your level.</p>
+      </div>
+      <div class="prog-grid">
+        <div class="steps prog-list" data-prog="#prog-img">
+          
+          <div class="prog is-active">
+            <button class="prog-head" type="button" aria-pressed="true" data-img="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=75" data-alt="Athlete lifting a loaded barbell" data-pin="Strength Floor"><span class="num">01</span><span class="h3">Strength Floor</span></button>
+            <p class="muted small">Racks, platforms and 2,000 kg of plates under a coach who actually watches your bar path.</p>
+            <a class="link" href="#programmes" data-more="#more-strength" data-modal-open="#more">Read more</a>
+          </div>
+          <div class="prog">
+            <button class="prog-head" type="button" aria-pressed="false" data-img="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=75" data-alt="Woman doing a floor exercise in a studio" data-pin="Conditioning"><span class="num">02</span><span class="h3">Conditioning HIIT</span></button>
+            <p class="muted small">45-minute intervals on sleds, rowers and bikes. Capped at 14 people so nobody waits for kit.</p>
+            <a class="link" href="#programmes" data-more="#more-conditioning" data-modal-open="#more">Read more</a>
+          </div>
+          <div class="prog">
+            <button class="prog-head" type="button" aria-pressed="false" data-img="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=75" data-alt="Yoga pose silhouetted at sunset" data-pin="Yoga &amp; Mobility"><span class="num">03</span><span class="h3">Yoga &amp; Mobility</span></button>
+            <p class="muted small">Flow, breath and hips-and-shoulders resets so the heavy weeks do not break you.</p>
+            <a class="link" href="#programmes" data-more="#more-yoga" data-modal-open="#more">Read more</a>
+          </div>
+          <div class="prog">
+            <button class="prog-head" type="button" aria-pressed="false" data-img="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=75" data-alt="Sports massage treatment" data-pin="Recovery Lounge"><span class="num">04</span><span class="h3">Recovery Lounge</span></button>
+            <p class="muted small">Sports massage, a stretch bay and cold plunge for the days after your hardest sessions.</p>
+            <a class="link" href="#programmes" data-more="#more-recovery" data-modal-open="#more">Read more</a>
+          </div>
+        </div>
+        <div class="prog-media" data-reveal>
+          <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=75" alt="Athlete lifting a loaded barbell" width="900" height="1125" loading="lazy" id="prog-img" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-prog/900/1125'"><span class="shape-tag" id="prog-pin">Strength Floor</span></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: timetable ===== -->
+  <section class="section-lg" id="timetable" aria-labelledby="timetable-title">
+    <div class="wrap tt-grid" data-tabs-root>
+      <div class="tt-side" data-reveal>
+        <span class="label" data-prefix="/">Timetable</span>
+        <h2 class="h2" id="timetable-title" style="margin-top:1rem">Find your <span class="hl">slot</span></h2>
+        <p class="lead">Early, lunchtime and after-work classes, Monday to Sunday. Book a free trial on any row. <span class="sample">Sample</span></p>
+        <p class="small muted" style="margin-top:1rem"><i class="ti ti-clock" aria-hidden="true"></i> Floor open Mon to Sat 5am to 11pm, Sun 6am to 9pm.</p>
+      </div>
+      <div>
+        <div class="tabs tt-tabs" role="tablist" data-tabs aria-label="Day of the week">
+          <button role="tab" aria-selected="true" data-tab-target="mon">Mon</button>
+          <button role="tab" aria-selected="false" data-tab-target="tue">Tue</button>
+          <button role="tab" aria-selected="false" data-tab-target="wed">Wed</button>
+          <button role="tab" aria-selected="false" data-tab-target="thu">Thu</button>
+          <button role="tab" aria-selected="false" data-tab-target="fri">Fri</button>
+          <button role="tab" aria-selected="false" data-tab-target="wkd">Weekend</button>
+        </div>
+        
+        <ul class="tt-list" data-tab-panel="mon">
+          <li class="tt-row"><time class="tt-time">06:00</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">07:30</time>
+            <div class="tt-name"><b>Yoga &amp; Mobility</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">18:30</time>
+            <div class="tt-name"><b>Conditioning HIIT</b><span>45 min &middot; Intermediate</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Dev Malhotra</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">20:00</time>
+            <div class="tt-name"><b>Boxing Fundamentals</b><span>60 min &middot; Beginner</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Boxing Fundamentals">Book a free trial</a></li>
+        </ul>
+        <ul class="tt-list" data-tab-panel="tue" hidden>
+          <li class="tt-row"><time class="tt-time">06:00</time>
+            <div class="tt-name"><b>Conditioning HIIT</b><span>45 min &middot; Intermediate</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Dev Malhotra</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">09:00</time>
+            <div class="tt-name"><b>Recovery Session</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Recovery Session">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">18:00</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">19:30</time>
+            <div class="tt-name"><b>Spin Ride</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Spin Ride">Book a free trial</a></li>
+        </ul>
+        <ul class="tt-list" data-tab-panel="wed" hidden>
+          <li class="tt-row"><time class="tt-time">06:30</time>
+            <div class="tt-name"><b>Boxing Fundamentals</b><span>60 min &middot; Beginner</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Boxing Fundamentals">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">07:30</time>
+            <div class="tt-name"><b>Yoga &amp; Mobility</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">18:30</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">20:00</time>
+            <div class="tt-name"><b>Conditioning HIIT</b><span>45 min &middot; Intermediate</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Dev Malhotra</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial</a></li>
+        </ul>
+        <ul class="tt-list" data-tab-panel="thu" hidden>
+          <li class="tt-row"><time class="tt-time">06:00</time>
+            <div class="tt-name"><b>Spin Ride</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Spin Ride">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">07:30</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">18:30</time>
+            <div class="tt-name"><b>Yoga &amp; Mobility</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">20:00</time>
+            <div class="tt-name"><b>Recovery Session</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Recovery Session">Book a free trial</a></li>
+        </ul>
+        <ul class="tt-list" data-tab-panel="fri" hidden>
+          <li class="tt-row"><time class="tt-time">06:00</time>
+            <div class="tt-name"><b>Conditioning HIIT</b><span>45 min &middot; Intermediate</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Dev Malhotra</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">07:30</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">18:00</time>
+            <div class="tt-name"><b>Boxing Fundamentals</b><span>60 min &middot; Beginner</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Boxing Fundamentals">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">19:30</time>
+            <div class="tt-name"><b>Spin Ride</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Zoya Khan</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Spin Ride">Book a free trial</a></li>
+        </ul>
+        <ul class="tt-list" data-tab-panel="wkd" hidden>
+          <li class="tt-row"><time class="tt-time">Sat 08:00</time>
+            <div class="tt-name"><b>Strength Floor</b><span>60 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Arjun Rao</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">Sat 09:30</time>
+            <div class="tt-name"><b>Conditioning HIIT</b><span>45 min &middot; Intermediate</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Dev Malhotra</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">Sun 08:30</time>
+            <div class="tt-name"><b>Yoga &amp; Mobility</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial</a></li>
+          <li class="tt-row"><time class="tt-time">Sun 10:00</time>
+            <div class="tt-name"><b>Recovery Session</b><span>45 min &middot; All levels</span></div>
+            <span class="tt-coach"><i class="ti ti-user" aria-hidden="true"></i> Meera Shah</span>
+            <a class="btn square ghost tt-btn" href="#trial" data-modal-open="#book" data-class="Recovery Session">Book a free trial</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: coaches ===== -->
+  <section class="section-lg" id="coaches" aria-labelledby="coaches-title">
+    <div class="wrap">
+      <div class="head-arrow" data-reveal>
+        <h2 class="h2" id="coaches-title">Meet your <span class="hl">coaches</span></h2>
+        <span class="arrow-line" aria-hidden="true"></span>
+        <p class="muted">Four coaches, one standard: you leave every session knowing what to do next. <span class="sample">Sample</span></p>
+      </div>
+      <div class="rail coach-row" id="coach-rail">
+        
+        <article class="coach" data-reveal style="--i:0">
+          <figure class="media ratio-tall tone-mono scrim zoom"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=700&amp;h=1027&amp;q=75&amp;crop=faces" alt="Arjun Rao, Head of strength" width="700" height="1027" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-co0/700/1027'">
+            <figcaption class="caption"><b class="h3">Arjun Rao</b><span>Head of strength</span></figcaption></figure>
+          <p class="muted small clamp">Eleven years coaching barbell sport and a former state-level powerlifter. Runs the early strength floor.</p>
+          <a class="link" href="#coaches" data-more="#more-arjun" data-modal-open="#more">Read more</a>
+        </article>
+        <article class="coach" data-reveal style="--i:1">
+          <figure class="media ratio-tall tone-mono scrim zoom"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=700&amp;h=1027&amp;q=75&amp;crop=faces" alt="Meera Shah, Mobility and yoga lead" width="700" height="1027" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-co1/700/1027'">
+            <figcaption class="caption"><b class="h3">Meera Shah</b><span>Mobility and yoga lead</span></figcaption></figure>
+          <p class="muted small clamp">Moves lifters out of stiff hips and tight shoulders. Leads yoga, mobility and the Recovery Lounge.</p>
+          <a class="link" href="#coaches" data-more="#more-meera" data-modal-open="#more">Read more</a>
+        </article>
+        <article class="coach" data-reveal style="--i:2">
+          <figure class="media ratio-tall tone-mono scrim zoom"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=700&amp;h=1027&amp;q=75&amp;crop=faces" alt="Dev Malhotra, Conditioning coach" width="700" height="1027" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-co2/700/1027'">
+            <figcaption class="caption"><b class="h3">Dev Malhotra</b><span>Conditioning coach</span></figcaption></figure>
+          <p class="muted small clamp">Designs the HIIT and ride blocks. Loud on the floor, careful with scaling for every level.</p>
+          <a class="link" href="#coaches" data-more="#more-dev" data-modal-open="#more">Read more</a>
+        </article>
+        <article class="coach" data-reveal style="--i:3">
+          <figure class="media ratio-tall tone-mono scrim zoom"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=700&amp;h=1027&amp;q=75&amp;crop=faces" alt="Zoya Khan, Boxing and personal training" width="700" height="1027" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-co3/700/1027'">
+            <figcaption class="caption"><b class="h3">Zoya Khan</b><span>Boxing and personal training</span></figcaption></figure>
+          <p class="muted small clamp">Teaches boxing from the first jab, and takes on one-to-one clients who want a plan built around them.</p>
+          <a class="link" href="#coaches" data-more="#more-zoya" data-modal-open="#more">Read more</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: results and numbers ===== -->
+  <section class="section-lg band-light" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="split" data-reveal>
+        <div class="stack" style="--gap:1rem"><span class="label" data-prefix="/">Results &amp; numbers</span><h2 class="h2" id="results-title">Stronger, season after season</h2></div>
+        <p class="lead">We track what matters: who turns up, how many stay, and how far members move. <span class="sample">Sample</span></p>
+      </div>
+      <div class="stats res-stats">
+        <div class="stat"><b data-count="2400" data-suffix="+">2,400+</b><span>Active members</span></div>
+        <div class="stat"><b data-count="86" data-suffix="%">86%</b><span>Still training with us after a year</span></div>
+        <div class="stat"><b data-count="14">14</b><span>People at most in any class</span></div>
+        <div class="stat"><b data-count="4.9">4.9</b><span>Average Google rating</span></div>
+      </div>
+      <div class="milestones">
+        <div class="mile" data-reveal><div class="row"><span class="label">Back squat</span><span class="sample">Sample</span></div><b class="big">+35 kg</b><div class="bar"><i style="--w:70%"></i></div><p class="small muted">A member who started from the empty bar, 16 weeks of Strength Floor.</p></div>
+        <div class="mile" data-reveal style="--i:1"><div class="row"><span class="label">5 km row</span><span class="sample">Sample</span></div><b class="big">-2:10</b><div class="bar"><i style="--w:55%"></i></div><p class="small muted">Conditioning twice a week for 12 weeks. Results vary by person.</p></div>
+        <div class="mile" data-reveal style="--i:2"><div class="row"><span class="label">First pull-up</span><span class="sample">Sample</span></div><b class="big">Week 9</b><div class="bar"><i style="--w:85%"></i></div><p class="small muted">Coached progressions and mobility work. Results vary by person.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: membership plans ===== -->
+  <section class="section-lg" id="plans" aria-labelledby="plans-title">
+    <div class="wrap" data-tabs-root>
+      <div class="plans-head center" data-reveal>
+        <span class="eyebrow">Membership</span>
+        <h2 class="h2" id="plans-title" style="margin-top:1rem">One price. <span class="hl">No contract.</span></h2>
+        <p class="lead" style="margin-top:1rem">Month to month, or save when you pay for a quarter. Sample prices in rupees. <span class="sample">Sample</span></p>
+        <div class="tabs" role="tablist" data-tabs aria-label="Billing period">
+          <button role="tab" aria-selected="true" data-tab-target="monthly">Monthly</button>
+          <button role="tab" aria-selected="false" data-tab-target="quarterly">Every 3 months</button>
+        </div>
+      </div>
+      <div class="plans-grid">
+        <article class="plan" data-reveal>
+          
+          <h3 class="h3">Lite</h3>
+          <p class="muted small">Off-peak floor access for steady routines.</p>
+          <div class="price"><span data-tab-panel="monthly">&#8377;2,499</span><span data-tab-panel="quarterly" hidden>&#8377;2,099</span> <small>/month</small></div>
+          <hr class="divider">
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Gym floor, 10am to 5pm on weekdays</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Free-weight and machine zones</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Locker and towel service</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>One coached class a week</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Floor induction on day one</span></li></ul>
+          <a class="link no-arrow" href="#plans" data-more="#more-plan-lite" data-modal-open="#more">Plan details <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn square " href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="plan is-hot" data-reveal>
+          <span class="plan-flag">Most popular</span>
+          <h3 class="h3">Iron</h3>
+          <p class="muted small">Everything on the floor, at any hour, with coaching.</p>
+          <div class="price"><span data-tab-panel="monthly">&#8377;3,999</span><span data-tab-panel="quarterly" hidden>&#8377;3,399</span> <small>/month</small></div>
+          <hr class="divider">
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited floor access, 5am to 11pm</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited coached classes</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Beginner barbell course included</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Recovery Lounge twice a week</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>One guest pass every month</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Freeze for up to 30 days</span></li></ul>
+          <a class="link no-arrow" href="#plans" data-more="#more-plan-iron" data-modal-open="#more">Plan details <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn square " href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="plan" data-reveal>
+          
+          <h3 class="h3">Elite</h3>
+          <p class="muted small">Personal coaching and full recovery access.</p>
+          <div class="price"><span data-tab-panel="monthly">&#8377;6,499</span><span data-tab-panel="quarterly" hidden>&#8377;5,499</span> <small>/month</small></div>
+          <hr class="divider">
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>Everything in Iron</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Four personal training sessions a month</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Monthly progress check-ins</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited Recovery Lounge</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Priority class booking</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Named locker</span></li></ul>
+          <a class="link no-arrow" href="#plans" data-more="#more-plan-elite" data-modal-open="#more">Plan details <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn square " href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: gallery ===== -->
+  <section class="section-lg" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="gal-head" data-reveal>
+        <span class="label" data-prefix="/">Inside Ironhouse</span>
+        <h2 class="h2" id="gallery-title">14,000 sq ft of <span class="hl">iron</span>, air and light</h2>
+      </div>
+      <div class="gal">
+        <a class="g1" href="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="Rows of racks and machines on the strength floor" aria-label="Enlarge photo: The strength floor"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1200&amp;h=1000&amp;q=75" alt="Rows of racks and machines on the strength floor" width="1200" height="1000" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg1/1200/1000'"></span><span class="shape-tag">The strength floor</span></a>
+        <a class="g2" href="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="A person meditating beside water at sunset" aria-label="Enlarge photo: Stretch studio"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&amp;fit=crop&amp;w=800&amp;h=1000&amp;q=75" alt="A person meditating beside water at sunset" width="800" height="1000" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg2/800/1000'"></span><span class="shape-tag">Stretch studio</span></a>
+        <a class="g3" href="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="Towels and care products in the locker room" aria-label="Enlarge photo: Locker rooms"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=75" alt="Towels and care products in the locker room" width="800" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg3/800/800'"></span><span class="shape-tag">Locker rooms</span></a>
+        <a class="g4" href="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="Hot stone massage in the recovery room" aria-label="Enlarge photo: Recovery Lounge"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=75" alt="Hot stone massage in the recovery room" width="800" height="800" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg4/800/800'"></span><span class="shape-tag">Recovery Lounge</span></a>
+        <a class="g5" href="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="A bicycle against a dark wall" aria-label="Enlarge photo: Spin and ride"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=75" alt="A bicycle against a dark wall" width="1200" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg5/1200/600'"></span><span class="shape-tag">Spin and ride</span></a>
+        <a class="g6" href="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-modal-open="#photo" data-photo="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=1600&amp;h=1200&amp;q=75" data-alt="Close-up of weight plates" aria-label="Enlarge photo: Free-weight zone"><span class="media tone-mono" style="display:block;width:100%;height:100%;border-radius:0"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=75" alt="Close-up of weight plates" width="1200" height="600" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-gg6/1200/600'"></span><span class="shape-tag">Free-weight zone</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: reviews ===== -->
+  <section class="section-lg" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap rev-grid">
+      <div data-reveal>
+        <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+        <h2 class="h2" id="reviews-title">Members, <span class="hl">unfiltered</span></h2>
+        <div class="rev-score"><b>4.9</b><div><span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span><div class="small muted">600+ Google reviews <span class="sample">Sample</span></div></div></div>
+        <div class="rev-ctrl">
+          <button class="icon-btn square" data-rail-prev="#rev-rail" aria-label="Previous reviews"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+          <button class="icon-btn square" data-rail-next="#rev-rail" aria-label="Next reviews"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="rail" id="rev-rail">
+          <article class="card rev-card" data-reveal style="--i:0">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+            <p>&ldquo;I walked in scared of the weights room. Arjun had me under a bar on day one, and nobody made me feel like I did not belong.&rdquo;</p>
+            <div class="rev-who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=75&amp;crop=faces" alt="Aditi N. portrait" width="96" height="96" loading="lazy" class="avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-av0/96/96'">
+              <div><b>Aditi N. <span class="sample">Sample</span></b><span class="m">Member since 2023</span></div></div>
+          </article>
+          <article class="card rev-card" data-reveal style="--i:1">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+            <p>&ldquo;The HIIT cap of 14 is the reason I stay. I never queue for a rower, and the coach knows my name.&rdquo;</p>
+            <div class="rev-who"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=75&amp;crop=faces" alt="Rohan K. portrait" width="96" height="96" loading="lazy" class="avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-av1/96/96'">
+              <div><b>Rohan K. <span class="sample">Sample</span></b><span class="m">Member since 2022</span></div></div>
+          </article>
+          <article class="card rev-card" data-reveal style="--i:2">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+            <p>&ldquo;Yoga on Thursday, strength on Friday. The Recovery Lounge is the best thing about Ironhouse.&rdquo;</p>
+            <div class="rev-who"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=75&amp;crop=faces" alt="Farah S. portrait" width="96" height="96" loading="lazy" class="avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-av2/96/96'">
+              <div><b>Farah S. <span class="sample">Sample</span></b><span class="m">Member since 2024</span></div></div>
+          </article>
+          <article class="card rev-card" data-reveal style="--i:3">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+            <p>&ldquo;Open at 5am means I train before work. The floor is clean, the racks are free, and nobody hogs the bench.&rdquo;</p>
+            <div class="rev-who"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=75&amp;crop=faces" alt="Karan P. portrait" width="96" height="96" loading="lazy" class="avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-av3/96/96'">
+              <div><b>Karan P. <span class="sample">Sample</span></b><span class="m">Member since 2021</span></div></div>
+          </article>
+          <article class="card rev-card" data-reveal style="--i:4">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></span>
+            <p>&ldquo;No contract was the deal-breaker for me. I stayed because the coaching is honest, not because I was locked in.&rdquo;</p>
+            <div class="rev-who"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=96&amp;h=96&amp;q=75&amp;crop=faces" alt="Neha D. portrait" width="96" height="96" loading="lazy" class="avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-av4/96/96'">
+              <div><b>Neha D. <span class="sample">Sample</span></b><span class="m">Member since 2023</span></div></div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: faq ===== -->
+  <section class="section-lg" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="faq-head center" data-reveal>
+        <span class="eyebrow">Questions</span>
+        <h2 class="h2" id="faq-title" style="margin-top:1rem">Before you <span class="hl">walk in</span></h2>
+      </div>
+      <div class="grid cols-2" style="--gap:1.25rem;align-items:start">
+        <div class="faq boxed">
+          <details open><summary>Is the free trial really free?</summary><p>Yes. You get one full day pass with a 20-minute floor induction and a coach on hand. No card and no sales call.</p></details>
+          <details><summary>Do I need to sign a contract?</summary><p>No. Memberships run month to month, and quarterly plans are a discount for paying three months upfront.</p></details>
+          <details><summary>I have never lifted. Is that fine?</summary><p>It is who we built the beginner barbell course for. Your first session starts with an induction and a light, coached warm-up.</p></details>
+          <details><summary>What are your opening hours?</summary><p>Monday to Saturday 5am to 11pm, Sunday 6am to 9pm. Classes follow the timetable above.</p></details>
+        </div>
+        <div class="faq boxed">
+          <details><summary>Can I freeze my membership?</summary><p>Iron and Elite members can freeze for up to 30 days a year for travel or injury, with no fee.</p></details>
+          <details><summary>Are there lockers, showers and parking?</summary><p>Yes to all three. Lockers are included in every plan, and the building has paid parking for cars and free bike stands.</p></details>
+          <details><summary>Do you have women-only hours?</summary><p>The floor is open to everyone at all times. We run a women-only barbell class every Wednesday at 6:30pm.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: free-trial CTA ===== -->
+  <section class="section-lg" id="trial" data-bar-hide aria-labelledby="trial-title">
+    <div class="wrap">
+      <div class="island brand cta" data-reveal>
+        <div class="stack" style="--gap:1.5rem">
+          <h2 id="trial-title">Your first day is on us</h2>
+          <p class="lead">One free day pass, a floor induction and a coach by your side. No card, no sales call.</p>
+          <div class="btn-row">
+            <a class="btn square " href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="link" href="tel:+912255550142"><i class="ti ti-phone" aria-hidden="true"></i> Call +91 22 5555 0142</a>
+          </div>
+        </div>
+        <ul class="cta-info">
+          <li><span class="icon-tile"><i class="ti ti-map-pin" aria-hidden="true"></i></span><span>12 Senapati Bapat Marg, Lower Parel, Mumbai 400013</span></li>
+          <li><span class="icon-tile"><i class="ti ti-clock" aria-hidden="true"></i></span><span>Mon to Sat 5am to 11pm &middot; Sun 6am to 9pm</span></li>
+          <li><span class="icon-tile"><i class="ti ti-mail" aria-hidden="true"></i></span><a href="mailto:hello@ironhouse.example">hello@ironhouse.example</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== SECTION: footer ===== -->
+  <footer class="site-footer has-ghost" id="footer">
+    <div class="ghost-word" aria-hidden="true">IRONHOUSE</div>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#hero"><i class="ti ti-barbell" aria-hidden="true"></i> IRONHOUSE</a>
+          <p class="muted small measure-sm" style="margin-top:1rem">A coached strength and conditioning club in Lower Parel, Mumbai. Open 5am to 11pm, no contracts.</p>
+          <div class="social">
+            <a href="#" aria-label="Ironhouse on Instagram"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Ironhouse on YouTube"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Ironhouse on WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Ironhouse on Facebook"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div><h3>Explore</h3><ul><li><a href="#programmes">Programmes</a></li><li><a href="#timetable">Timetable</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#plans">Membership</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h3>Programmes</h3><ul><li><a href="#programmes">Strength Floor</a></li><li><a href="#programmes">Conditioning HIIT</a></li><li><a href="#programmes">Yoga &amp; Mobility</a></li><li><a href="#programmes">Recovery Lounge</a></li><li><a href="#timetable">Class timetable</a></li></ul></div>
+        <div><h3>Visit</h3><ul>
+          <li><i class="ti ti-map-pin" aria-hidden="true"></i><a href="https://maps.google.com/?q=Lower+Parel+Mumbai" target="_blank" rel="noopener">12 Senapati Bapat Marg, Lower Parel, Mumbai 400013 <i class="ti ti-external-link" aria-hidden="true"></i></a></li>
+          <li><i class="ti ti-phone" aria-hidden="true"></i><a href="tel:+912255550142">+91 22 5555 0142</a></li>
+          <li><i class="ti ti-mail" aria-hidden="true"></i><a href="mailto:hello@ironhouse.example">hello@ironhouse.example</a></li>
+          <li><i class="ti ti-clock" aria-hidden="true"></i><span>Mon to Sat 5am to 11pm<br>Sun 6am to 9pm</span></li>
+        </ul></div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> IRONHOUSE. All rights reserved.</span>
+        <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- sticky action bar (phones) -->
+  <div class="action-bar" data-action-bar>
+    <a class="btn square ghost icon-only" href="tel:+912255550142" aria-label="Call Ironhouse"><i class="ti ti-phone" aria-hidden="true"></i></a>
+    <a class="btn square" href="#trial" data-modal-open="#book">Book a free trial</a>
+  </div>
+  <button class="to-top" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- ===== POP-UPS ===== -->
+  <dialog class="modal" id="book" aria-labelledby="book-title">
+    <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem">
+      <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Free day pass</span>
+      <h2 id="book-title">Book a free trial</h2>
+      <p class="muted small">Takes a minute. We confirm by phone within a few hours, and a coach meets you at the door.</p>
+      <form class="form" data-form novalidate>
+        <div class="field">
+          <label for="b-name">Full name</label>
+          <input id="b-name" name="name" autocomplete="name" required placeholder="Your name">
+          <span class="error">Please enter your name.</span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="b-phone">Phone</label>
+            <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+91 98200 00000">
+            <span class="error">Please enter a phone number.</span>
+          </div>
+          <div class="field">
+            <label for="b-date">Preferred date</label>
+            <input id="b-date" name="date" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-prog">What would you like to try?</label>
+          <select id="b-prog" name="programme" required>
+            <option value="">Choose a class</option>
+            <option>Strength Floor</option><option>Conditioning HIIT</option><option>Boxing Fundamentals</option><option>Yoga &amp; Mobility</option><option>Spin Ride</option><option>Recovery Session</option><option>Personal Training</option><option>Not sure yet</option>
+          </select>
+          <span class="error">Please choose one.</span>
+        </div>
+        <div class="field">
+          <span class="field-label" id="b-time">Preferred time</span>
+          <div class="choices" role="radiogroup" aria-labelledby="b-time">
+            <label><input type="radio" name="time" value="early" checked><span>Early, 5 to 9am</span></label>
+            <label><input type="radio" name="time" value="midday"><span>Midday</span></label>
+            <label><input type="radio" name="time" value="evening"><span>Evening</span></label>
+          </div>
+        </div>
+        <button class="btn square block" type="submit">Book my free trial <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay private. No spam, no sales call.</p>
+      </form>
+      <div class="empty" data-form-done hidden>
+        <i class="ti ti-circle-check" aria-hidden="true"></i>
+        <h2>You are booked in</h2>
+        <p>We will call the number you gave within a few hours to confirm your day pass.</p>
+        <button class="btn square ghost" data-modal-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal wide" id="more" aria-labelledby="more-title">
+    <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" data-more-body></div>
+  </dialog>
+
+  <dialog class="modal wide" id="photo" aria-labelledby="photo-cap">
+    <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem">
+      <img id="photo-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1600" height="1200">
+      <p id="photo-cap" class="small muted"></p>
+      <a class="btn square" href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </dialog>
+
+  <dialog class="drawer" id="menu" aria-label="Menu">
+    <div class="drawer-body">
+      <div class="row" style="justify-content:space-between">
+        <span class="logo"><i class="ti ti-barbell" aria-hidden="true"></i> IRONHOUSE</span>
+        <button class="nav-toggle" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile">
+        <a href="#programmes" data-modal-close>Programmes <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#timetable" data-modal-close>Timetable <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#coaches" data-modal-close>Coaches <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#plans" data-modal-close>Membership <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#gallery" data-modal-close>Gallery <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#faq" data-modal-close>FAQ <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      </nav>
+      <a class="btn square block" href="#trial" data-modal-open="#book">Book a free trial</a>
+      <p class="small muted" style="margin-top:1rem"><i class="ti ti-phone" aria-hidden="true"></i> <a href="tel:+912255550142">+91 22 5555 0142</a> &middot; Open 5am to 11pm</p>
+    </div>
+  </dialog>
+
+  <!-- content for the shared read-more modal (copied in when a Read more link is clicked) -->
+
+<template id="more-strength">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75" alt="Athlete lifting a loaded barbell" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-pstrength/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">60 min coached blocks</span>
+      <h2>Strength Floor</h2>
+      <p class="muted">Barbell strength is the heart of Ironhouse. Every block is programmed in four-week waves, coached in small groups, and scaled so a first-timer and a meet lifter can share a platform.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Squat, bench, deadlift and overhead press technique</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Four-week progressive programming you take home</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Maximum 8 lifters per coach</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-conditioning">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75" alt="Woman doing a floor exercise in a studio" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-pconditioning/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">45 min classes</span>
+      <h2>Conditioning HIIT</h2>
+      <p class="muted">Hard, short and measured. Each session mixes pushing, pulling and carrying work with timed intervals, and every station has a scaled option.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Sleds, rowers, ski-ergs and kettlebells</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Heart-rate screens on the wall</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Capped at 14 so every round runs on time</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-yoga">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75" alt="Yoga pose silhouetted at sunset" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-pyoga/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">45 min classes</span>
+      <h2>Yoga &amp; Mobility</h2>
+      <p class="muted">Built for people who lift. Slow flows, loaded stretching and breath work that keep your joints happy between strength blocks.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Hips, thoracic spine and shoulder focus</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Mats, blocks and straps provided</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Open to every level</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-recovery">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75" alt="Sports massage treatment" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-precovery/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Bookable sessions</span>
+      <h2>Recovery Lounge</h2>
+      <p class="muted">A quiet room away from the floor. Book a therapist, or use the stretch bay and cold plunge on your own between sessions.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Sports massage with certified therapists</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Stretch bay and foam-rolling zone</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Included in Iron and Elite plans</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Recovery Lounge">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+
+<template id="more-arjun">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75&amp;crop=faces" alt="Arjun Rao, Head of strength" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-carjun/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Head of strength</span>
+      <h2>Arjun Rao <span class="sample">Sample</span></h2>
+      <p class="muted">Eleven years coaching barbell sport and a former state-level powerlifter. Runs the early strength floor.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Level 2 barbell coach</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Meet preparation and beginner barbell course</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Early floor, 6am to 9am</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Strength Floor">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-meera">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75&amp;crop=faces" alt="Meera Shah, Mobility and yoga lead" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-cmeera/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Mobility and yoga lead</span>
+      <h2>Meera Shah <span class="sample">Sample</span></h2>
+      <p class="muted">Moves lifters out of stiff hips and tight shoulders. Leads yoga, mobility and the Recovery Lounge.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>500-hour yoga teacher</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Sports massage practitioner</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Mobility clinics every Sunday</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Yoga &amp; Mobility">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-dev">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75&amp;crop=faces" alt="Dev Malhotra, Conditioning coach" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-cdev/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Conditioning coach</span>
+      <h2>Dev Malhotra <span class="sample">Sample</span></h2>
+      <p class="muted">Designs the HIIT and ride blocks. Loud on the floor, careful with scaling for every level.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Strength and conditioning specialist</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Former 800 m national-level runner</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Leads HIIT and Spin Ride</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Conditioning HIIT">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-zoya">
+  <div class="more-grid has-img">
+    <figure class="media tone-mono"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=700&amp;h=933&amp;q=75&amp;crop=faces" alt="Zoya Khan, Boxing and personal training" width="700" height="933" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/iron-czoya/700/933'"></figure>
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Boxing and personal training</span>
+      <h2>Zoya Khan <span class="sample">Sample</span></h2>
+      <p class="muted">Teaches boxing from the first jab, and takes on one-to-one clients who want a plan built around them.</p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Amateur boxing coach</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Personal training with weekly check-ins</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Beginner boxing every Monday</span></li></ul>
+      <a class="btn square" href="#trial" data-modal-open="#book" data-class="Boxing Fundamentals">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+
+<template id="more-plan-lite">
+  <div class="more-grid">
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Membership</span>
+      <h2>Lite plan</h2>
+      <p class="muted">Off-peak floor access for steady routines. &#8377;2,499 a month, or &#8377;2,099 a month when you pay for three months upfront. <span class="sample">Sample</span></p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Gym floor, 10am to 5pm on weekdays</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Free-weight and machine zones</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Locker and towel service</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>One coached class a week</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Floor induction on day one</span></li></ul>
+      <p class="small muted"><i class="ti ti-shield-check" aria-hidden="true"></i> No joining fee and no contract. Cancel any month.</p>
+      <a class="btn square" href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-plan-iron">
+  <div class="more-grid">
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Most popular</span>
+      <h2>Iron plan</h2>
+      <p class="muted">Everything on the floor, at any hour, with coaching. &#8377;3,999 a month, or &#8377;3,399 a month when you pay for three months upfront. <span class="sample">Sample</span></p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited floor access, 5am to 11pm</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited coached classes</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Beginner barbell course included</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Recovery Lounge twice a week</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>One guest pass every month</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Freeze for up to 30 days</span></li></ul>
+      <p class="small muted"><i class="ti ti-shield-check" aria-hidden="true"></i> No joining fee and no contract. Cancel any month.</p>
+      <a class="btn square" href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+<template id="more-plan-elite">
+  <div class="more-grid">
+    <div class="stack" style="--gap:1rem">
+      <span class="badge">Membership</span>
+      <h2>Elite plan</h2>
+      <p class="muted">Personal coaching and full recovery access. &#8377;6,499 a month, or &#8377;5,499 a month when you pay for three months upfront. <span class="sample">Sample</span></p>
+      <ul class="more-list"><li><i class="ti ti-check" aria-hidden="true"></i><span>Everything in Iron</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Four personal training sessions a month</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Monthly progress check-ins</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Unlimited Recovery Lounge</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Priority class booking</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Named locker</span></li></ul>
+      <p class="small muted"><i class="ti ti-shield-check" aria-hidden="true"></i> No joining fee and no contract. Cancel any month.</p>
+      <a class="btn square" href="#trial" data-modal-open="#book">Book a free trial <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</template>
+
+  <div class="toast-zone" aria-live="polite"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // --- Modals and drawer (native <dialog>) ---
+  const selectTab = (root, name) => {
+    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
+    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
+  };
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-modal-open]');
+    if (opener) {
+      const dlg = $(opener.dataset.modalOpen);
+      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
+      e.preventDefault();
+      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
+      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
+      dlg.showModal();
+      return;
+    }
+    const closer = e.target.closest('[data-modal-close]');
+    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
+    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
+    const tab = e.target.closest('[data-tab-target]');
+    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
+    const peek = e.target.closest('[data-peek]');
+    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
+  });
+
+  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
+  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
+  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
+    if (sel.multiple || sel.closest('.select')) return;
+    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
+    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
+    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
+    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
+    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
+    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
+    const items = [...sel.options].map((o, i) => {
+      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
+      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
+      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
+    }).filter(Boolean);
+    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    let active = -1;
+    const render = () => {
+      const o = sel.options[sel.selectedIndex];
+      $('span', btn).textContent = o ? o.textContent : '';
+      btn.classList.toggle('is-placeholder', !o || o.value === '');
+      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
+    };
+    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
+    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
+    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
+    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
+    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
+    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
+    btn.addEventListener('keydown', (e) => {
+      const isOpen = wrap.classList.contains('is-open');
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
+      if (!isOpen) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') close();
+      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
+    });
+    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
+    render();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
+
+  // --- Toast ---
+  window.toast = (msg) => {
+    const z = $('.toast-zone'); if (!z) return;
+    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
+    z.append(t); setTimeout(() => t.remove(), 4000);
+  };
+
+  // --- Forms: validate, loading state, success state ---
+  $$('form[data-form]').forEach((form) => {
+    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
+    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = $$('input, select, textarea', form);
+      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
+      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
+      try {
+        // TODO: send new FormData(form) to the real endpoint here.
+        await new Promise((r) => setTimeout(r, 700));
+        const done = form.parentElement.querySelector('[data-form-done]');
+        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
+      } catch { toast('Could not send. Please try again.'); }
+      finally { btn.classList.remove('is-loading'); }
+    });
+  });
+
+  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
+  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
+  const onScroll = () => {
+    const y = scrollY;
+    if (nav) nav.classList.toggle('is-stuck', y > 20);
+    if (top) top.classList.toggle('is-shown', y > 600);
+    if (bar) {
+      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
+      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
+      bar.classList.toggle('is-shown', pastHero && !atEnd);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // --- Cookie notice (only if the element exists) ---
+  const cookie = $('.cookie');
+  if (cookie) {
+    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
+    cookie.hidden = !!saved;
+    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
+  }
+})();
+</script>
+  <script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // --- Mega word: scale it to exactly fill its column (CSS gives a fallback size without JS) ---
+  const fit = () => $$('[data-fit]').forEach((el) => {
+    const col = el.parentElement; el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    if (w && col.clientWidth) el.style.fontSize = (100 * col.clientWidth / w * 0.995) + 'px';
+  });
+  fit(); addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  // --- Reveal on scroll (content stays visible without JS) ---
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-reveal]').forEach((el) => io.observe(el));
+
+  // --- Count up: <b data-count="2400" data-suffix="+"> ---
+  const co = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return; co.unobserve(e.target);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const end = parseFloat(e.target.dataset.count), suf = e.target.dataset.suffix || '', t0 = performance.now();
+    const step = (t) => { const p = Math.min((t - t0) / 1400, 1); const v = end * (1 - Math.pow(1 - p, 3));
+      e.target.textContent = (end % 1 ? v.toFixed(1) : Math.round(v).toLocaleString('en-IN')) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }));
+  $$('[data-count]').forEach((el) => co.observe(el));
+
+  // --- Programmes: pick a row, swap the photo ---
+  $$('[data-prog]').forEach((list) => {
+    const img = $(list.dataset.prog), pin = $('#prog-pin');
+    $$('.prog-head', list).forEach((b) => b.addEventListener('click', () => {
+      $$('.prog', list).forEach((r) => r.classList.toggle('is-active', r === b.closest('.prog')));
+      $$('.prog-head', list).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (img && b.dataset.img) { img.src = b.dataset.img; img.alt = b.dataset.alt || ''; }
+      if (pin) pin.textContent = b.dataset.pin || '';
+    }));
+  });
+
+  // --- Read-more modal: copy the item's <template> into the shared modal before it opens ---
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-more]'); if (!t) return;
+    const body = $('#more [data-more-body]');
+    body.replaceChildren($(t.dataset.more).content.cloneNode(true));
+    const h = $('h2', body); if (h) h.id = 'more-title';   // one id at a time, so the dialog is labelled
+  }, true);
+
+  // --- Gallery lightbox: fill the wide media modal ---
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-photo]'); if (!t) return;
+    const img = $('#photo-img'); img.src = t.dataset.photo; img.alt = t.dataset.alt || '';
+    $('#photo-cap').textContent = t.dataset.alt || '';
+  }, true);
+
+  // --- Pre-select the class in the booking form when a row or read-more button carries data-class ---
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-class]'); if (!t) return;
+    const s = $('#b-prog'); if (!s) return;
+    const i = [...s.options].findIndex((o) => o.textContent.trim() === t.dataset.class);
+    if (i > -1) { s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); }
+  }, true);
+
+  // --- Rail arrows ---
+  $$('[data-rail-prev],[data-rail-next]').forEach((b) => b.addEventListener('click', () => {
+    const rail = $(b.dataset.railPrev || b.dataset.railNext);
+    rail.scrollBy({ left: (b.dataset.railNext ? 1 : -1) * rail.clientWidth * 0.8, behavior: 'smooth' });
+  }));
+
+  // --- Footer year ---
+  $$('[data-year]').forEach((y) => { y.textContent = new Date().getFullYear(); });
+})();
+
+  </script>
+</body>
+</html>

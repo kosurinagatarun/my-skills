@@ -1,6 +1,6 @@
 # My skills
 
-Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (72 skills).
+Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (73 skills).
 
 ## Install
 
@@ -92,6 +92,37 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 | [seo-sxo](skills/seo-sxo/SKILL.md) | Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. |
 | [seo-technical](skills/seo-technical/SKILL.md) | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. |
 | [seo-unlighthouse](skills/seo-unlighthouse/SKILL.md) | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. |
+| [showcase-web-design](skills/showcase-web-design/SKILL.md) | Design and build websites, landing pages and single sections at showcase quality, mobile first, in any industry: 11 art directions, 40 palettes, section recipes, pop-up forms, Tabler icons. |
+
+## Templates
+
+Complete single-file website templates built with the `showcase-web-design` skill, one per
+industry, under `templates/`. Each is one self-contained `index.html` (HTML, CSS and a small
+script; no build step). Open it in a browser to preview.
+
+| Folder | Site type | Look | Fonts |
+|---|---|---|---|
+| [templates/hospital](templates/hospital/index.html) | Multi-speciality hospital | Colour-block hero with carved corners and an appointment finder | Inter Tight, Inter |
+| [templates/doctor](templates/doctor/index.html) | Single doctor's practice | Headline carved into a portrait photo | Plus Jakarta Sans |
+| [templates/clinic](templates/clinic/index.html) | Healthcare / dental clinic | Hanging portrait gallery hero | Poppins |
+| [templates/gym](templates/gym/index.html) | Gym and fitness club | Dark, giant-word hero | Archivo Black, Urbanist |
+| [templates/sports](templates/sports/index.html) | Sports club / academy | Sharp hero with crossing ribbons | Archivo, Inter |
+| [templates/saas-mobile-app](templates/saas-mobile-app/index.html) | Mobile app landing page | Pastel hero, phone mock-ups built in CSS | Inter Tight, Inter |
+
+### Reusing a template
+
+1. Copy the folder into your project and open `index.html`.
+2. Read the comment block at the top: it lists the sections and everything to replace.
+3. Change the colours, fonts and corner radius in the `:root` token block (the second one in
+   the `<style>` tag). `skills/showcase-web-design/references/palettes.md` has 40 ready palettes.
+4. Each section is marked `<!-- ===== SECTION: name ===== -->`. Delete, reorder or copy
+   sections between templates freely; they share the same base stylesheet.
+5. Before going live, replace:
+   - the stock photos (they load from Unsplash and are for drafts only),
+   - everything tagged "Sample" (reviews, numbers, names, logos, prices),
+   - phone, email, address and opening hours,
+   - the form submit `TODO` in the script, which must be connected to your own booking,
+     email or CRM endpoint. Forms do not send anything until you do this.
 
 ## Licences
 

@@ -1,0 +1,2041 @@
+<!--
+=====================================================================================
+TEMPLATE: Sports club / academy   (dummy brand: "Strikers Sports Academy", Chennai)
+DIRECTION: Electric Commerce  (sharp 2 to 8px radii, uppercase light/bold section titles,
+           small rectangular uppercase buttons, H8 commerce hero)
+PALETTE:   22 "Crimson Sport"  (brand #d81f26, accent #ffd400)
+FONTS:     Archivo 300/500/600/700/800 (headings) + Inter 400/500/600 (body). Icons: Tabler.
+PHOTO TREATMENT: .tone-cool on every photo
+
+SECTIONS, IN ORDER
+  1. Nav (sticky header, mobile drawer)          7. Facilities gallery (opens modals)
+  2. Hero (H8 commerce) + crossing ribbons       8. Fees (3 plans)
+  3. Programmes by age and level (filter chips)  9. Parent and player stories
+  4. Coaches                                    10. FAQ
+  5. Schedule (day tabs)                        11. Trial CTA
+  6. Achievements (black stats band)            12. Footer (giant cropped wordmark)
+
+SIGNATURE MOVES: hero headline with inline image pill + photo bleeding right with two
+callouts + crossing ribbons; black stats band with vertical rules; giant cropped ghost
+wordmark in the footer.
+
+POP-UPS: #book action form modal (behind every primary button), #more shared read-more
+modal (programmes, coaches, facilities, plans, stories; content lives in <template> tags),
+#menu mobile drawer, sticky phone action bar. No login modal (a club site has no accounts).
+
+WHAT TO REPLACE
+  - Brand name "Strikers Sports Academy", logo mark, favicon, <title>, meta and OG tags
+  - Phone +91 98765 43210, email hello@strikers-academy.example, address, opening hours,
+    social links, Privacy and Terms links
+  - Photos: every Unsplash image is a stand-in (list in the hand-over note); swap for the
+    academy's own photos, saved locally, before launch
+  - Sample content, each marked with a dashed "Sample" tag: coach names and bios, stories,
+    honours, stats (340+, 11, 62, 18), fees (INR), timetable, programme details, FAQ answers
+  - Form endpoint: the submit handler in the script block has a TODO. The trial form (#book) is
+    front-end only until you connect it (form service, CRM or WhatsApp API)
+  - Re-theme: edit the second :root block (colours, fonts, radii) in the style block
+=====================================================================================
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Strikers Sports Academy: football, cricket and athletics, Chennai</title>
+  <meta name="description" content="Football, cricket and athletics coaching for ages 6 to 18 in Chennai. Small groups, certified coaches, floodlit turf. Book a free trial session.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Strikers Sports Academy, Chennai">
+  <meta property="og:description" content="Football, cricket and athletics for ages 6 to 18. Book a free trial session.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&h=630&q=75">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23d81f26'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <!-- for a live site, replace @latest with a fixed Tabler version number -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ===== 1. base.css (unchanged) ===== */
+/* ==========================================================================
+   SHOWCASE WEB DESIGN - base.css
+   Paste this whole file into a <style> tag (or import it), then override the
+   tokens in :root with the chosen style direction. Every class below is
+   documented in references/css-toolkit.md.
+   ========================================================================== */
+
+/* ---------- 1. TOKENS (override per style direction) ---------- */
+:root {
+  /* colour */
+  --bg: #ffffff;            /* page background */
+  --surface: #f6f6f4;       /* cards, soft panels */
+  --ink: #111312;           /* headings, primary text */
+  --muted: #6b716e;         /* body copy, captions */
+  --line: #e4e6e3;          /* hairlines, card borders */
+  --brand: #255c43;         /* the one dominant brand colour */
+  --on-brand: #ffffff;      /* text on brand */
+  --accent: #ffcc00;        /* the single spark colour, used rarely */
+  --on-accent: #111312;
+
+  /* type */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --fs-mega: clamp(4rem, 1rem + 15vw, 15rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 6rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  --fs-h2: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --track-tight: -0.035em;  /* headings */
+  --weight-display: 600;
+
+  /* shape and space */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);      /* page side padding */
+  --section: clamp(4.5rem, 9vw, 9rem);      /* vertical gap between sections */
+  --maxw: 1240px;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. RESET + BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+[hidden] { display: none !important; }
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--track-tight);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 3. LAYOUT ---------- */
+.wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+.section { padding-block: calc(var(--section) / 2); }
+.section-lg { padding-block: var(--section); }
+.stack > * + * { margin-top: var(--gap, 1rem); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, 1rem); }
+.grid { display: grid; gap: var(--gap, 1.25rem); }
+/* MOBILE FIRST: every grid is one column by default and gains columns in section 14 */
+.grid > *, .split > *, .bento > * { min-width: 0; }
+/* heading on the left, supporting copy on the right (see Axion / Talk To Wes) */
+.split { display: grid; gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+/* big rounded colour block inset from the page edges ("island") */
+.island { border-radius: var(--r-lg); padding: clamp(1.5rem, 5vw, 4.5rem); background: var(--surface); position: relative; }
+.island.brand { background: var(--brand); color: var(--on-brand); }
+.island.accent { background: var(--accent); color: var(--on-accent); }
+.island.dark { background: var(--ink); color: var(--bg); }
+.center { text-align: center; }
+.center > * { margin-inline: auto; }
+.measure { max-width: 34rem; }
+.measure-sm { max-width: 24rem; }
+
+/* ---------- 4. TYPE ---------- */
+.mega { font-size: var(--fs-mega); line-height: 0.86; letter-spacing: -0.05em; }
+.display { font-size: var(--fs-display); line-height: 0.98; }
+.h1 { font-size: var(--fs-h1); }
+.h2 { font-size: var(--fs-h2); line-height: 1.06; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
+.lead { font-size: var(--fs-lead); color: var(--muted); line-height: 1.55; }
+.small { font-size: var(--fs-sm); }
+.muted { color: var(--muted); }
+.island.brand .muted, .island.dark .muted, .island.accent .muted, .on-dark .muted, .on-brand .muted,
+.island.brand .lead, .island.dark .lead, .island.accent .lead, .on-dark .lead, .on-brand .lead, .has-photo .lead, .has-photo .muted { color: color-mix(in srgb, currentColor 68%, transparent); }
+/* two-tone heading: wrap the quieter half in <span class="tone"> */
+.tone { color: color-mix(in srgb, currentColor 55%, transparent); }
+.hl { color: var(--brand); }                       /* coloured key words */
+.hl-grad { background: linear-gradient(90deg, var(--brand), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hand { font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; letter-spacing: 0; transform: rotate(-6deg); display: inline-block; }
+/* small uppercase label. Add data-prefix="/" for the slash style */
+.label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.label[data-prefix]::before { content: attr(data-prefix); margin-right: 0.15em; color: var(--brand); }
+/* eyebrow pill with a dot */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.85rem; border-radius: var(--r-pill);
+  font-size: var(--fs-sm); font-weight: 500;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+}
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.eyebrow.plain::before { display: none; }
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.8rem 1.4rem;
+  border-radius: var(--r-pill); border: 1.5px solid transparent;
+  background: var(--brand); color: var(--on-brand);
+  font-weight: 600; font-size: var(--fs-sm); line-height: 1; white-space: nowrap;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn:active { transform: translateY(0); }
+.btn.ink { background: var(--ink); color: var(--bg); }
+.btn.accent { background: var(--accent); color: var(--on-accent); }
+.btn.light { background: #fff; color: #111; }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn.square { border-radius: var(--r-sm); }
+/* text link with arrow */
+.link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: var(--fs-sm); }
+.link::after { content: "\2192"; transition: transform 0.3s var(--ease); }
+.link:hover::after { transform: translateX(4px); }
+@media (pointer: coarse) { .link { min-height: 44px; } }   /* finger-sized on touch screens */
+/* button with a circle icon nested at the end: <a class="btn has-dot">Book <span class="dot">&#8599;</span></a> */
+.btn.has-dot { padding-right: 0.4rem; }
+.btn .dot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--on-brand); color: var(--brand); font-size: 0.95rem; transition: transform 0.4s var(--ease); }
+.btn:hover .dot { transform: rotate(45deg); }
+/* round icon button (arrows, carousel controls) */
+.icon-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s; }
+.icon-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.icon-btn.square { border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); border-color: transparent; }
+/* dashed ring (spa / craft feel) */
+.btn.ring { outline: 1.5px dashed var(--brand); outline-offset: 5px; }
+/* hard offset shadow (playful pop) */
+.btn.pop { border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn.pop:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- 6. CARDS + SMALL PARTS ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 2.2vw, 2rem); }
+.card.white { background: #fff; box-shadow: var(--shadow-soft); }
+.card.hover { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.card.hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.sticker { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 5px 5px 0 var(--ink); padding: 1rem 1.15rem; transform: rotate(var(--tilt, -3deg)); }
+.glass { background: color-mix(in srgb, #fff 14%, transparent); border: 1px solid color-mix(in srgb, #fff 26%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-radius: var(--r-md); }
+.chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid currentColor; font-size: var(--fs-sm); font-weight: 500; }
+.chip.solid { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.icon-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 1.3rem; }
+.avatars { display: inline-flex; }
+.avatars > * { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--bg); object-fit: cover; overflow: hidden; margin-left: -10px; background: var(--surface); display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; }
+.avatars > *:first-child { margin-left: 0; }
+.stars { color: #f59e0b; letter-spacing: 0.1em; font-size: 0.95rem; }
+.divider { height: 1px; background: var(--line); border: 0; }
+/* stat: big number + caption. Put several in .stats to get vertical rules */
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem); font-weight: var(--weight-display); letter-spacing: -0.04em; line-height: 1; }
+.stat span { display: block; margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--muted); max-width: 14rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+.stats > .stat { padding: 0.25rem clamp(1rem, 2.5vw, 2.25rem); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.stats > .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+
+/* ---------- 7. MEDIA ---------- */
+.media { position: relative; overflow: hidden; border-radius: var(--r-lg);
+  /* soft brand gradient shows while a photo loads, or if it fails */
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, var(--surface)), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 26%, var(--surface)), transparent 55%), var(--surface); }
+/* one photo treatment per page, so mixed stock photos look like one shoot */
+.tone-soft > img { filter: saturate(0.85) contrast(0.96) brightness(1.03); }
+.tone-warm > img { filter: saturate(0.9) sepia(0.14) contrast(0.97) brightness(1.03); }
+.tone-cool > img { filter: saturate(0.82) hue-rotate(-6deg) contrast(1.03) brightness(1.02); }
+.tone-mono > img { filter: grayscale(1) contrast(1.08); }
+.media.tint > img { filter: grayscale(1) contrast(1.1); }
+.media.tint::after { content: ""; position: absolute; inset: 0; background: var(--brand); mix-blend-mode: multiply; opacity: 0.72; pointer-events: none; }
+.media.tint.light::after { mix-blend-mode: screen; opacity: 0.5; }
+.media.scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.12) 55%, transparent); pointer-events: none; }
+.media.scrim > *:not(img):not(video) { z-index: 2; }
+/* full-bleed photo behind a section: <section class="has-photo"><img class="bg-photo" ...> */
+.has-photo { position: relative; isolation: isolate; color: #fff; }
+.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.has-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.3)); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--surface); flex: none; }
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+.ratio-portrait { aspect-ratio: 4 / 5; }
+.ratio-tall { aspect-ratio: 3 / 4.4; }
+.ratio-wide { aspect-ratio: 16 / 9; }
+.ratio-square { aspect-ratio: 1; }
+.media.zoom > img { transition: transform 0.9s var(--ease); }
+.media.zoom:hover > img { transform: scale(1.05); }
+/* caption on a dark gradient at the bottom of a photo */
+.media .caption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent); }
+/* small floating label on top of a photo: style="--x:20%;--y:65%" */
+.pin { position: absolute; left: var(--x, 50%); top: var(--y, 50%); padding: 0.4rem 0.8rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 500; color: #fff; background: rgb(255 255 255 / 0.18); border: 1px solid rgb(255 255 255 / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
+/* labelled placeholder, only for things stock cannot supply (product shots, app screens, maps) */
+.ph { display: grid; place-items: center; text-align: center; padding: 1rem; color: color-mix(in srgb, var(--ink) 55%, transparent); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase;
+  background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--accent) 45%, #fff), transparent 60%), radial-gradient(100% 100% at 90% 90%, color-mix(in srgb, var(--brand) 40%, #fff), transparent 55%), var(--surface); }
+
+/* ---------- 8. SIGNATURE MOVES ---------- */
+
+/* 8.1 NOTCH - a tab in the page colour carved out of a panel's corner, with
+   smooth inverted corners. Put <div class="notch tl">...</div> inside any
+   position:relative panel (.island, .media). Variants: tl, tr, bl, br, tc.
+   --notch-bg must equal the colour BEHIND the panel. */
+.notch { position: absolute; z-index: 2; background: var(--notch-bg, var(--bg)); color: var(--ink); padding: var(--notch-pad, 0.75rem 1.25rem); --nr: var(--r-md); }
+.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
+.notch.tl { top: 0; left: 0; border-bottom-right-radius: var(--nr); padding-top: 0; padding-left: 0; }
+.notch.tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tl::after { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tr { top: 0; right: 0; border-bottom-left-radius: var(--nr); padding-top: 0; padding-right: 0; }
+.notch.tr::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tr::after { right: 0; top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.bl { bottom: 0; left: 0; border-top-right-radius: var(--nr); padding-bottom: 0; padding-left: 0; }
+.notch.bl::before { left: 100%; bottom: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.bl::after { left: 0; bottom: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.br { bottom: 0; right: 0; border-top-left-radius: var(--nr); padding-bottom: 0; padding-right: 0; }
+/* the two sides touching the panel edge have no padding by design; pad the content inside the notch if needed */
+.notch.br::before { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.br::after { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+/* top-centre notch that holds a floating nav */
+.notch.tc { top: 0; left: 50%; transform: translateX(-50%); border-radius: 0 0 var(--nr) var(--nr); padding-top: 0; }
+.notch.tc::before { right: 100%; top: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+.notch.tc::after { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - 0.5px), var(--notch-bg, var(--bg)) var(--nr)); }
+
+/* 8.2 MARQUEE - duplicate the children once so the loop is seamless.
+   Horizontal: <div class="marquee"><div class="marquee-track">A B C A B C</div></div>
+   Vertical wall: <div class="marquee vertical" style="height:560px"> ... */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; align-items: center; gap: var(--gap, 3rem); width: max-content; padding-right: var(--gap, 3rem); animation: marquee-x var(--speed, 32s) linear infinite; }
+.marquee.vertical { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.marquee.vertical .marquee-track { flex-direction: column; align-items: stretch; width: auto; padding-right: 0; padding-bottom: var(--gap, 1.25rem); gap: var(--gap, 1.25rem); animation-name: marquee-y; }
+.marquee.reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee.plain { -webkit-mask-image: none; mask-image: none; }
+@keyframes marquee-x { to { transform: translateX(-50%); } }
+@keyframes marquee-y { to { transform: translateY(-50%); } }
+
+/* 8.3 RIBBONS - two crossing diagonal bands of repeating text */
+.ribbons { position: relative; height: clamp(110px, 14vw, 170px); overflow: hidden; }
+.ribbon { position: absolute; left: -5%; width: 110%; top: 50%; padding: 0.7rem 0; background: var(--brand); color: var(--on-brand); font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.04em; text-transform: uppercase; transform: translateY(-50%) rotate(var(--rot, -2.5deg)); }
+.ribbon + .ribbon { --rot: 2deg; background: color-mix(in srgb, var(--brand) 62%, #fff); }
+
+/* 8.4 FAN - a row of cards curved in 3D like a coverflow.
+   <div class="fan"><div class="fan-item" style="--i:-3">...</div> ... --i from -3 to 3 */
+.fan { display: flex; justify-content: center; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); perspective: 1400px; padding-block: 2rem; }
+.fan-item { --i: 0; flex: 0 0 clamp(120px, 14vw, 215px); aspect-ratio: 3 / 4.3; border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lift);
+  transform: rotateY(calc(var(--i) * -13deg)) translateZ(calc(max(var(--i), -1 * var(--i)) * 46px)) scale(calc(1 + max(var(--i), -1 * var(--i)) * 0.045));
+  transition: transform 0.6s var(--ease); }
+.fan-item:hover { transform: rotateY(0) translateZ(60px) scale(1.04); z-index: 2; }
+.fan-item > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 8.5 HANG - portraits at staggered heights hanging from thin lines.
+   <div class="hang"><figure style="--drop:60px">...</figure> ... */
+.hang { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.5rem, 1.4vw, 1.1rem); }
+.hang > * { position: relative; flex: 0 1 150px; aspect-ratio: 4 / 5; margin-top: calc(var(--drop, 0px) * var(--dk, 0.5)); border-radius: var(--r-md); overflow: visible; }
+.hang > * > img, .hang > * > .ph { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.hang > *::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; background: var(--line); }
+/* faint vertical column lines behind a section */
+.col-lines { background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 10)); }
+
+/* 8.6 POP-OUT - a cut-out person rising out of a coloured shape. The image
+   must be a transparent PNG; it overflows the top and is clipped at the bottom.
+   <div class="popout" style="--shape:#ff5a1f"><img src="person.png" alt=""></div> */
+.popout { position: relative; aspect-ratio: 1; }
+.popout::before { content: ""; position: absolute; inset: 22% 0 0 0; background: var(--shape, var(--brand)); border-radius: var(--shape-r, 46% 46% 12% 12% / 40% 40% 12% 12%); }
+.popout > img { position: absolute; inset: auto 0 0 0; width: 100%; height: 118%; object-fit: contain; object-position: bottom; clip-path: inset(-30% 0 0 0 round 0 0 12% 12%); }
+/* organic blob with a hard offset shadow behind a cut-out */
+.blob { position: relative; aspect-ratio: 1; }
+.blob::before, .blob::after { content: ""; position: absolute; inset: 8%; border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%; }
+.blob::before { background: var(--ink); transform: translate(10px, 10px); }
+.blob::after { background: radial-gradient(circle at 30% 30%, var(--accent) 0 58%, transparent 58.5%), var(--brand); }
+.blob > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+
+/* 8.7 GHOST WORD - giant faint word behind a hero subject. The parent needs .has-ghost
+   (positioned + clipped). Not related to .btn.ghost, which is the outline button. */
+.has-ghost { position: relative; overflow: hidden; }
+.has-ghost > *:not(.ghost-word):not(.glow):not(.float) { position: relative; z-index: 1; }
+.ghost-word { position: absolute; inset-inline: 0; z-index: 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 20rem); line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, currentColor 9%, transparent); pointer-events: none; user-select: none; }
+.ghost-word.outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, currentColor 22%, transparent); }
+
+/* 8.8 TAG ON MEGA TYPE - small label overlapping a giant word */
+.mega-wrap { position: relative; display: inline-block; }
+.mega-tag { position: absolute; left: 9%; top: 46%; padding: 0.35rem 0.9rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: clamp(0.8rem, 1.3vw, 1.2rem); font-weight: 600; letter-spacing: 0; line-height: 1.2; border-radius: 4px; }
+
+/* 8.9 SPIN BADGE - circular rotating text. See css-toolkit.md for the SVG */
+.spin-badge { width: 110px; height: 110px; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; position: relative; }
+.spin-badge svg { position: absolute; inset: 6px; animation: spin 16s linear infinite; }
+.spin-badge svg text { fill: currentColor; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 8.10 CURSOR TAG + SELECTION BOX - design-tool motif */
+.cursor-tag { position: absolute; left: var(--x, 0); top: var(--y, 0); display: inline-flex; align-items: flex-start; gap: 2px; font-size: var(--fs-xs); font-weight: 600; z-index: 3; pointer-events: none; }
+.cursor-tag::before { content: ""; width: 14px; height: 14px; background: var(--c, var(--accent)); clip-path: polygon(0 0, 100% 38%, 52% 52%, 38% 100%); }
+.cursor-tag span { margin-top: 10px; padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--c, var(--accent)); color: var(--on-accent); }
+.select-box { position: relative; display: inline-block; padding: 0.05em 0.25em; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.select-box::before, .select-box::after { content: ""; position: absolute; width: 8px; height: 8px; background: #fff; border: 1px solid var(--accent); }
+.select-box::before { top: -5px; left: -5px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
+.select-box::after { bottom: -5px; right: -5px; }
+
+/* 8.11 CALLOUT - product annotation with a leader line: style="--x:62%;--y:30%" */
+.callout { position: absolute; left: var(--x); top: var(--y); padding: 0.25rem 0.5rem; background: color-mix(in srgb, var(--brand) 14%, #fff); color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25; }
+.callout::before { content: ""; position: absolute; right: 100%; top: 50%; width: 44px; height: 1px; background: var(--ink); }
+.callout::after { content: ""; position: absolute; right: calc(100% + 44px); top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+
+/* 8.12 GLOW - soft colour light behind content: style="--c:#ff7a3d;--x:0%;--y:60%" */
+.glow { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--size, 42vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c, var(--brand)) 55%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; z-index: 0; }
+/* pastel sky gradient for SaaS heroes */
+.sky { background: radial-gradient(60% 55% at 15% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%), radial-gradient(60% 60% at 85% 10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), linear-gradient(var(--bg), var(--bg)); }
+/* float decoration (emoji circles, sparkles): style="--x:8%;--y:20%;--d:1.2s" */
+.float { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / 0.38); font-size: 1.4rem; animation: bob 5s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes bob { to { transform: translateY(-14px) rotate(6deg); } }
+
+/* ---------- 9. COMPONENT PATTERNS ---------- */
+/* floating pill nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
+.nav-links { display: none; gap: clamp(1rem, 2.5vw, 2.25rem); font-size: var(--fs-sm); font-weight: 500; }
+.nav-links a { opacity: 0.72; transition: opacity 0.2s; }
+.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+.nav.pill { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0.5rem 0.5rem 0.5rem 1.25rem; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; }
+/* numbered list where one row is active and the rest are dimmed */
+.steps > * { display: grid; gap: 0.25rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: 0.42; transition: opacity 0.3s; }
+.steps > *:hover, .steps > .is-active { opacity: 1; }
+.steps .num { font-size: var(--fs-sm); font-weight: 600; opacity: 0.8; }
+/* accordion built on <details> so it works without JavaScript */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-weight: 400; transition: transform 0.3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 1.25rem; color: var(--muted); max-width: 44rem; }
+.faq.boxed details { border: 1px solid var(--line); border-radius: var(--r-md); padding-inline: 1.25rem; background: var(--surface); margin-bottom: 0.75rem; }
+/* bento grid: 6 columns, children choose span */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.bento > * { grid-column: span 6; }
+/* horizontal snap carousel that peeks the next card */
+.rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
+/* heading followed by a long arrow line that fills the space */
+.arrow-line { flex: 1; min-width: 60px; height: 1px; background: currentColor; position: relative; }
+.arrow-line::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+/* logo row */
+.logos { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--ink) 32%, transparent); }
+.logos > *:hover { color: var(--ink); }
+
+/* ---------- 10. MOTION ---------- */
+/* Add class "js" to <html> with the script in css-toolkit.md. Without JS, content stays visible. */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ---------- 11. ICONS (Tabler Icons webfont: <i class="ti ti-arrow-up-right"></i>) ---------- */
+.ti { font-size: 1.25em; line-height: 1; vertical-align: -0.15em; }
+.btn .ti, .link .ti, .chip .ti { font-size: 1.15em; }
+.icon-tile .ti { font-size: 1.5rem; color: var(--brand); }
+.icon-btn .ti { font-size: 1.25rem; }
+.link.no-arrow::after { display: none; }
+
+/* ---------- 12. FORMS ---------- */
+.field { display: grid; gap: 0.4rem; }
+.field > label, .field > .field-label { font-size: var(--fs-sm); font-weight: 600; }
+.field .hint { font-size: var(--fs-xs); color: var(--muted); }
+.field .error { font-size: var(--fs-xs); color: #c62828; display: none; }
+.input, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 0.8rem 1rem;
+  font: inherit; font-size: 1rem; /* 16px stops iOS zooming on focus */ color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.field input:focus, .field select:focus, .field textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea { border-color: #c62828; }
+.field.is-invalid .error { display: block; }
+/* input with a leading icon: <div class="input-icon"><i class="ti ti-mail"></i><input ...></div> */
+.input-icon { position: relative; }
+.input-icon > .ti { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.input-icon > input { padding-left: 2.9rem !important; }
+.input-icon > .peek { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.form { display: grid; gap: 1rem; }
+.form-row { display: grid; gap: 1rem; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
+.check input { width: 20px; height: 20px; margin-top: 0.1rem; accent-color: var(--brand); flex: none; }
+.btn.block { width: 100%; }
+.btn[disabled], .btn.is-loading { opacity: 0.6; pointer-events: none; }
+.btn.is-loading::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+.or { display: flex; align-items: center; gap: 1rem; font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* inline email capture: <form class="subscribe"><input ...><button class="btn">Join</button></form> */
+.subscribe { display: flex; gap: 0.4rem; padding: 0.35rem; background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-pill); max-width: 28rem; }
+.subscribe input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 0.9rem; font: inherit; font-size: 1rem; color: var(--ink); outline: none; }
+/* CUSTOM DROPDOWN - write a normal <select>; the script in components.md replaces it with
+   this themed menu and keeps the real select (hidden) for the form value. */
+.select { position: relative; }
+.select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: 52px; padding: 0.8rem 1rem; text-align: left; font-size: 1rem; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+.select-btn .ti { color: var(--muted); transition: transform 0.3s var(--ease); }
+.select-btn.is-placeholder > span { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.select.is-open .select-btn, .select-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent); }
+.select.is-open .select-btn .ti { transform: rotate(180deg); }
+.select-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow: auto; padding: 0.35rem; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.2s; }
+.select.is-open .select-menu { opacity: 1; visibility: visible; transform: none; }
+.select.drop-up .select-menu { top: auto; bottom: calc(100% + 6px); }
+.select-menu > li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; padding: 0.6rem 0.8rem; border-radius: calc(var(--r-md) - 6px); font-size: 0.95rem; cursor: pointer; }
+.select-menu > li.is-active { background: var(--surface); }
+.select-menu > li[aria-selected="true"] { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); font-weight: 600; }
+.select-menu > li[aria-selected="true"]::after { content: "\ea5e"; font-family: "tabler-icons"; font-weight: 400; }
+.field.is-invalid .select-btn { border-color: #c62828; }
+/* CHOICE CHIPS - for five options or fewer use these instead of a dropdown:
+   <div class="choices"><label><input type="radio" name="time" value="am" checked><span>Morning</span></label> ... */
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; inset: 0; }
+.choices span { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--r-pill); border: 1.5px solid var(--line); background: #fff; font-size: var(--fs-sm); font-weight: 500; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.choices input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.choices input:focus-visible + span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent); }
+/* date and time fields: themed, with a Tabler icon instead of the browser's glyph */
+.field input[type="date"], .field input[type="time"] { accent-color: var(--brand); }
+.field input[type="date"]::-webkit-calendar-picker-indicator, .field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+/* segmented tabs (login / sign up, monthly / yearly) */
+.tabs { display: inline-flex; padding: 0.3rem; gap: 0.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); }
+.tabs > button { min-height: 40px; padding: 0.5rem 1.1rem; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.tabs > button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+[data-tab-panel][hidden] { display: none; }
+
+/* ---------- 13. OVERLAYS + SMALL SITE PARTS ---------- */
+/* 13.1 MODAL - native <dialog class="modal">. Bottom sheet on phones, centred card on larger screens. */
+.modal { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0 0; padding: 0; border: 0; color: var(--ink); background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-lift); overflow: auto; overscroll-behavior: contain; }
+.modal::backdrop { background: rgb(10 12 11 / 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal[open] { animation: sheet-up 0.45s var(--ease); }
+.modal[open]::backdrop { animation: fade-in 0.3s ease; }
+.modal-body { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+.modal-body::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--line); margin: -0.5rem auto 1rem; } /* sheet grabber */
+.modal-close { position: sticky; float: right; top: 0.75rem; margin: 0.75rem 0.75rem 0 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+.modal-close:hover { background: var(--ink); color: var(--bg); }
+.modal h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.1; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes pop-in { from { transform: translateY(16px) scale(0.97); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+html:has(dialog[open]) { overflow: hidden; }
+
+/* 13.2 MOBILE MENU - a full-height drawer, also a <dialog> */
+.nav-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 1.3rem; }
+.drawer { width: min(100%, 420px); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+.drawer::backdrop { background: rgb(10 12 11 / 0.5); }
+.drawer[open] { animation: drawer-in 0.45s var(--ease); }
+@keyframes drawer-in { from { transform: translateX(100%); } }
+.drawer-body { display: flex; flex-direction: column; min-height: 100%; padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.drawer-links { display: grid; margin-block: 1.5rem auto; }
+.drawer-links a { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.6rem; font-weight: var(--weight-display); letter-spacing: var(--track-tight); }
+
+/* 13.3 STICKY ACTION BAR - phones only; keeps the primary action under the thumb */
+.action-bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; gap: 0.6rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform 0.45s var(--ease); }
+.action-bar.is-shown { transform: none; }
+.action-bar .btn { flex: 1; }
+.action-bar .btn.icon-only { flex: 0 0 50px; padding: 0; }
+body:has(.action-bar) { padding-bottom: 76px; }
+
+/* 13.4 TOAST */
+.toast-zone { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: grid; gap: 0.5rem; width: min(100% - 2rem, 380px); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); box-shadow: var(--shadow-lift); animation: pop-in 0.4s var(--ease); }
+
+/* 13.5 COOKIE NOTICE */
+.cookie { position: fixed; z-index: 50; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: 420px; padding: 1.1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-lift); font-size: var(--fs-sm); }
+.cookie[hidden] { display: none; }
+.cookie .row { margin-top: 0.9rem; --gap: 0.5rem; }
+.cookie .btn { min-height: 42px; padding: 0.6rem 1rem; flex: 1; }
+
+/* 13.6 BACK TO TOP + FLOATING CHAT / WHATSAPP */
+.to-top, .fab { position: fixed; right: 1rem; z-index: 35; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; box-shadow: var(--shadow-soft); font-size: 1.3rem; }
+.to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); transform: translateY(10px); }
+.to-top.is-shown { opacity: 1; pointer-events: auto; transform: none; }
+.fab { bottom: calc(1rem + env(safe-area-inset-bottom)); background: var(--brand); color: var(--on-brand); }
+
+/* 13.7 OTHER SMALL PARTS */
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; padding: 0.7rem 1rem; background: var(--ink); color: var(--bg); border-radius: var(--r-sm); }
+.skip-link:focus { top: 1rem; }
+.announce { display: flex; justify-content: center; align-items: center; gap: 0.6rem; padding: 0.6rem var(--gutter); background: var(--ink); color: var(--bg); font-size: var(--fs-sm); text-align: center; }
+.badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
+.badge.solid { background: var(--brand); color: var(--on-brand); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs > * + *::before { content: "/"; margin-right: 0.4rem; opacity: 0.5; }
+.pager { display: flex; justify-content: center; gap: 0.4rem; }
+.pager > * { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
+.pager > [aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dots { display: flex; gap: 0.4rem; }
+.dots > * { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, currentColor 25%, transparent); transition: width 0.3s var(--ease); }
+.dots > .is-active { width: 26px; border-radius: 8px; background: currentColor; }
+.skeleton { border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface) 25%, color-mix(in srgb, var(--surface) 60%, #fff) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.empty { display: grid; justify-items: center; gap: 0.75rem; text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.empty .ti { font-size: 2.5rem; }
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: var(--brand); transform-origin: left; transform: scaleX(var(--p, 0)); }
+/* text that is clamped until "Read more" opens the full version in a modal */
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
+::selection { background: var(--brand); color: var(--on-brand); }
+.only-desktop { display: none !important; }
+/* slim themed scrollbars inside pop-ups, menus and rails instead of the chunky system ones */
+.modal, .drawer, .select-menu { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 22%, transparent) transparent; }
+/* small visible marker for sample reviews, numbers and logos the owner must replace */
+.sample { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; border: 1px dashed currentColor; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; vertical-align: middle; }
+/* let a block inside .wrap run to the right / left edge of the screen */
+.bleed-r { margin-right: calc(50% - 50vw); }
+.bleed-l { margin-left: calc(50% - 50vw); }
+section[id] { scroll-margin-top: 90px; }
+
+/* ---------- 14. RESPONSIVE - MOBILE FIRST ----------
+   Everything above is the phone layout (from 320px). The steps below only ADD
+   columns and size as the screen grows. Breakpoints: 480 large phone,
+   640 small tablet, 960 laptop, 1280 desktop, 1600 wide. */
+.fan-item:nth-child(-n + 2), .fan-item:nth-last-child(-n + 2) { display: none; }
+.hang > *:nth-child(n + 6) { display: none; }
+.rail > * { flex-basis: 82%; }
+.btn-row { display: grid; gap: 0.6rem; }             /* buttons stack and fill the width on phones */
+.btn-row > .btn { width: 100%; }
+
+@media (min-width: 480px) {
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .btn-row > .btn { width: auto; }
+  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento > .w2, .bento > .w3, .bento > .w4 { grid-column: span 3; }
+  .island { border-radius: var(--r-xl); }
+  .notch { --nr: var(--r-lg); }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .stats > .stat:nth-child(odd) { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: clamp(1rem, 2.5vw, 2.25rem); }
+  .stats > .stat:first-child { border-left: 0; padding-left: 0; }
+  .fan-item:nth-child(2), .fan-item:nth-last-child(2) { display: block; }
+  .hang > *:nth-child(n + 6) { display: block; }
+  .hang { --dk: 1; }                                  /* full drop lengths from tablet up; halved on phones */
+  .rail > * { flex-basis: clamp(280px, 42vw, 380px); }
+  /* modal becomes a centred card */
+  .modal { width: min(100% - 2rem, var(--modal-w, 480px)); margin: auto; border-radius: var(--r-lg); max-height: 88dvh; }
+  .modal.wide { --modal-w: 860px; }
+  .modal[open] { animation-name: pop-in; }
+  .modal-body { padding: 2rem; }
+  .modal-body::before { display: none; }
+  .toast-zone { left: auto; right: 1.5rem; bottom: 1.5rem; transform: none; }
+  .cookie { right: auto; left: 1.5rem; bottom: 1.5rem; }
+}
+@media (min-width: 960px) {
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+  .bento > .w2 { grid-column: span 2; }
+  .bento > .w3 { grid-column: span 3; }
+  .bento > .w4 { grid-column: span 4; }
+  .nav-links { display: flex; }
+  .nav-toggle { display: none; }
+  .fan-item:nth-child(1), .fan-item:nth-last-child(1) { display: block; }
+  .rail > * { flex-basis: clamp(280px, 30vw, 380px); }
+  .action-bar { display: none; }
+  body:has(.action-bar) { padding-bottom: 0; }
+  .to-top { bottom: 1.5rem; right: 1.5rem; }
+  .fab { right: 1.5rem; bottom: 1.5rem; }
+  .fab ~ .to-top, .to-top:has(~ .fab) { bottom: 5.5rem; }
+  .only-desktop { display: revert !important; }
+  .only-mobile { display: none !important; }
+}
+@media (min-width: 1600px) {
+  :root { --maxw: 1360px; }
+}
+/* touch devices: no hover lift, so nothing sticks after a tap */
+@media (hover: none) {
+  .btn:hover, .card.hover:hover { transform: none; box-shadow: none; }
+  .media.zoom:hover > img { transform: none; }
+}
+
+
+/* ==========================================================================
+   DIRECTION + PALETTE TOKENS  (re-theme the whole template from this block)
+   Direction: Electric Commerce.  Palette: 22 "Crimson Sport".
+   ========================================================================== */
+:root {
+  /* colour: Crimson Sport */
+  --bg: #ffffff; --surface: #f4f4f4; --ink: #101010; --muted: #555555; --line: #e3e3e3;
+  --brand: #d81f26; --on-brand: #ffffff; --accent: #ffd400; --on-accent: #101010;
+  --paper: #ffffff;                      /* pure white for cards on tinted sections */
+
+  /* type: Archivo (headings) + Inter (body) */
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --weight-display: 700; --track-tight: -0.04em;
+  --weight-light: 300; --weight-bold: 800;   /* the light / bold mix in section titles */
+
+  /* shape: sharp 2 to 8px radii, rectangular buttons */
+  --r-sm: 2px; --r-md: 4px; --r-lg: 6px; --r-xl: 8px;
+}
+
+
+/* ==========================================================================
+   PAGE-SPECIFIC CSS  (mobile first: phone layout first, then min-width steps)
+   ========================================================================== */
+
+/* ---------- A. Electric Commerce overrides: sharp, uppercase, rectangular ---------- */
+.btn { border-radius: var(--r-sm); min-height: 48px; padding: 0.8rem 1.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: normal; text-align: center; line-height: 1.25; }
+.btn.ghost { color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.btn.sm { min-height: 44px; padding: 0.6rem 1rem; }
+.eyebrow, .badge, .tabs, .tabs > button, .choices span { border-radius: var(--r-sm); }
+.icon-tile { border-radius: var(--r-md); }
+.faq summary::after { border-radius: var(--r-sm); }
+.link { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; font-weight: 700; }
+.chip { min-height: 44px; background: transparent; color: var(--ink); border-color: var(--ink); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.chip:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.stars { color: currentColor; letter-spacing: 0.15em; }
+.modal h2 { text-transform: uppercase; font-weight: var(--weight-bold); letter-spacing: -0.03em; }
+.modal .badge { text-transform: uppercase; letter-spacing: 0.08em; }
+.drawer-links a { text-transform: uppercase; font-weight: var(--weight-bold); }
+.surface-band { background: var(--surface); }
+
+/* section titles: uppercase, light weight mixed with bold in one line */
+.sec-title { font-size: clamp(2rem, 1.1rem + 3.7vw, 4rem); line-height: 0.98; text-transform: uppercase; font-weight: var(--weight-light); letter-spacing: -0.035em; }
+.sec-title b { font-weight: var(--weight-bold); }
+.sec-title .hl { font-weight: var(--weight-bold); }
+.sec-head { display: grid; gap: 1.25rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.sec-head .lead { max-width: 34rem; }
+.band-dark .label[data-prefix]::before, .sched .label[data-prefix]::before { color: currentColor; opacity: 0.6; }
+
+/* ---------- B. Header and nav ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); transition: background 0.3s, box-shadow 0.3s; }
+.site-header.is-stuck { background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.nav { padding-block: 0.7rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; }
+.brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--brand); color: var(--on-brand); font-size: 1.35rem; }
+.brand b { display: block; font-family: var(--font-display); font-weight: var(--weight-bold); font-size: 1.2rem; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; }
+.brand small { display: block; margin-top: 4px; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.nav-links { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; font-weight: 700; }
+.nav-links a { position: relative; padding-block: 0.4rem; }
+.nav-links a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--brand); }
+.nav-right { --gap: 0.9rem; flex-wrap: nowrap; }
+.nav-cta, .nav-phone { display: none; }
+
+/* ---------- C. Hero (H8 commerce variant) ---------- */
+.hero { position: relative; padding-top: clamp(1rem, 3vw, 2.25rem); }
+.hero-grid { position: relative; display: grid; gap: 1.75rem; }
+.hero-copy { position: relative; z-index: 3; display: grid; gap: 1.25rem; align-content: start; }
+.hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; color: var(--muted); }
+.hero-kicker::before { content: ""; width: 9px; height: 9px; background: var(--brand); border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 20%, transparent); }
+.hero-title { font-size: clamp(2rem, 0.2rem + 8.4vw, 3.6rem); line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase; font-weight: var(--weight-bold); text-shadow: 0 0 0.3em color-mix(in srgb, var(--paper) 75%, transparent); }
+.hero-title .line { display: block; }
+.hero-title .lt { font-weight: var(--weight-light); }
+.hero-title .hl { color: var(--brand); }
+/* inline image pill sitting inside the headline */
+.pill-img { display: inline-block; height: 0.74em; aspect-ratio: 2.1 / 1; border-radius: var(--r-pill); vertical-align: -0.04em; margin-inline: 0.06em; }
+.hero .lead { max-width: 30rem; }
+.hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; font-size: var(--fs-sm); color: var(--muted); }
+.hero-proof .avatars > * { background: var(--ink); color: var(--paper); border-color: var(--bg); }
+.hero-proof b { color: var(--ink); }
+.hero-visual { position: relative; margin-right: calc(-1 * var(--gutter)); aspect-ratio: 4 / 4.3; border-radius: var(--r-xl) 0 0 var(--r-xl); }
+.hero .callout { background: var(--paper); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); z-index: 2; }
+.hero .callout::before { background: var(--paper); }
+.hero .callout::after { background: var(--paper); box-shadow: 0 0 0 4px color-mix(in srgb, var(--paper) 35%, transparent); }
+/* crossing ribbons: the divider under the hero. Ink ribbon crosses the brand ribbon. */
+.ribbons { position: relative; z-index: 2; margin-top: 1.25rem; }
+.ribbon + .ribbon { background: var(--ink); color: var(--paper); }
+
+/* ---------- D. Programmes (grey band, product-style cards with status badges) ---------- */
+.filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.prog { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.25rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s; }
+.prog:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: var(--ink); }
+.prog-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sport-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sport-tag .ti { color: var(--brand); }
+.status { padding: 0.3rem 0.55rem; border-radius: var(--r-sm); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--ink); color: var(--paper); }
+.status.few { background: var(--brand); color: var(--on-brand); }
+.status.wait { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.prog-age { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: clamp(3.4rem, 2.4rem + 3.4vw, 4.9rem); line-height: 0.9; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px var(--ink); transition: color 0.3s; }
+.prog:hover .prog-age { color: var(--brand); -webkit-text-stroke-color: var(--brand); }
+.prog-age small { margin-left: 0.5rem; font-size: 0.26em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); -webkit-text-stroke: 0; }
+.prog h3 { font-size: 1.2rem; font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: -0.01em; }
+.prog-meta { display: grid; gap: 0.4rem; font-size: var(--fs-sm); color: var(--muted); }
+.prog-meta li { display: flex; align-items: center; gap: 0.55rem; }
+.prog-meta .ti { color: var(--ink); }
+.prog-foot { margin-top: auto; display: grid; gap: 0.7rem; padding-top: 0.6rem; }
+.prog-foot .link { justify-self: start; }
+.prog-grid.rail > * { flex-basis: 84%; }
+
+/* ---------- E. Coaches (white, sticky side column, offset tall photo cards) ---------- */
+.coach-wrap { display: grid; gap: 2rem; }
+.coach-side { display: grid; gap: 1.25rem; align-content: start; }
+.coach-facts { display: grid; gap: 0.75rem; }
+.coach-facts li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: var(--fs-sm); }
+.coach-facts .ti { color: var(--brand); font-size: 1.4rem; flex: none; }
+.coach-grid { display: grid; gap: 1.25rem; align-items: start; }
+.coach { display: grid; gap: 0.9rem; align-content: start; }
+.coach .media .caption b { display: block; font-family: var(--font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: -0.01em; }
+.coach .media .caption span.role { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-top: 0.2rem; }
+.coach p { font-size: var(--fs-sm); color: var(--muted); }
+.coach-grid.rail > * { flex-basis: 78%; }
+
+/* ---------- F. Schedule (brand-colour band, day tabs, row cards) ---------- */
+.sched { background: var(--brand); color: var(--on-brand); }
+.sched-head { display: grid; gap: 1rem; margin-bottom: 1.75rem; }
+.sched-head .arrow-line { display: none; }
+.sched-head p { max-width: 30rem; }
+.sched .tabs { display: flex; overflow-x: auto; max-width: 100%; background: color-mix(in srgb, var(--ink) 28%, transparent); border-color: transparent; scrollbar-width: none; }
+.sched .tabs::-webkit-scrollbar { display: none; }
+.sched .tabs > button { flex: none; color: var(--on-brand); min-height: 44px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+.sched .tabs > button[aria-selected="true"] { background: var(--paper); color: var(--ink); }
+.slots { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.slot-cols { display: none; }
+.slot { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "time age" "name name" "coach coach" "act act"; gap: 0.5rem 0.75rem; align-items: center; padding: 1.1rem; background: var(--paper); color: var(--ink); border-radius: var(--r-lg); }
+.slot .time { grid-area: time; font-family: var(--font-display); font-weight: var(--weight-bold); font-size: 1.3rem; letter-spacing: -0.03em; }
+.slot .age { grid-area: age; justify-self: end; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.55rem; background: var(--surface); border-radius: var(--r-sm); }
+.slot .what { grid-area: name; }
+.slot .what b { display: block; font-family: var(--font-display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: -0.01em; }
+.slot .what span { font-size: var(--fs-sm); color: var(--muted); }
+.slot .coach-name { grid-area: coach; font-size: var(--fs-sm); color: var(--muted); display: flex; gap: 0.5rem; align-items: center; }
+.slot .btn { grid-area: act; }
+.sched-note { margin-top: 1.25rem; font-size: var(--fs-sm); display: flex; gap: 0.6rem; align-items: center; opacity: 0.9; }
+
+/* ---------- G. Achievements (black stats band, vertical rules) ---------- */
+.band-dark { background: var(--ink); color: var(--paper); }
+.band-dark .sec-title .lt { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.band-dark .lead { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.band-dark .stats { margin-block: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(1.75rem, 4vw, 2.75rem); border-block: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); }
+.band-dark .stat b { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem); font-weight: var(--weight-bold); }
+.band-dark .stat.hot b { color: var(--accent); }
+.band-dark .stat span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.honours-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.honours li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.25rem 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent); }
+.honours .yr { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: 1.15rem; }
+.honours .what { font-weight: 600; }
+.honours .tag { grid-column: 2; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 62%, transparent); }
+
+/* ---------- H. Facilities (white, masonry gallery bleeding right, click opens modal) ---------- */
+.fac-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-bottom: 2rem; text-align: left; }
+.fac-facts li { display: flex; gap: 0.6rem; align-items: center; font-size: var(--fs-sm); font-weight: 600; }
+.fac-facts .ti { color: var(--brand); font-size: 1.5rem; flex: none; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(130px, 34vw, 210px); grid-auto-flow: dense; gap: 0.6rem; }
+.tile { display: block; width: 100%; height: 100%; padding: 0; text-align: left; }
+.tile.tall { grid-row: span 2; }
+.tile .caption { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.5rem; padding: 2.5rem 0.9rem 0.9rem; }
+.tile .caption b { font-family: var(--font-display); font-size: 0.95rem; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.1; }
+.tile .plus { display: grid; place-items: center; width: 32px; height: 32px; flex: none; background: var(--paper); color: var(--ink); border-radius: var(--r-md); transition: transform 0.4s var(--ease), background 0.2s; }
+.tile:hover .plus { transform: rotate(90deg); background: var(--brand); color: var(--on-brand); }
+
+/* ---------- I. Fees (grey band, lifted recommended plan) ---------- */
+.plans { display: grid; gap: 1.25rem; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.25rem, 2.4vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.plan.pop { order: -1; background: var(--brand); color: var(--on-brand); border-color: var(--brand); box-shadow: var(--shadow-lift); }
+.plan .pop-tag { align-self: flex-start; padding: 0.3rem 0.6rem; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.plan h3 { font-size: 1.25rem; font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: -0.01em; }
+.plan .for { font-size: var(--fs-sm); color: var(--muted); }
+.plan.pop .for { color: color-mix(in srgb, currentColor 80%, transparent); }
+.price { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: clamp(2.8rem, 2rem + 2.6vw, 3.75rem); letter-spacing: -0.05em; line-height: 1; }
+.price small { font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; opacity: 0.7; margin-left: 0.3rem; }
+.plan ul { display: grid; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: var(--fs-sm); }
+.plan li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.plan li .ti { flex: none; margin-top: 0.1rem; }
+.plan .plan-foot { margin-top: auto; display: grid; gap: 0.75rem; padding-top: 0.5rem; }
+.plan .plan-foot .link { justify-self: start; }
+.plan.pop .btn { background: var(--paper); color: var(--ink); }
+.fee-note { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; font-size: var(--fs-sm); color: var(--muted); }
+.fee-note .ti { color: var(--ink); }
+
+/* ---------- J. Stories (white, brand-fill featured quote + two cards) ---------- */
+.story-grid { display: grid; gap: 1rem; }
+.story { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.25rem, 2.4vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.story blockquote { font-size: 1.05rem; line-height: 1.5; }
+.story .who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; font-size: var(--fs-sm); }
+.story .who b { display: block; }
+.story .who span.meta { color: var(--muted); }
+.story .link { justify-self: start; }
+.story.feature { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.story.feature .who span.meta { color: color-mix(in srgb, currentColor 78%, transparent); }
+.story.feature blockquote { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2.1rem); line-height: 1.2; letter-spacing: -0.025em; }
+.story .qmark { font-size: 3rem; opacity: 0.35; }
+
+/* ---------- K. FAQ (grey band, sticky heading, line accordion) ---------- */
+.faq-wrap { display: grid; gap: 2rem; }
+.faq summary { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: -0.01em; }
+.faq-side { display: grid; gap: 1.25rem; align-content: start; }
+
+/* ---------- L. Trial CTA (accent island, photo bleeding out of the corner) ---------- */
+.cta-island { --pad: clamp(1.5rem, 5vw, 4rem); position: relative; display: grid; gap: 2rem; padding: var(--pad); background: var(--accent); color: var(--on-accent); border-radius: var(--r-xl); overflow: hidden; }
+.cta-island .btn { background: var(--ink); color: var(--paper); }
+.cta-island .btn.ghost { background: transparent; color: var(--ink); }
+.cta-island .lead { color: color-mix(in srgb, var(--ink) 78%, transparent); max-width: 30rem; }
+.cta-ticks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: var(--fs-sm); font-weight: 600; }
+.cta-ticks li { display: flex; align-items: center; gap: 0.4rem; }
+.cta-photo { margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)); aspect-ratio: 16 / 10; border-radius: 0; }
+
+/* ---------- M. Footer (ink, giant cropped wordmark at the bottom edge) ---------- */
+.site-footer { background: var(--ink); color: var(--paper); padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(5.5rem, 17vw, 15rem); }
+.foot-grid { display: grid; gap: 2rem; }
+.foot-grid h3 { font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.9rem; color: color-mix(in srgb, var(--paper) 60%, transparent); }
+.foot-grid ul { display: grid; gap: 0.5rem; font-size: var(--fs-sm); }
+.foot-grid a { color: color-mix(in srgb, var(--paper) 82%, transparent); transition: color 0.2s; }
+.foot-grid a:hover { color: var(--paper); }
+.foot-grid li { display: flex; gap: 0.55rem; align-items: flex-start; }
+.foot-brand p { max-width: 24rem; margin-top: 1rem; font-size: var(--fs-sm); color: color-mix(in srgb, var(--paper) 68%, transparent); }
+.foot-brand .brand small { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+.socials { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+.socials a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); border-radius: var(--r-md); }
+.socials a:hover { background: var(--paper); color: var(--ink); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--paper) 20%, transparent); font-size: var(--fs-xs); color: color-mix(in srgb, var(--paper) 62%, transparent); }
+.foot-bottom nav { display: flex; gap: 1.25rem; }
+.ghost-word.wordmark { bottom: -0.17em; font-size: clamp(4.5rem, 20vw, 23rem); font-weight: var(--weight-bold); letter-spacing: -0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 11%, transparent); }
+
+/* ---------- N. Form and modal details ---------- */
+.modal .form { gap: 1rem; }
+.modal-body .row-sm { --gap: 0.6rem; flex-wrap: nowrap; align-items: flex-start; }
+
+/* ==========================================================================
+   Steps up from the phone layout
+   ========================================================================== */
+@media (min-width: 480px) {
+  .fac-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 640px) {
+  .prog-grid.rail, .coach-grid.rail { display: grid; overflow: visible; margin-right: 0; padding-right: 0; }
+  .prog-grid.rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prog-grid.rail > *, .coach-grid.rail > * { flex-basis: auto; }
+  .coach-grid.rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan.pop { order: 0; }
+  .honours li { grid-template-columns: 5rem 1fr auto; }
+  .honours .tag { grid-column: auto; }
+  .gallery { gap: 0.9rem; }
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story.feature { grid-column: 1 / -1; }
+  .cta-photo { aspect-ratio: 16 / 7; }
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .nav-cta { display: inline-flex; }
+  .sec-head.split-head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; }
+
+  /* hero: headline spans the wrap, photo is pulled up beside it, bleeds right and crosses the ribbons */
+  .hero-grid { min-height: clamp(540px, 42vw, 680px); align-items: start; }
+  .hero-copy { gap: 1.5rem; }
+  .hero-title { font-size: clamp(3.2rem, 0.2rem + 5.9vw, 6.4rem); }
+  .hero-title .line { white-space: nowrap; }
+  .hero-copy > .lead, .hero-copy > .btn-row, .hero-copy > .hero-proof { max-width: 30rem; }
+  .hero-visual { position: absolute; z-index: 1; top: 0; bottom: -3rem; right: calc(50% - 50vw); width: clamp(420px, 45vw, 840px); margin-right: 0; aspect-ratio: auto; }
+  .hero-visual > img { height: 100%; }
+  .ribbons { margin-top: 3.25rem; }
+
+  .prog-grid.rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .coach-wrap { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); gap: 3.5rem; align-items: start; }
+  .coach-side { position: sticky; top: 6.5rem; }
+  .coach-grid > :nth-child(2) { margin-top: 3.5rem; }
+  .coach-grid > :nth-child(3) { margin-top: 1.5rem; }
+
+  .sched-head { grid-template-columns: auto 1fr minmax(0, 24rem); align-items: center; gap: 2rem; }
+  .sched-head .arrow-line { display: block; }
+  .slot-cols { display: grid; grid-template-columns: 9.5rem minmax(0, 1.7fr) 6.5rem minmax(0, 1fr) 15rem; gap: 1rem; padding: 0 1.5rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; opacity: 0.85; }
+  .slot { grid-template-columns: 9.5rem minmax(0, 1.7fr) 6.5rem minmax(0, 1fr) 15rem; grid-template-areas: "time name age coach act"; gap: 1rem; padding: 1rem 1.5rem; }
+  .slot .age { justify-self: start; }
+  .slot .btn { min-height: 44px; }
+
+  .honours li { grid-template-columns: 6rem 1fr 15rem; }
+  .honours .tag { text-align: right; }
+
+  /* gallery: two tall columns and two stacked columns, running off the right edge */
+  .gallery { grid-template-columns: 1.1fr 1fr 1.05fr 1.25fr; grid-auto-rows: 215px; margin-right: calc(50% - 50vw); }
+  .gallery > :nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  .gallery > :nth-child(2) { grid-column: 2; grid-row: 1; }
+  .gallery > :nth-child(3) { grid-column: 2; grid-row: 2; }
+  .gallery > :nth-child(4) { grid-column: 3; grid-row: 1 / span 2; }
+  .gallery > :nth-child(5) { grid-column: 4; grid-row: 1; }
+  .gallery > :nth-child(6) { grid-column: 4; grid-row: 2; }
+  .gallery > .tile { border-radius: var(--r-lg); }
+  .gallery > :nth-child(5), .gallery > :nth-child(6) { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+
+  .plan.pop { transform: translateY(-14px); }
+
+  .story-grid { grid-template-columns: 1.3fr 1fr; }
+  .story.feature { grid-column: 1; grid-row: 1 / span 2; justify-content: space-between; }
+
+  .faq-wrap { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 4rem; align-items: start; }
+  .faq-side { position: sticky; top: 6.5rem; }
+
+  .cta-island { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; }
+  .cta-photo { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; aspect-ratio: auto; align-self: stretch; border-radius: var(--r-xl) 0 0 var(--r-xl); min-height: 380px; }
+
+  .foot-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 3rem; }
+}
+@media (min-width: 1200px) {
+  .nav-phone { display: inline-flex; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== SECTION: Nav ===== -->
+  <header class="site-header" id="top" data-nav>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Strikers Sports Academy, home">
+        <span class="brand-mark" aria-hidden="true"><i class="ti ti-ball-football"></i></span>
+        <span><b>Strikers</b><small>Sports Academy</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#programmes">Programmes</a>
+        <a href="#coaches">Coaches</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#fees">Fees</a>
+      </nav>
+      <div class="row nav-right">
+        <a class="nav-phone link no-arrow" href="tel:+919876543210"><i class="ti ti-phone" aria-hidden="true"></i> +91 98765 43210</a>
+        <a class="btn nav-cta" href="#trial" data-modal-open="#book">Book a free trial session</a>
+        <button class="nav-toggle" data-modal-open="#menu" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== SECTION: Hero ===== -->
+    <section class="hero" id="hero" data-hero>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker label">Admissions open · Chennai · Ages 6 to 18</p>
+          <h1 class="hero-title">
+            <span class="line lt">Where <span class="hl">young</span> <span class="media tone-cool pill-img"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=420&h=200&q=75" alt="" width="420" height="200" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/pill/420/200'"></span></span>
+            <span class="line">Players become</span>
+            <span class="line hl">Strikers</span>
+          </h1>
+          <p class="lead">Football, cricket and athletics coaching in Chennai: small groups, certified coaches and a first session that costs nothing.</p>
+          <div class="btn-row">
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn ghost" href="#programmes">View programmes</a>
+          </div>
+          <div class="hero-proof">
+            <span class="avatars" aria-hidden="true"><span>AS</span><span>RK</span><span>DN</span><span>+</span></span>
+            <span><b>4.9 / 5</b> from 210 parents <span class="sample">Sample</span></span>
+            <span><i class="ti ti-shield-check" aria-hidden="true"></i> Free first session, no kit needed</span>
+          </div>
+        </div>
+        <figure class="hero-visual media tone-cool">
+          <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1400&h=1500&q=75" alt="Coach talking to a group of young footballers on the pitch" width="1400" height="1500" fetchpriority="high" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hero/1400/1500'">
+          <span class="callout" style="--x:56%;--y:20%">Max 12 players<br>per coach</span>
+          <span class="callout" style="--x:50%;--y:76%">Floodlit turf<br>and net lanes</span>
+        </figure>
+      </div>
+      <div class="ribbons" aria-hidden="true">
+        <div class="ribbon"><div class="marquee plain"><div class="marquee-track" style="--gap:1.5rem"><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Football</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span></div></div></div>
+        <div class="ribbon"><div class="marquee plain reverse"><div class="marquee-track" style="--gap:1.5rem"><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span><span>Free trial session</span><span>/</span><span>Ages 6 to 18</span><span>/</span><span>Cricket</span><span>/</span><span>Athletics</span><span>/</span><span>Football</span><span>/</span><span>Chennai</span><span>/</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Programmes by age and level ===== -->
+    <section class="section-lg surface-band" id="programmes">
+      <div class="wrap">
+        <header class="sec-head split-head">
+          <div class="stack" style="--gap:.9rem">
+            <p class="label" data-prefix="/">Programmes by age and level</p>
+            <h2 class="sec-title"><span class="lt">Find the right</span> <b>group for your child</b></h2>
+          </div>
+          <div class="stack" style="--gap:.75rem">
+            <p class="lead">Six groups across three sports. Every child is placed by age first, then by level, and can move up each term.</p>
+            <p><span class="sample">Sample</span> programmes and timings</p>
+          </div>
+        </header>
+        <div class="filter-row" role="group" aria-label="Filter programmes by sport" data-filter-group="#prog-grid">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="football" aria-pressed="false">Football</button>
+          <button type="button" class="chip" data-filter="cricket" aria-pressed="false">Cricket</button>
+          <button type="button" class="chip" data-filter="athletics" aria-pressed="false">Athletics</button>
+        </div>
+        <div class="prog-grid rail" id="prog-grid">
+        <article class="prog" data-sport="football cricket athletics">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-run" aria-hidden="true"></i> Multi-sport</span><span class="status ">Open</span></div>
+          <p class="prog-age" aria-label="Ages 6–8">6–8<small>yrs</small></p>
+          <h3>Little Strikers</h3>
+          <p class="muted small clamp">A first taste of everything: running, throwing, catching and small-sided football and cricket games, built around play.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Mon, Wed and Sat</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 5:00 pm (Sat 7:00 am)</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> Beginner</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-little" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        <article class="prog" data-sport="football">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-ball-football" aria-hidden="true"></i> Football</span><span class="status few">Few spots</span></div>
+          <p class="prog-age" aria-label="Ages 9–12">9–12<small>yrs</small></p>
+          <h3>Football Juniors</h3>
+          <p class="muted small clamp">First touch, passing and positioning on a floodlit turf, with a match day every Saturday.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Mon, Wed and Sat</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 5:30 pm (Sat 8:30 am)</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> Beginner to intermediate</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-fjr" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        <article class="prog" data-sport="football">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-ball-football" aria-hidden="true"></i> Football</span><span class="status wait">Waitlist</span></div>
+          <p class="prog-age" aria-label="Ages 13–18">13–18<small>yrs</small></p>
+          <h3>Football Elite</h3>
+          <p class="muted small clamp">Position-specific training, video review and fixtures for players aiming at school, district and state squads.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Tue, Thu and Sat</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 6:00 pm (Sat 8:30 am)</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> Advanced</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-fel" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        <article class="prog" data-sport="cricket">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-target" aria-hidden="true"></i> Cricket</span><span class="status ">Open</span></div>
+          <p class="prog-age" aria-label="Ages 9–12">9–12<small>yrs</small></p>
+          <h3>Cricket Juniors</h3>
+          <p class="muted small clamp">Grip, stance and bowling action on proper net lanes, with batting and fielding games in every session.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Tue and Thu</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 5:30 pm</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> Beginner to intermediate</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-cjr" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        <article class="prog" data-sport="cricket">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-target" aria-hidden="true"></i> Cricket</span><span class="status few">Few spots</span></div>
+          <p class="prog-age" aria-label="Ages 13–18">13–18<small>yrs</small></p>
+          <h3>Cricket Elite</h3>
+          <p class="muted small clamp">Net sessions against pace and spin, match scenarios and filmed technique reviews every month.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Mon, Fri and Sat</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 6:00 pm (Sat 8:30 am)</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> Advanced</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-cel" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        <article class="prog" data-sport="athletics">
+          <div class="prog-top"><span class="sport-tag"><i class="ti ti-stopwatch" aria-hidden="true"></i> Athletics</span><span class="status ">Open</span></div>
+          <p class="prog-age" aria-label="Ages 10–18">10–18<small>yrs</small></p>
+          <h3>Track and Field</h3>
+          <p class="muted small clamp">Sprint starts, relays, jumps and throws on a 200m track, with timed trials every term.</p>
+          <ul class="prog-meta">
+            <li><i class="ti ti-calendar-event" aria-hidden="true"></i> Tue, Thu and Sat</li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i> 5:00 pm (Sat 7:30 am)</li>
+            <li><i class="ti ti-users" aria-hidden="true"></i> All levels</li>
+          </ul>
+          <div class="prog-foot">
+            <a class="link" href="#programmes" data-more="#more-prog-trk" data-modal-open="#more">Read more</a>
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Coaches ===== -->
+    <section class="section-lg" id="coaches">
+      <div class="wrap coach-wrap">
+        <div class="coach-side">
+          <p class="label" data-prefix="/">Coaching staff</p>
+          <h2 class="sec-title"><span class="lt">Coached by</span> <b>people who have played it</b></h2>
+          <p class="lead">Every coach is certified, first-aid trained and has signed our child-safeguarding policy. Nobody coaches more than twelve children at a time.</p>
+          <ul class="coach-facts">
+            <li><i class="ti ti-certificate" aria-hidden="true"></i><span><b>Certified</b><br>Recognised coaching badges in every sport</span></li>
+            <li><i class="ti ti-first-aid-kit" aria-hidden="true"></i><span><b>Safe</b><br>First aid on site and a physio twice a week</span></li>
+          </ul>
+          <div class="btn-row"><a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a></div>
+        </div>
+        <div class="coach-grid rail">
+          <article class="coach">
+            <figure class="media tone-cool ratio-tall scrim zoom">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=640&h=940&q=75&crop=faces" alt="Portrait of the head football coach" width="640" height="940" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coach-rao/640/940'">
+              <figcaption class="caption"><b>Karthik Rao</b> <span class="sample">Sample</span><span class="role">Head of football</span></figcaption>
+            </figure>
+            <p class="clamp">Twelve years coaching school and district sides. Believes every child should touch the ball a hundred times a session.</p>
+            <a class="link" href="#coaches" data-more="#more-coach-rao" data-modal-open="#more">Read more</a>
+          </article>
+          <article class="coach">
+            <figure class="media tone-cool ratio-tall scrim zoom">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=640&h=940&q=75&crop=faces" alt="Portrait of the head cricket coach" width="640" height="940" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coach-iyer/640/940'">
+              <figcaption class="caption"><b>Meera Iyer</b> <span class="sample">Sample</span><span class="role">Head of cricket</span></figcaption>
+            </figure>
+            <p class="clamp">Former state-level player. Films every net session so players can see their own technique, not just hear about it.</p>
+            <a class="link" href="#coaches" data-more="#more-coach-iyer" data-modal-open="#more">Read more</a>
+          </article>
+          <article class="coach">
+            <figure class="media tone-cool ratio-tall scrim zoom">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=640&h=940&q=75&crop=faces" alt="Portrait of the head athletics coach" width="640" height="940" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coach-kumar/640/940'">
+              <figcaption class="caption"><b>Dinesh Kumar</b> <span class="sample">Sample</span><span class="role">Head of athletics</span></figcaption>
+            </figure>
+            <p class="clamp">Sprint and relay specialist who has taken athletes to state meets. Keeps every training block measured against personal bests.</p>
+            <a class="link" href="#coaches" data-more="#more-coach-kumar" data-modal-open="#more">Read more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Schedule ===== -->
+    <section class="section-lg sched" id="schedule" data-tabs-root>
+      <div class="wrap">
+        <header class="sched-head">
+          <h2 class="sec-title"><span class="lt">This week</span> <b>on the pitch</b></h2>
+          <span class="arrow-line" aria-hidden="true"></span>
+          <p>Pick a day, find your child's group and book a free trial for any session. <span class="sample">Sample</span> timetable</p>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Day of the week"><button role="tab" type="button" aria-selected="true" data-tab-target="mon">Mon</button><button role="tab" type="button" aria-selected="false" data-tab-target="tue">Tue</button><button role="tab" type="button" aria-selected="false" data-tab-target="wed">Wed</button><button role="tab" type="button" aria-selected="false" data-tab-target="thu">Thu</button><button role="tab" type="button" aria-selected="false" data-tab-target="fri">Fri</button><button role="tab" type="button" aria-selected="false" data-tab-target="sat">Sat</button></div>
+        <div class="slot-cols" aria-hidden="true"><span>Time</span><span>Session</span><span>Ages</span><span>Coach</span><span></span></div>
+        <div class="slots" role="tabpanel" data-tab-panel="mon">
+          <div class="slot">
+            <span class="time">5:00 – 6:15 pm</span>
+            <span class="age">Ages 6–8</span>
+            <span class="what"><b>Little Strikers</b><span>Multi-sport · Turf B</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">5:30 – 7:00 pm</span>
+            <span class="age">Ages 9–12</span>
+            <span class="what"><b>Football Juniors</b><span>Football · Turf A</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">6:00 – 7:30 pm</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Cricket Elite nets</b><span>Cricket · Net lanes 1 to 6</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <div class="slots" role="tabpanel" data-tab-panel="tue" hidden>
+          <div class="slot">
+            <span class="time">5:00 – 6:15 pm</span>
+            <span class="age">Ages 10–18</span>
+            <span class="what"><b>Track and Field</b><span>Athletics · 200m track</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Dinesh Kumar</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">5:30 – 7:00 pm</span>
+            <span class="age">Ages 9–12</span>
+            <span class="what"><b>Cricket Juniors</b><span>Cricket · Net lanes 1 to 4</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">6:00 – 7:30 pm</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Football Elite</b><span>Football · Turf A</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <div class="slots" role="tabpanel" data-tab-panel="wed" hidden>
+          <div class="slot">
+            <span class="time">5:00 – 6:15 pm</span>
+            <span class="age">Ages 6–8</span>
+            <span class="what"><b>Little Strikers</b><span>Multi-sport · Turf B</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">5:30 – 7:00 pm</span>
+            <span class="age">Ages 9–12</span>
+            <span class="what"><b>Football Juniors</b><span>Football · Turf A</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">6:00 – 7:15 pm</span>
+            <span class="age">Ages 14–18</span>
+            <span class="what"><b>Speed and strength</b><span>Athletics · Gym and track</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Dinesh Kumar</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <div class="slots" role="tabpanel" data-tab-panel="thu" hidden>
+          <div class="slot">
+            <span class="time">5:00 – 6:15 pm</span>
+            <span class="age">Ages 10–18</span>
+            <span class="what"><b>Track and Field</b><span>Athletics · 200m track</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Dinesh Kumar</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">5:30 – 7:00 pm</span>
+            <span class="age">Ages 9–12</span>
+            <span class="what"><b>Cricket Juniors</b><span>Cricket · Net lanes 1 to 4</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">6:00 – 7:30 pm</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Football Elite</b><span>Football · Turf A</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <div class="slots" role="tabpanel" data-tab-panel="fri" hidden>
+          <div class="slot">
+            <span class="time">5:30 – 7:00 pm</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Cricket Elite nets</b><span>Cricket · Net lanes 1 to 6</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">6:00 – 7:00 pm</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Video review clinic</b><span>All sports · Analysis suite</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <div class="slots" role="tabpanel" data-tab-panel="sat" hidden>
+          <div class="slot">
+            <span class="time">7:00 – 8:15 am</span>
+            <span class="age">Ages 6–8</span>
+            <span class="what"><b>Little Strikers</b><span>Multi-sport · Turf B</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">7:30 – 9:00 am</span>
+            <span class="age">Ages 10–18</span>
+            <span class="what"><b>Track and Field</b><span>Athletics · 200m track</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Dinesh Kumar</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">8:30 – 10:30 am</span>
+            <span class="age">Ages 9–18</span>
+            <span class="what"><b>Football match day</b><span>Football · Turf A</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Karthik Rao</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+          <div class="slot">
+            <span class="time">8:30 – 10:30 am</span>
+            <span class="age">Ages 13–18</span>
+            <span class="what"><b>Cricket Elite match day</b><span>Cricket · Main nets</span></span>
+            <span class="coach-name"><i class="ti ti-user" aria-hidden="true"></i> Coach Meera Iyer</span>
+            <a class="btn sm" href="#trial" data-modal-open="#book">Book a free trial session</a>
+          </div>
+        </div>
+        <p class="sched-note"><i class="ti ti-info-circle" aria-hidden="true"></i> Sunday is a rest day. Sessions move indoors in heavy rain, and we message parents before 3 pm.</p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Achievements ===== -->
+    <section class="section-lg band-dark" id="achievements">
+      <div class="wrap">
+        <header class="sec-head split-head" style="margin-bottom:0">
+          <div class="stack" style="--gap:.9rem">
+            <p class="label" data-prefix="/">Track record</p>
+            <h2 class="sec-title"><span class="lt">Results that show</span> <b>in the cabinet</b></h2>
+          </div>
+          <p class="lead">Medals matter less than progress, but our players have earned both. <span class="sample">Sample</span> numbers</p>
+        </header>
+        <div class="stats">
+          <div class="stat"><b data-count="340" data-suffix="+">340+</b><span>Children trained since opening</span></div>
+          <div class="stat"><b data-count="11">11</b><span>Years on the pitch in Chennai</span></div>
+          <div class="stat hot"><b data-count="62">62</b><span>Medals and trophies won</span></div>
+          <div class="stat"><b data-count="18">18</b><span>Players in district squads</span></div>
+        </div>
+        <div class="honours-head"><p class="label">Recent honours</p><p><span class="sample">Sample</span> honours</p></div>
+        <ul class="honours">
+          <li><span class="yr">2025</span><span class="what">State Under-14 Football Cup, runners-up</span><span class="tag">Football</span></li>
+          <li><span class="yr">2025</span><span class="what">Chennai District Under-16 Cricket League, champions</span><span class="tag">Cricket</span></li>
+          <li><span class="yr">2024</span><span class="what">State Junior Athletics Meet, 11 medals</span><span class="tag">Athletics</span></li>
+          <li><span class="yr">2024</span><span class="what">Inter-Academy 7s Football Festival, champions</span><span class="tag">Football</span></li>
+          <li><span class="yr">2023</span><span class="what">Zonal School Cricket Trophy, semi-finalists</span><span class="tag">Cricket</span></li>
+          <li><span class="yr">2023</span><span class="what">Academy graduate selected for a state under-19 camp</span><span class="tag">Pathway</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Facilities gallery ===== -->
+    <section class="section-lg" id="facilities">
+      <div class="wrap">
+        <header class="sec-head center" style="--gap:1rem">
+          <p class="label" data-prefix="/">Facilities</p>
+          <h2 class="sec-title"><span class="lt">Everything a young athlete</span> <b>needs, on one site</b></h2>
+        </header>
+        <ul class="fac-facts">
+          <li><i class="ti ti-bulb" aria-hidden="true"></i> 3 floodlit turf pitches</li>
+          <li><i class="ti ti-target" aria-hidden="true"></i> 6 cricket net lanes</li>
+          <li><i class="ti ti-stopwatch" aria-hidden="true"></i> 200m running track</li>
+          <li><i class="ti ti-first-aid-kit" aria-hidden="true"></i> Physio room</li>
+        </ul>
+        <div class="gallery bleed-r">
+        <button type="button" class="tile media tone-cool zoom tall" data-more="#more-fac-gym" data-modal-open="#more" aria-label="Strength gym: view details">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1000&q=75" alt="Training gym with rows of equipment" width="700" height="1000" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-gym/700/1000'">
+          <span class="caption"><b>Strength gym</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        <button type="button" class="tile media tone-cool zoom" data-more="#more-fac-studio" data-modal-open="#more" aria-label="Movement studio: view details">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&h=520&q=75" alt="Athlete doing a floor exercise in a studio" width="800" height="520" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-studio/800/520'">
+          <span class="caption"><b>Movement studio</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        <button type="button" class="tile media tone-cool zoom" data-more="#more-fac-analysis" data-modal-open="#more" aria-label="Floodlit turf pitches: view details">
+          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&h=520&q=75" alt="Floodlit turf pitch during an evening session" width="800" height="520" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-analysis/800/520'">
+          <span class="caption"><b>Floodlit turf pitches</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        <button type="button" class="tile media tone-cool zoom tall" data-more="#more-fac-weights" data-modal-open="#more" aria-label="Running track: view details">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&h=1000&q=75" alt="Sprinter in the blocks on a running track" width="700" height="1000" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-weights/700/1000'">
+          <span class="caption"><b>Running track</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        <button type="button" class="tile media tone-cool zoom" data-more="#more-fac-class" data-modal-open="#more" aria-label="Cricket nets: view details">
+          <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=800&h=520&q=75" alt="Batter playing a shot on a cricket pitch" width="800" height="520" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-class/800/520'">
+          <span class="caption"><b>Cricket nets</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        <button type="button" class="tile media tone-cool zoom" data-more="#more-fac-recovery" data-modal-open="#more" aria-label="Match pitch: view details">
+          <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=800&h=520&q=75" alt="Two footballers competing for the ball in a match" width="800" height="520" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fac-recovery/800/520'">
+          <span class="caption"><b>Match pitch</b><span class="plus"><i class="ti ti-plus" aria-hidden="true"></i></span></span>
+        </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Fees ===== -->
+    <section class="section-lg surface-band" id="fees">
+      <div class="wrap">
+        <header class="sec-head split-head">
+          <div class="stack" style="--gap:.9rem">
+            <p class="label" data-prefix="/">Fees</p>
+            <h2 class="sec-title"><span class="lt">Simple monthly</span> <b>plans</b></h2>
+          </div>
+          <div class="stack" style="--gap:.75rem">
+            <p class="lead">Pay monthly in advance. The trial session is free, and 10 percent off for each additional sibling.</p>
+            <p><span class="sample">Sample</span> prices</p>
+          </div>
+        </header>
+        <div class="plans">
+        <article class="plan">
+          
+          <h3>Kickstart</h3>
+          <p class="for">One sport, two sessions a week</p>
+          <p class="price"><span aria-hidden="true">₹</span>2,400<small>per month</small></p>
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>2 sessions a week, 75 to 90 minutes</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>One sport of your choice</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Monthly match day</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Termly progress card</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>First aid on site</span></li></ul>
+          <div class="plan-foot">
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+            <a class="link" href="#fees" data-more="#more-plan-kick" data-modal-open="#more">Plan details</a>
+          </div>
+        </article>
+        <article class="plan pop">
+          <span class="pop-tag">Most popular</span>
+          <h3>Academy</h3>
+          <p class="for">Three sessions, weekly match day</p>
+          <p class="price"><span aria-hidden="true">₹</span>3,900<small>per month</small></p>
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>3 sessions a week</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Match day every Saturday</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Speed and fitness block</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Training kit included</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Termly parent review</span></li></ul>
+          <div class="plan-foot">
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+            <a class="link" href="#fees" data-more="#more-plan-acad" data-modal-open="#more">Plan details</a>
+          </div>
+        </article>
+        <article class="plan">
+          
+          <h3>Elite</h3>
+          <p class="for">Five sessions, two sports</p>
+          <p class="price"><span aria-hidden="true">₹</span>5,800<small>per month</small></p>
+          <ul><li><i class="ti ti-check" aria-hidden="true"></i><span>5 sessions a week, 2 sports</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Monthly one-to-one clinic</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Video analysis suite</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Selection-trial preparation</span></li><li><i class="ti ti-check" aria-hidden="true"></i><span>Kit and match gear included</span></li></ul>
+          <div class="plan-foot">
+            <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+            <a class="link" href="#fees" data-more="#more-plan-elite" data-modal-open="#more">Plan details</a>
+          </div>
+        </article>
+        </div>
+        <p class="fee-note"><span><i class="ti ti-receipt" aria-hidden="true"></i> One-time registration fee of ₹1,000</span><span><i class="ti ti-users" aria-hidden="true"></i> Sibling discount 10%</span><span><i class="ti ti-refresh" aria-hidden="true"></i> Change sport at the end of any term</span></p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Parent and player stories ===== -->
+    <section class="section-lg" id="stories">
+      <div class="wrap">
+        <header class="sec-head split-head">
+          <div class="stack" style="--gap:.9rem">
+            <p class="label" data-prefix="/">Parent and player stories</p>
+            <h2 class="sec-title"><span class="lt">In their</span> <b>own words</b></h2>
+          </div>
+          <p class="lead">Short notes from families who started with a free trial session. <span class="sample">Sample</span> reviews</p>
+        </header>
+        <div class="story-grid">
+        <article class="story feature">
+          <i class="ti ti-quote qmark" aria-hidden="true"></i>
+          <div class="stars" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+          <blockquote class="">Aarav was too shy to join any team. Eight months at Strikers and he is captain of his school side and asks when the next session is.</blockquote>
+          
+          <div class="who">
+            <span class="avatar media tone-cool" style="border-radius:50%"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&h=120&q=75&crop=faces" alt="Portrait of a parent" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/story-anita/120/120'"></span>
+            <span><b>Anita S. <span class="sample">Sample</span></b><span class="meta">Parent of Aarav, 11 · Football Juniors</span></span>
+          </div>
+        </article>
+        <article class="story">
+          
+          <div class="stars" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+          <blockquote class="clamp">Coach Meera films my nets every week. Seeing my own backlift on screen fixed in six weeks what I had been told for two years.</blockquote>
+          <a class="link" href="#stories" data-more="#more-story-rohan" data-modal-open="#more">Read more</a>
+          <div class="who">
+            <span class="avatar media tone-cool" style="border-radius:50%"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=75&crop=faces" alt="Portrait of a young player" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/story-rohan/120/120'"></span>
+            <span><b>Rohan K. <span class="sample">Sample</span></b><span class="meta">Player, 15 · Cricket Elite</span></span>
+          </div>
+        </article>
+        <article class="story">
+          
+          <div class="stars" aria-label="5 out of 5 stars"><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i><i class="ti ti-star-filled" aria-hidden="true"></i></div>
+          <blockquote class="clamp">Saturday trials are against her own best time, not other children. She comes home talking about beating herself, not anyone else.</blockquote>
+          <a class="link" href="#stories" data-more="#more-story-divya" data-modal-open="#more">Read more</a>
+          <div class="who">
+            <span class="avatar media tone-cool" style="border-radius:50%"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&h=120&q=75&crop=faces" alt="Portrait of a parent" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/story-divya/120/120'"></span>
+            <span><b>Divya N. <span class="sample">Sample</span></b><span class="meta">Parent of Ishani, 9 · Track and Field</span></span>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: FAQ ===== -->
+    <section class="section-lg surface-band" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="faq-side">
+          <p class="label" data-prefix="/">Questions</p>
+          <h2 class="sec-title"><span class="lt">Parents</span> <b>ask us</b></h2>
+          <p class="lead">Cannot find your answer? Call us on <a href="tel:+919876543210" style="font-weight:600;text-decoration:underline">+91 98765 43210</a>.</p>
+          <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="faq">
+          <details open><summary>Is the first session really free?</summary><p>Yes. The trial session is free, there is no registration fee to pay for it, and there is no obligation to join. Your child simply turns up, trains with the group and we give you honest feedback afterwards.</p></details>
+          <details><summary>What age and level do you take?</summary><p>Ages 6 to 18, from complete beginners to players in school and district squads. Groups are set by age first and then by level, so nobody trains well above or below their ability.</p></details>
+          <details><summary>What should my child bring?</summary><p>Comfortable sports clothes, suitable shoes (turf or running shoes, no studs for the first session), a water bottle and a towel. Cricket and football kit can be borrowed for the trial.</p></details>
+          <details><summary>How many children does each coach work with?</summary><p>No more than twelve children per coach in every group. Little Strikers and the Juniors groups often run at eight to ten.</p></details>
+          <details><summary>What about safety and injuries?</summary><p>Every session starts with a structured warm-up and ends with a cool-down. A first-aid trained coach is always on site, a physio visits twice a week, and we follow a child-safeguarding policy that every coach has signed.</p></details>
+          <details><summary>Can my child switch sports or move up a level?</summary><p>Yes. Children can change sport at the end of any term, and coaches review level every term. Moving up is based on the coach's assessment, not on age alone.</p></details>
+          <details><summary>How do fees and refunds work?</summary><p>Fees are monthly and paid in advance, with a 10 percent sibling discount. If your child cannot continue, tell us before the next month starts and nothing further is charged. Registration is a one-time fee.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: Trial CTA ===== -->
+    <section class="section-lg" id="trial" data-bar-hide>
+      <div class="wrap">
+        <div class="cta-island">
+          <div class="stack" style="--gap:1.25rem">
+            <p class="label">Free trial session</p>
+            <h2 class="sec-title"><span class="lt">Your first session</span> <b>is on us</b></h2>
+            <p class="lead">Turn up, train with the group and get honest feedback from the coach. No fee, no kit needed, no obligation.</p>
+            <ul class="cta-ticks">
+              <li><i class="ti ti-check" aria-hidden="true"></i> Free</li>
+              <li><i class="ti ti-check" aria-hidden="true"></i> Kit can be borrowed</li>
+              <li><i class="ti ti-check" aria-hidden="true"></i> We call back within a day</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+              <a class="link" href="#programmes">View programmes</a>
+            </div>
+          </div>
+          <figure class="cta-photo media tone-cool"><img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1000&h=900&q=75" alt="Player striking a football towards goal" width="1000" height="900" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/kids/1000/900'"></figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SECTION: Footer ===== -->
+  <footer class="site-footer has-ghost" id="footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="#top" aria-label="Strikers Sports Academy, back to top">
+            <span class="brand-mark" aria-hidden="true"><i class="ti ti-ball-football"></i></span>
+            <span><b>Strikers</b><small>Sports Academy</small></span>
+          </a>
+          <p>Football, cricket and athletics for ages 6 to 18 in Chennai. Small groups, certified coaches, a free first session.</p>
+          <div class="socials">
+            <a href="https://instagram.com/" aria-label="Instagram" rel="noopener"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+            <a href="https://youtube.com/" aria-label="YouTube" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i></a>
+            <a href="https://facebook.com/" aria-label="Facebook" rel="noopener"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+            <a href="https://wa.me/919876543210" aria-label="WhatsApp" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>Programmes</h3>
+          <ul>
+            <li><a href="#programmes">Little Strikers</a></li>
+            <li><a href="#programmes">Football</a></li>
+            <li><a href="#programmes">Cricket</a></li>
+            <li><a href="#programmes">Track and Field</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Academy</h3>
+          <ul>
+            <li><a href="#coaches">Coaches</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#fees">Fees</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visit us</h3>
+          <ul>
+            <li><i class="ti ti-map-pin" aria-hidden="true"></i><a href="https://maps.google.com/?q=Adyar+Chennai" rel="noopener">12 Marina Sports Lane, Adyar, Chennai 600020 <i class="ti ti-external-link" aria-hidden="true"></i></a></li>
+            <li><i class="ti ti-phone" aria-hidden="true"></i><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><i class="ti ti-mail" aria-hidden="true"></i><a href="mailto:hello@strikers-academy.example">hello@strikers-academy.example</a></li>
+            <li><i class="ti ti-clock" aria-hidden="true"></i><span>Mon to Fri 4:30 to 8 pm, Sat 7 am to 11 am</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> Strikers Sports Academy. All rights reserved. Dummy brand for a template.</span>
+        <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+      </div>
+    </div>
+    <div class="ghost-word wordmark" aria-hidden="true">STRIKERS</div>
+  </footer>
+
+  <div class="action-bar" data-action-bar>
+    <a class="btn ghost icon-only" href="tel:+919876543210" aria-label="Call the academy"><i class="ti ti-phone" aria-hidden="true"></i></a>
+    <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session</a>
+  </div>
+  <button class="to-top" aria-label="Back to top"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+
+  <!-- ===== READ-MORE CONTENT (copied into #more when a "Read more" trigger is clicked) ===== -->
+<template id="more-prog-little">
+  
+  <span class="badge">Multi-sport · Ages 6–8 · Beginner</span>
+  <h2>Little Strikers</h2>
+  <p class="muted">Little Strikers is where six to eight year olds learn to move, catch, kick and bat before choosing a sport. Sessions are games first, drills second, with coaches who know every child by name.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Running, jumping and throwing basics</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Small-sided football and soft-ball cricket games</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Balance, coordination and teamwork</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Termly progress card for parents</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Mon, Wed and Sat, 5:00 pm (Sat 7:00 am)</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-prog-fjr">
+  
+  <span class="badge">Football · Ages 9–12 · Beginner to intermediate</span>
+  <h2>Football Juniors</h2>
+  <p class="muted">Football Juniors builds technique and game sense: first touch, passing angles, scanning and playing in a shape. Saturdays are match days against other academy groups.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>First touch, dribbling and passing patterns</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Positional play in 5v5 and 7v7</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Weekly match day with rotating positions</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Basic warm-up and injury-prevention habits</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Mon, Wed and Sat, 5:30 pm (Sat 8:30 am)</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-prog-fel">
+  
+  <span class="badge">Football · Ages 13–18 · Advanced</span>
+  <h2>Football Elite</h2>
+  <p class="muted">Football Elite is for committed players who want selection-level coaching: position-specific work, tactical sessions and video review of their own matches. Entry is by a short assessment.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Position-specific technical blocks</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Cricket nets and video review</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Speed, strength and recovery plan</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Fixtures and district trial preparation</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Tue, Thu and Sat, 6:00 pm (Sat 8:30 am)</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-prog-cjr">
+  
+  <span class="badge">Cricket · Ages 9–12 · Beginner to intermediate</span>
+  <h2>Cricket Juniors</h2>
+  <p class="muted">Cricket Juniors teaches correct grip, stance, backlift and a safe bowling action on matting and turf nets, then puts it to work in short-format games.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Batting stance, grip and backlift</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Safe bowling action and run-up</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Catching and ground fielding circuits</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Short-format practice matches</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Tue and Thu, 5:30 pm</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-prog-cel">
+  
+  <span class="badge">Cricket · Ages 13–18 · Advanced</span>
+  <h2>Cricket Elite</h2>
+  <p class="muted">Cricket Elite works on match scenarios: chasing, rotating the strike and bowling to a plan. Net sessions are filmed so players and coaches can review technique together.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Pace and spin net sessions</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Match scenarios and game awareness</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Monthly filmed technique review</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Fitness for fast bowlers and fielders</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Mon, Fri and Sat, 6:00 pm (Sat 8:30 am)</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-prog-trk">
+  
+  <span class="badge">Athletics · Ages 10–18 · All levels</span>
+  <h2>Track and Field</h2>
+  <p class="muted">Track and Field covers sprint mechanics, relay changeovers, long jump and throws. Every term ends with a timed trial so each athlete can see their own progress.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Sprint starts and running mechanics</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Relay baton changeovers</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Long jump, high jump and throws basics</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Termly timed trials against personal bests</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Tue, Thu and Sat, 5:00 pm (Sat 7:30 am)</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-coach-rao">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&h=675&q=75&crop=faces" alt="Portrait of the head football coach" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coachm-rao/1200/675'"></figure>
+  <span class="badge">Head of football</span>
+  <h2>Karthik Rao</h2>
+  <p class="muted">Karthik leads our football pathway from Little Strikers to Football Elite. He has coached school and district sides for twelve years and designs every session so that each child gets a hundred touches on the ball.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Certified football coach, 12 years of experience</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>First-aid and child-safeguarding trained</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Leads Saturday match days</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-coach-iyer">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&h=675&q=75&crop=faces" alt="Portrait of the head cricket coach" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coachm-iyer/1200/675'"></figure>
+  <span class="badge">Head of cricket</span>
+  <h2>Meera Iyer</h2>
+  <p class="muted">Meera played at state level before moving into coaching. She runs the cricket pathway and the Little Strikers group, and films net sessions so players can see their own technique.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Former state-level player, 9 years coaching</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Certified cricket coach, spin and batting specialist</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>First-aid and child-safeguarding trained</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-coach-kumar">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=1200&h=675&q=75&crop=faces" alt="Portrait of the head athletics coach" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coachm-kumar/1200/675'"></figure>
+  <span class="badge">Head of athletics</span>
+  <h2>Dinesh Kumar</h2>
+  <p class="muted">Dinesh coaches sprint, relay and jumps and has taken athletes to state-level meets. Every training block is measured against each athlete's own personal best.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Sprint and relay specialist, 10 years coaching</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Certified athletics coach</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Runs the termly timed trials</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-gym">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=675&q=75" alt="Training gym with rows of equipment" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-gym/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Strength gym</h2>
+  <p class="muted">A supervised strength and conditioning gym. Under-14s do bodyweight and light-resistance work only; older athletes follow a coach-written plan.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Supervised at all times</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Age-appropriate programmes</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Used by Football Elite and Track and Field</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-studio">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&h=675&q=75" alt="Athlete doing a floor exercise in a studio" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-studio/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Movement studio</h2>
+  <p class="muted">A mats-and-mirrors room for mobility, balance and core work, used for warm-ups and rainy-day sessions.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Mobility and balance blocks</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Rainy-day training space</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Used by every age group</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-analysis">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1200&h=675&q=75" alt="Floodlit turf pitch during an evening session" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-analysis/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Floodlit turf pitches</h2>
+  <p class="muted">Three five-a-side turf pitches with floodlights, so evening sessions run all year, monsoon included.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Three floodlit five-a-side pitches</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Shock-absorbing turf, kind on young knees</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Evening sessions until 8 pm</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-weights">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&h=675&q=75" alt="Sprinter in the blocks on a running track" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-weights/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Running track</h2>
+  <p class="muted">A 200m six-lane track with a sprint straight, sand pit and timing gates for athletics and for speed work in every sport.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>200m track, six lanes</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Sand pit and sprint straight</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Timed runs every month</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-class">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=1200&h=675&q=75" alt="Batter playing a shot on a cricket pitch" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-class/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Cricket nets</h2>
+  <p class="muted">Six net lanes with turf and matting wickets, plus two bowling machines for batting blocks.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Six lanes, turf and matting</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Two bowling machines</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Filmed net sessions</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-fac-recovery">
+  <figure class="media tone-cool ratio-wide"><img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=1200&h=675&q=75" alt="Two footballers competing for the ball in a match" width="1200" height="675" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/facm-recovery/1200/675'"></figure>
+  <span class="badge">Facility</span>
+  <h2>Match pitch</h2>
+  <p class="muted">A full-size grass pitch for weekend fixtures, inter-academy matches and trial days.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Saturday match day for every group</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Hosts inter-academy fixtures</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Shaded seating for parents</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-plan-kick">
+  
+  <span class="badge">₹2,400 per month</span>
+  <h2>Kickstart plan</h2>
+  <p class="muted">Kickstart suits children who are new to a sport or who also have school clubs and tuition to fit around.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Two sessions a week in one sport</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>One match day each month</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Termly progress card for parents</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Switch sport at the end of any term</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-plan-acad">
+  
+  <span class="badge">₹3,900 per month</span>
+  <h2>Academy plan</h2>
+  <p class="muted">Academy is the plan most families choose: enough training to improve quickly, plus a match every Saturday.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Three sessions a week in one sport</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Weekly Saturday match day</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Speed, strength and mobility block</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Training kit and bag included</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Termly one-to-one parent review</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-plan-elite">
+  
+  <span class="badge">₹5,800 per month</span>
+  <h2>Elite plan</h2>
+  <p class="muted">Elite is for committed players aiming at school, district and state selection, with extra coaching time and video review.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Five sessions a week across two sports</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>One-to-one skills clinic every month</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Filmed sessions and video review</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Help preparing for district and state trials</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Full kit and match gear included</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-story-rohan">
+  
+  <span class="badge">Player, 15 · Cricket Elite</span>
+  <h2>Rohan K.</h2>
+  <p class="muted">Coach Meera films my nets every week and we watch the clips together. Seeing my own backlift on screen fixed in six weeks what I had been told for two years. I made the district squad this season.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Story shared with permission</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Sample review: replace with a real one</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+<template id="more-story-divya">
+  
+  <span class="badge">Parent of Ishani, 9 · Track and Field</span>
+  <h2>Divya N.</h2>
+  <p class="muted">The Saturday timed trials are against each child's own best time, not against other children. Ishani comes home talking about beating her own record, and her confidence at school has changed too.</p>
+  <ul class="stack" style="--gap:.5rem"><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Story shared with permission</span></li><li class="row row-sm"><i class="ti ti-check" style="color:var(--brand)" aria-hidden="true"></i><span>Sample review: replace with a real one</span></li></ul>
+  <a class="btn" href="#trial" data-modal-open="#book">Book a free trial session <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+</template>
+
+  <!-- ===== POP-UPS ===== -->
+  <!-- Action form modal: opened by every "Book a free trial session" button -->
+  <dialog class="modal" id="book" aria-labelledby="book-title">
+    <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem">
+      <span class="badge"><i class="ti ti-calendar-event" aria-hidden="true"></i> Free first session</span>
+      <h2 id="book-title">Book a free trial session</h2>
+      <p class="muted small">Takes a minute. A coach calls you back within one working day to confirm the slot.</p>
+      <form class="form" data-form novalidate>
+        <div class="field">
+          <label for="b-name">Parent or guardian name</label>
+          <input id="b-name" name="name" autocomplete="name" required>
+          <span class="error">Please enter your name.</span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="b-phone">Phone</label>
+            <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <span class="error">Please enter a phone number.</span>
+          </div>
+          <div class="field">
+            <label for="b-date">Preferred date</label>
+            <input id="b-date" name="date" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-age">Child's age</label>
+          <select id="b-age" name="age" required>
+            <option value="">Choose age</option>
+            <option>6 years</option><option>7 years</option><option>8 years</option><option>9 years</option><option>10 years</option><option>11 years</option><option>12 years</option><option>13 years</option><option>14 years</option><option>15 years</option><option>16 years</option><option>17 years</option><option>18 years</option>
+          </select>
+          <span class="error">Please choose an age.</span>
+        </div>
+        <div class="field">
+          <label for="b-prog">Programme</label>
+          <select id="b-prog" name="programme" required>
+            <option value="">Choose a programme</option>
+            <option>Little Strikers (ages 6 to 8)</option><option>Football Juniors (ages 9 to 12)</option><option>Football Elite (ages 13 to 18)</option><option>Cricket Juniors (ages 9 to 12)</option><option>Cricket Elite (ages 13 to 18)</option><option>Track and Field (ages 10 to 18)</option><option>Two sports (Elite plan)</option><option>Not sure yet, advise me</option>
+          </select>
+          <span class="error">Please choose a programme.</span>
+        </div>
+        <div class="field">
+          <span class="field-label" id="b-slot">Preferred time</span>
+          <div class="choices" role="radiogroup" aria-labelledby="b-slot">
+            <label><input type="radio" name="slot" value="weekday" checked><span>Weekday evening</span></label>
+            <label><input type="radio" name="slot" value="saturday"><span>Saturday morning</span></label>
+            <label><input type="radio" name="slot" value="either"><span>Either works</span></label>
+          </div>
+        </div>
+        <button class="btn block" type="submit">Book a free trial session <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+        <p class="small muted"><i class="ti ti-lock" aria-hidden="true"></i> Your details stay private. No spam, no obligation.</p>
+      </form>
+      <div class="empty" data-form-done hidden>
+        <i class="ti ti-circle-check" style="color:var(--brand)" aria-hidden="true"></i>
+        <h2>Request received</h2>
+        <p>A coach will call you within one working day to confirm your child's free trial session.</p>
+        <button class="btn ghost" data-modal-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shared read-more modal: programmes, coaches, facilities, plans, stories -->
+  <dialog class="modal wide" id="more" aria-label="Details">
+    <button class="modal-close" data-modal-close aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <div class="modal-body stack" style="--gap:1rem" data-more-body></div>
+  </dialog>
+
+  <!-- Mobile menu drawer -->
+  <dialog class="drawer" id="menu" aria-label="Menu">
+    <div class="drawer-body">
+      <div class="row" style="justify-content:space-between">
+        <a class="brand" href="#top" data-modal-close aria-label="Strikers Sports Academy, home"><span class="brand-mark" aria-hidden="true"><i class="ti ti-ball-football"></i></span><span><b>Strikers</b><small>Sports Academy</small></span></a>
+        <button class="nav-toggle" data-modal-close aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile">
+        <a href="#programmes" data-modal-close>Programmes <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#coaches" data-modal-close>Coaches <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#schedule" data-modal-close>Schedule <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#facilities" data-modal-close>Facilities <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#fees" data-modal-close>Fees <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#faq" data-modal-close>FAQ <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
+      </nav>
+      <a class="btn block" href="#trial" data-modal-open="#book">Book a free trial session</a>
+      <p class="small muted" style="margin-top:1rem"><i class="ti ti-phone" aria-hidden="true"></i> <a href="tel:+919876543210">+91 98765 43210</a></p>
+    </div>
+  </dialog>
+
+  <div class="toast-zone" aria-live="polite"></div>
+  <script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  document.documentElement.classList.add('js');
+
+  // --- Modals and drawer (native <dialog>) ---
+  const selectTab = (root, name) => {
+    $$('[data-tab-target]', root).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tabTarget === name)));
+    $$('[data-tab-panel]', root).forEach((p) => { p.hidden = p.dataset.tabPanel !== name; });
+  };
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-modal-open]');
+    if (opener) {
+      const dlg = $(opener.dataset.modalOpen);
+      if (!dlg || !dlg.showModal) return;            // fallback: the link's href still works
+      e.preventDefault();
+      $$('dialog[open]').forEach((d) => d.close());   // never stack pop-ups
+      if (opener.dataset.tab) selectTab(dlg, opener.dataset.tab);
+      dlg.showModal();
+      return;
+    }
+    const closer = e.target.closest('[data-modal-close]');
+    if (closer) { const d = closer.closest('dialog'); if (d) d.close(); return; }
+    if (e.target.matches('dialog[open]')) e.target.close();   // click on the backdrop
+    const tab = e.target.closest('[data-tab-target]');
+    if (tab) selectTab(tab.closest('dialog, [data-tabs-root]') || document, tab.dataset.tabTarget);
+    const peek = e.target.closest('[data-peek]');
+    if (peek) { const i = $('input', peek.parentElement); i.type = i.type === 'password' ? 'text' : 'password'; }
+  });
+
+  // --- Read-more content: copy a <template> into the shared modal before it opens ---
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-more]'); if (!t) return;
+    const tpl = $(t.dataset.more), body = $('#more [data-more-body]');
+    if (tpl && body) body.replaceChildren(tpl.content.cloneNode(true));
+  }, true);   // capture phase, so it runs before the modal opens
+
+  // --- Custom dropdowns: replaces every <select> in a .field (or [data-select]) with a themed menu ---
+  const closeSelects = (except) => $$('.select.is-open').forEach((s) => { if (s !== except) { s.classList.remove('is-open'); $('.select-btn', s).setAttribute('aria-expanded', 'false'); } });
+  $$('.field select:not([data-native]), select[data-select]').forEach((sel, n) => {
+    if (sel.multiple || sel.closest('.select')) return;
+    const wrap = Object.assign(document.createElement('div'), { className: 'select' });
+    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'select-btn' });
+    const menu = Object.assign(document.createElement('ul'), { className: 'select-menu', id: `select-menu-${n}` });
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
+    menu.setAttribute('role', 'listbox'); menu.tabIndex = -1;
+    const label = sel.id && $(`label[for="${sel.id}"]`); if (label) { label.id ||= `select-label-${n}`; btn.setAttribute('aria-labelledby', label.id); label.addEventListener('click', (e) => { e.preventDefault(); btn.focus(); }); }
+    btn.innerHTML = '<span></span><i class="ti ti-chevron-down" aria-hidden="true"></i>';
+    const items = [...sel.options].map((o, i) => {
+      if (o.value === '' ) return null;                               // empty value = placeholder, not a choice
+      const li = Object.assign(document.createElement('li'), { textContent: o.textContent, id: `${menu.id}-${i}` });
+      li.setAttribute('role', 'option'); li.dataset.index = i; menu.append(li); return li;
+    }).filter(Boolean);
+    sel.before(wrap); wrap.append(sel, btn, menu); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    let active = -1;
+    const render = () => {
+      const o = sel.options[sel.selectedIndex];
+      $('span', btn).textContent = o ? o.textContent : '';
+      btn.classList.toggle('is-placeholder', !o || o.value === '');
+      items.forEach((li) => li.setAttribute('aria-selected', String(+li.dataset.index === sel.selectedIndex)));
+    };
+    const setActive = (i) => { active = Math.max(0, Math.min(items.length - 1, i)); items.forEach((li, k) => li.classList.toggle('is-active', k === active)); items[active]?.scrollIntoView({ block: 'nearest' }); btn.setAttribute('aria-activedescendant', items[active]?.id || ''); };
+    const open = () => { closeSelects(wrap); const r = btn.getBoundingClientRect(); wrap.classList.toggle('drop-up', innerHeight - r.bottom < 280 && r.top > 280); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, items.findIndex((li) => +li.dataset.index === sel.selectedIndex))); };
+    const close = () => { wrap.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    const choose = (li) => { sel.selectedIndex = +li.dataset.index; sel.dispatchEvent(new Event('change', { bubbles: true })); render(); close(); btn.focus(); wrap.closest('.field')?.classList.remove('is-invalid'); };
+    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
+    menu.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li); });
+    menu.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li) setActive(items.indexOf(li)); });
+    btn.addEventListener('keydown', (e) => {
+      const isOpen = wrap.classList.contains('is-open');
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !isOpen) { e.preventDefault(); open(); return; }
+      if (!isOpen) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (items[active]) choose(items[active]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') close();
+      else if (e.key.length === 1) { const k = items.findIndex((li) => li.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); if (k > -1) setActive(k); }
+    });
+    sel.addEventListener('change', render); sel.form?.addEventListener('reset', () => setTimeout(render));
+    render();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.select')) closeSelects(); });
+
+  // --- Toast ---
+  window.toast = (msg) => {
+    const z = $('.toast-zone'); if (!z) return;
+    const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
+    z.append(t); setTimeout(() => t.remove(), 4000);
+  };
+
+  // --- Forms: validate, loading state, success state ---
+  $$('form[data-form]').forEach((form) => {
+    const check = (el) => { const f = el.closest('.field'); if (f) f.classList.toggle('is-invalid', !el.checkValidity()); return el.checkValidity(); };
+    form.addEventListener('focusout', (e) => { if (e.target.matches('input, select, textarea')) check(e.target); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = $$('input, select, textarea', form);
+      if (!fields.map(check).every(Boolean)) { fields.find((el) => !el.checkValidity())?.focus(); return; }
+      const btn = $('[type="submit"]', form); btn.classList.add('is-loading');
+      try {
+        // TODO: send new FormData(form) to the real endpoint here (form backend, CRM or WhatsApp API).
+        await new Promise((r) => setTimeout(r, 700));
+        const done = form.parentElement.querySelector('[data-form-done]');
+        if (done) { form.hidden = true; done.hidden = false; } else { toast('Thanks. We will be in touch.'); form.reset(); }
+      } catch { toast('Could not send. Please try again.'); }
+      finally { btn.classList.remove('is-loading'); }
+    });
+  });
+
+  // --- Scroll behaviours: nav state, back to top, sticky action bar ---
+  const nav = $('[data-nav]'), top = $('.to-top'), bar = $('[data-action-bar]'), hero = $('[data-hero]'), end = $('[data-bar-hide]') || $('footer');
+  const onScroll = () => {
+    const y = scrollY;
+    if (nav) nav.classList.toggle('is-stuck', y > 20);
+    if (top) top.classList.toggle('is-shown', y > 600);
+    if (bar) {
+      const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
+      const atEnd = end ? end.getBoundingClientRect().top < innerHeight : false;
+      bar.classList.toggle('is-shown', pastHero && !atEnd);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // --- Cookie notice (only if the element exists) ---
+  const cookie = $('.cookie');
+  if (cookie) {
+    let saved = null; try { saved = localStorage.getItem('cookie-choice'); } catch {}
+    cookie.hidden = !!saved;
+    $$('[data-cookie]', cookie).forEach((b) => b.addEventListener('click', () => { try { localStorage.setItem('cookie-choice', b.dataset.cookie); } catch {} cookie.hidden = true; }));
+  }
+
+  // --- Page extras: filter chips, active nav link, reveal, count up, year ---
+  $$('[data-filter-group]').forEach((group) => {
+    const target = $(group.dataset.filterGroup), chips = $$('[data-filter]', group);
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const f = chip.dataset.filter;
+      $$('[data-sport]', target).forEach((card) => { card.hidden = !(f === 'all' || card.dataset.sport.split(' ').includes(f)); });
+      target.scrollLeft = 0;
+    }));
+  });
+
+  const links = $$('.nav-links a[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    links.map((a) => $(a.getAttribute('href'))).filter(Boolean).forEach((s) => so.observe(s));
+
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    $$('[data-reveal]').forEach((el) => io.observe(el));
+
+    const co = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const endv = parseFloat(e.target.dataset.count), suf = e.target.dataset.suffix || '', t0 = performance.now();
+      const step = (t) => { const p = Math.min((t - t0) / 1400, 1); const v = endv * (1 - Math.pow(1 - p, 3));
+        e.target.textContent = (endv % 1 ? v.toFixed(1) : Math.round(v).toLocaleString()) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }));
+    $$('[data-count]').forEach((el) => co.observe(el));
+  } else {
+    $$('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();
+
+  </script>
+</body>
+</html>

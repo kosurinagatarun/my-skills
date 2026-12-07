@@ -3,3 +3,10 @@ node_modules/
 __pycache__/
 *.backup
 .env*
+
+# test builds and local preview config
+showcase-web-design-workspace/
+.claude/
+*.pyc
+.DS_Store
+Thumbs.db
