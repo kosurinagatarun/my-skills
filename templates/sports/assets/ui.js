@@ -212,7 +212,7 @@
   const onScroll = () => {
     const y = scrollY;
     if (nav) nav.classList.toggle('is-stuck', y > 20);
-    if (top) top.classList.toggle('is-shown', y > 600);
+    if (top) top.classList.toggle('is-shown', y > 600 && y + innerHeight < document.documentElement.scrollHeight - 90);
     if (bar) {
       const pastHero = hero ? hero.getBoundingClientRect().bottom < 0 : y > 500;
       const atEnd = ends.some((el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
