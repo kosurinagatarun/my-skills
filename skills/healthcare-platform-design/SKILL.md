@@ -39,6 +39,8 @@ Read `references/design-directions.md` and choose **one** direction (or a delibe
 
 Do not reuse the same direction, palette and fonts across different projects. If you built a teal clinic site last time, this one starts somewhere else.
 
+**MediSlash projects.** For any MediSlash website page, the approved style is Home v3: read `references/medislash-home-v3.md` first and build to it (tokens, components, section patterns, rejected ideas, canvas gotchas). It overrides the generic directions below for MediSlash.
+
 **The house look.** After three attempts, the look this user praised most ("too nice") is *Soft Institutional* (direction 0 in `references/design-directions.md`): warm ivory page, large rounded panels, a glass pill navigation, bold friendly grotesk headlines, pill buttons with a detached circular arrow, one deep anchor colour, one tint and one bright accent taken from the brand. Start there unless the brief clearly asks for something else, and keep its level of finish in every section.
 
 What was rejected, so do not drift back to it:
@@ -140,6 +142,8 @@ Photography carries most award-level healthcare design. You usually will not hav
 4. Anything not verified (for example: not tested in Safari, booking form not connected to a backend).
 
 ## Reference files
+
+- `references/medislash-home-v3.md` — the approved MediSlash Home v3 style (2026-12-07). Read first for any MediSlash page.
 
 - `references/design-directions.md` — the approved house direction plus eight alternatives, with palettes, type, shapes and signature moves. Read before choosing a direction.
 - `references/sections.md` — pattern library for every section, with several non-generic variants each. Read when structuring the page.
