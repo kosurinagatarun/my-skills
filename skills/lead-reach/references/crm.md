@@ -84,6 +84,14 @@ WhatsApp page); drafts are always approved by the user, never auto-sent. It foll
 drafts one nudge at day 2 and one at day 5 for leads who went quiet, then stops; a daily 9:00 job can draft the next batch of hot
 leads for the user to approve. For anything important or at scale, use the official WhatsApp Cloud API instead.
 
+## AI calling (Sarvam Voice Agents)
+
+The CRM prepares a call list and records outcomes; calls themselves run in Sarvam's campaigns from the user's Sarvam
+number. The **AI calls** page exports India-mobile-only leads, receives Sarvam's call-result webhook (HMAC-signed when a stored
+webhook config is used), logs the call, updates the lead and drafts a WhatsApp follow-up for approval. Rules: pilot of 20-30 first;
+DND check before every campaign; the agent says it is an AI and stops when asked; no prices or promises on the call; no AI calls to
+leads outside India; the user is responsible for telemarketing compliance (TRAI, DLT).
+
 ## Rules that still apply
 
 - The CRM never sends messages. Drafts are copied or opened by the user.
