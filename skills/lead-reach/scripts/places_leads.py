@@ -144,7 +144,10 @@ def main() -> None:
                  "(see the skill's references/google-maps.md). Do not paste keys into chat.")
 
     today, rows, seen, used, closed = date.today().isoformat(), [], set(), 0, 0
-    for s in searches:
+    for n_done, s in enumerate(searches, 1):
+        if n_done % 5 == 0:  # save as we go so a long run shows results (and survives a stop)
+            write_csv(a.out, rows)
+            print(f"progress: {n_done}/{len(searches)} searches, {used} requests, {len(rows)} places", flush=True)
         token = ""
         for _ in range(a.pages):
             if used >= cap:
@@ -187,7 +190,6 @@ def main() -> None:
             print(f"request cap reached ({a.max_requests}); remaining searches skipped")
             break
 
-    rows.sort(key=lambda r: (bool(r["website"]), -int(r["reviews"] or 0)))
     write_csv(a.out, rows)
     no_site = sum(1 for r in rows if not r["website"])
     print(f"{used} requests, {len(rows)} places ({no_site} without a website, {closed} closed skipped) -> {a.out}")
