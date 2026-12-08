@@ -79,7 +79,8 @@ The CRM's **WhatsApp** page queues outreach drafts and sends approved ones throu
 (unofficial client; see the OpenWA README). Rules to keep: dedicated number only, never the user's main one; every
 message approved by the user; low daily cap (default 15, hard limit 40), working hours, random gaps; stop at the first
 reply and treat "stop" as do-not-contact. Prefer opted-in recipients and replies; cold first messages to strangers are
-the main cause of bans. For anything important or at scale, use the official WhatsApp Cloud API instead.
+the main cause of bans. An optional **AI reply helper** drafts answers to leads who replied (user's own Anthropic key on the
+WhatsApp page); drafts are always approved by the user, never auto-sent. For anything important or at scale, use the official WhatsApp Cloud API instead.
 
 ## Rules that still apply
 
