@@ -49,6 +49,26 @@ board items are staff jobs and are filtered out). Tune `min_intent` and `boost` 
 Red lines: read-only, public data only. Do not add scrapers for Instagram, Threads, LinkedIn or Upwork, and do not
 work around blocks or log in with the user's accounts; use manual search or the Agent Reach steps instead.
 
+## Find leads by industry (on-demand panel)
+
+The **Find leads** page runs a one-off search: pick an industry (clinic, dentist, restaurant, gym, salon, school,
+real estate, lawyer, hotel and more, grouped by sector), type any city or area in the world, choose a source, and
+optionally tick the website check. It runs `harvest:search` in the background (same engine as `osm_leads.py`,
+`places_leads.py` and `audit_sites.py`), imports through the normal dedupe, and lists recent searches with
+found / new / updated counts. At most two run at once.
+
+- **OpenStreetMap** is free; coverage varies by country. **Google Places** is paid and needs the user's key.
+- The industry list matches the categories in `osm_leads.py`; add a category there to add an industry.
+- Leave the website check on for real prospecting: it is what separates weak or missing sites from good ones.
+
+## Google Maps key (Settings page)
+
+The **Settings** page lets the user paste their own Google Maps key. It is written to
+`~/.lead-reach/google-maps-key.txt` (the file the scripts already read), is never sent back to the browser, and can be
+removed there. Never ask for the key in chat or read the file yourself. Searches with the Places source use at most
+10 requests each; remind the user to set a daily quota cap in Google Cloud and about the 30-day storage rule
+(`google-maps.md`).
+
 ## Rules that still apply
 
 - The CRM never sends messages. Drafts are copied or opened by the user.

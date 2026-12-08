@@ -16,7 +16,7 @@ description: >
   pipeline, proposal, pricing packages, more clients, grow my agency, referrals, Agent Reach, or pastes a Reddit / X / Instagram / Facebook / LinkedIn link to read.
   Read-only: never posts, comments, likes, messages or sends email on the user's behalf.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   based-on: "Agent Reach (MIT) https://github.com/Panniantong/Agent-Reach"
 ---
 

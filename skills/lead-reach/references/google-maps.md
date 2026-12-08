@@ -56,3 +56,8 @@ Google Maps Platform terms limit storing Places content. The script keeps the `p
 `notes` and marks rows "refresh within 30 days". Treat the CSV as a short-lived working list for
 the user's own prospecting: refresh it (re-run) or delete stale Google-sourced rows after 30 days,
 and don't resell or publish it. OpenStreetMap leads have no such limit (ODbL attribution only).
+
+
+## Saving the key from the CRM
+
+If the user runs the Lead CRM, they can paste the key on its **Settings** page instead of using the PowerShell command; it writes the same `~/.lead-reach/google-maps-key.txt`. Then **Find leads** with the Google Places source works from the dashboard. Still never ask for the key in chat.
