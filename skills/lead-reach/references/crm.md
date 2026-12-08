@@ -80,7 +80,9 @@ The CRM's **WhatsApp** page queues outreach drafts and sends approved ones throu
 message approved by the user; low daily cap (default 15, hard limit 40), working hours, random gaps; stop at the first
 reply and treat "stop" as do-not-contact. Prefer opted-in recipients and replies; cold first messages to strangers are
 the main cause of bans. An optional **AI reply helper** drafts answers to leads who replied (user's own Anthropic key on the
-WhatsApp page); drafts are always approved by the user, never auto-sent. For anything important or at scale, use the official WhatsApp Cloud API instead.
+WhatsApp page); drafts are always approved by the user, never auto-sent. It follows a closing flow (qualify, book a call, offer a one-page proposal),
+drafts one nudge at day 2 and one at day 5 for leads who went quiet, then stops; a daily 9:00 job can draft the next batch of hot
+leads for the user to approve. For anything important or at scale, use the official WhatsApp Cloud API instead.
 
 ## Rules that still apply
 
