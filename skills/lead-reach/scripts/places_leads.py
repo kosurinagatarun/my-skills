@@ -70,7 +70,7 @@ def category_for(query: str, preset: str) -> str:
     for k, v in CATEGORY_OF.items():
         if k in q:
             return v
-    return preset or query
+    return preset or query.split(" in ")[0].strip()
 
 
 def search(key: str, text: str, page_token: str = "") -> dict:
@@ -169,7 +169,7 @@ def main() -> None:
                 row = {
                     "type": "local", "source": "gmaps",
                     "name": (pl.get("displayName") or {}).get("text", ""),
-                    "category": category_for(s, a.preset or ""), "city": a.city,
+                    "category": category_for(s, a.preset or ""), "city": a.city.split(",")[0].strip(),
                     "address": pl.get("formattedAddress", ""), "website": website,
                     "phone": pl.get("internationalPhoneNumber") or pl.get("nationalPhoneNumber", ""),
                     "profile_url": pl.get("googleMapsUri", ""),
