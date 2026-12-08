@@ -73,6 +73,14 @@ billed requests. The panel shows a billing warning, needs a confirmation tick, a
 Always remind the user to set a Google Cloud budget alert and daily quota, and about the 30-day storage rule
 (`google-maps.md`).
 
+## WhatsApp queue (OpenWA)
+
+The CRM's **WhatsApp** page queues outreach drafts and sends approved ones through a self-hosted OpenWA gateway
+(unofficial client; see the OpenWA README). Rules to keep: dedicated number only, never the user's main one; every
+message approved by the user; low daily cap (default 15, hard limit 40), working hours, random gaps; stop at the first
+reply and treat "stop" as do-not-contact. Prefer opted-in recipients and replies; cold first messages to strangers are
+the main cause of bans. For anything important or at scale, use the official WhatsApp Cloud API instead.
+
 ## Rules that still apply
 
 - The CRM never sends messages. Drafts are copied or opened by the user.
