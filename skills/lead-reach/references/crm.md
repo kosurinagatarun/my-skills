@@ -65,8 +65,11 @@ found / new / updated counts. At most two run at once.
 
 The **Settings** page lets the user paste their own Google Maps key. It is written to
 `~/.lead-reach/google-maps-key.txt` (the file the scripts already read), is never sent back to the browser, and can be
-removed there. Never ask for the key in chat or read the file yourself. Searches with the Places source use at most
-10 requests each; remind the user to set a daily quota cap in Google Cloud and about the 30-day storage rule
+removed there. Never ask for the key in chat or read the file yourself. Places searches from the Find leads panel have
+**no request cap by default** (the user asked for full coverage): the search is split by the city's OSM suburbs
+(`places_leads.py --auto-near 0`) because one query returns at most 60 places, so a big city can mean thousands of
+billed requests. The panel shows a billing warning, needs a confirmation tick, and has an optional "max requests" box.
+Always remind the user to set a Google Cloud budget alert and daily quota, and about the 30-day storage rule
 (`google-maps.md`).
 
 ## Rules that still apply

@@ -11,7 +11,9 @@ Key: the user stores it themselves (never paste it in chat). The script reads, i
 The key is never printed. Each request returns up to 20 places; a query pages up to 60.
 
 PAID API: requests are billed to the key's Google Cloud project after the monthly free usage.
---max-requests caps the run (default 40); the plan is printed before any call.
+--max-requests caps the run (default 40; 0 = no cap, Google Cloud quota is then the only limit);
+the plan is printed before any call. --auto-near N splits the city by its OpenStreetMap suburbs
+(N suburbs, 0 = all) because one search returns at most 60 places.
 
 Google Maps Platform terms limit storing Places content: keep place_id (in notes) long term;
 treat names, phones and websites as a working list and refresh or delete them within 30 days.
@@ -90,6 +92,19 @@ def search(key: str, text: str, page_token: str = "") -> dict:
         sys.exit(f"Google Places error {e.code}: {msg[:200]} {('(' + hint + ')') if hint else ''}")
 
 
+def suburbs(city: str, limit: int) -> list[str]:
+    """Suburb / neighbourhood names inside the city from OpenStreetMap, to split one big search into many."""
+    try:
+        import osm_leads as osm
+        scope, _ = osm.geocode(city)
+        q = ("[out:json][timeout:90];nwr[\"place\"~\"^(suburb|neighbourhood|quarter)$\"][\"name\"]" + scope + ";out tags;")
+        names = sorted({e["tags"]["name"] for e in osm.run_overpass(q) if e.get("tags", {}).get("name")})
+    except SystemExit as e:  # area not found / Overpass down: fall back to a single city-wide search
+        print(f"auto-near skipped: {e}", file=sys.stderr)
+        return []
+    return names[:limit] if limit else names
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--city", required=True)
@@ -97,7 +112,9 @@ def main() -> None:
     p.add_argument("--query", default="", help="comma list of phrases, e.g. 'dental clinic,skin clinic'")
     p.add_argument("--near", default="", help="comma list of neighbourhoods to split the city (more coverage)")
     p.add_argument("--pages", type=int, default=3, choices=[1, 2, 3], help="pages per search (20 places each)")
-    p.add_argument("--max-requests", type=int, default=40)
+    p.add_argument("--max-requests", type=int, default=40, help="0 = no cap")
+    p.add_argument("--auto-near", type=int, default=None, metavar="N",
+                   help="split the city by its OSM suburbs/neighbourhoods (N of them, 0 = all) to get past 60 results per search")
     p.add_argument("--only-no-website", action="store_true")
     p.add_argument("--out")
     p.add_argument("--dry-run", action="store_true")
@@ -107,9 +124,13 @@ def main() -> None:
     if not phrases:
         p.error("give --preset or --query")
     areas = [n.strip() for n in a.near.split(",") if n.strip()]
+    if a.auto_near is not None and not areas:
+        areas = suburbs(a.city, a.auto_near)
+        print(f"auto-near: {len(areas)} suburbs found" + (f" ({', '.join(areas[:8])}...)" if areas else ""))
+    cap = a.max_requests if a.max_requests > 0 else float("inf")
     searches = [f"{q} in {n}, {a.city}" for q in phrases for n in areas] if areas else [f"{q} in {a.city}" for q in phrases]
     worst = len(searches) * a.pages
-    print(f"{len(searches)} searches x up to {a.pages} pages = up to {worst} requests (cap {a.max_requests})")
+    print(f"{len(searches)} searches x up to {a.pages} pages = up to {worst} requests (cap {a.max_requests or 'none'})")
     if a.dry_run:
         for s in searches:
             print("  ", s)
@@ -126,7 +147,7 @@ def main() -> None:
     for s in searches:
         token = ""
         for _ in range(a.pages):
-            if used >= a.max_requests:
+            if used >= cap:
                 break
             data = search(key, s, token)
             used += 1
@@ -162,7 +183,7 @@ def main() -> None:
             if not token:
                 break
             time.sleep(1)
-        if used >= a.max_requests:
+        if used >= cap:
             print(f"request cap reached ({a.max_requests}); remaining searches skipped")
             break
 

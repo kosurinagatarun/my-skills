@@ -61,3 +61,5 @@ and don't resell or publish it. OpenStreetMap leads have no such limit (ODbL att
 ## Saving the key from the CRM
 
 If the user runs the Lead CRM, they can paste the key on its **Settings** page instead of using the PowerShell command; it writes the same `~/.lead-reach/google-maps-key.txt`. Then **Find leads** with the Google Places source works from the dashboard. Still never ask for the key in chat.
+
+`places_leads.py --max-requests 0` removes the cap and `--auto-near N` (0 = all) splits the city by OpenStreetMap suburbs to get past the 60-results-per-search limit. Without a cap, Google Cloud quota and budget alerts are the only guard, so run `--dry-run` first to see the request count.
