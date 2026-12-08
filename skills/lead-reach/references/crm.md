@@ -92,6 +92,14 @@ webhook config is used), logs the call, updates the lead and drafts a WhatsApp f
 DND check before every campaign; the agent says it is an AI and stops when asked; no prices or promises on the call; no AI calls to
 leads outside India; the user is responsible for telemarketing compliance (TRAI, DLT).
 
+## Lead quality and junk
+
+The CRM grades every lead: **hot** (reachable plus a verified need), **warm** (probably needs a site, verify the website first;
+OpenStreetMap "no website" is often just a missing tag), **upsell** (site works), **needs check**, and marks **junk** (no contact route,
+no usable name, chains and large brands, government bodies, duplicate phones, test records) with the reason shown. Junk is hidden from
+lists, the pipeline, the WhatsApp queue and the call list. Work hot first, then warm after a quick Google check. Users' manual statuses
+are never overridden. Rules live in `app/Services/LeadQuality.php` of the CRM.
+
 ## Rules that still apply
 
 - The CRM never sends messages. Drafts are copied or opened by the user.
