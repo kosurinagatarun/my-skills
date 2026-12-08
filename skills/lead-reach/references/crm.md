@@ -59,6 +59,7 @@ found / new / updated counts. At most two run at once.
 
 - **OpenStreetMap** is free; coverage varies by country. **Google Places** is paid and needs the user's key.
 - The industry list matches the categories in `osm_leads.py`; add a category there to add an industry.
+- Google Places searches run the website check live, in batches while the search is still going, so scored leads (no website, broken, slow, not mobile friendly) appear as it works. If the check fails, leads still import, unscored.
 - Leave the website check on for real prospecting: it is what separates weak or missing sites from good ones.
 
 ## Google Maps key (Settings page)
