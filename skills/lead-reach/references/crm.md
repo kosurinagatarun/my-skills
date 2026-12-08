@@ -26,6 +26,29 @@ Dashboard (due follow-ups, funnel, best leads), a drag-and-drop pipeline board, 
 WhatsApp / website buttons (they open the user's own apps; nothing is sent from the CRM), outreach drafts per
 pitch angle, deal value and monthly plan tracking, and a do-not-contact lock.
 
+## Always-on harvester (CRM only)
+
+The CRM can fill itself while the laptop stays on. `start.ps1` runs `php artisan schedule:work`, which runs
+`harvest:tick` every minute and starts each due source as a background process. Leads pass the same dedupe and
+priority logic as `leads.csv` imports; CRM status, notes and deal fields are never overwritten.
+
+| Source | Kind | Notes |
+|---|---|---|
+| Freelancer.com, Hacker News, RemoteOK, Remotive, We Work Remotely, Jobicy | Intent posts | Public APIs/RSS; a relevance gate keeps only "build me a site/app" posts |
+| Reddit | Intent posts | Off until the user adds `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` to `backend\.env` |
+| OpenStreetMap local | Local businesses | Rotates 12 cities x 6 categories, runs `osm_leads.py` + `audit_sites.py` |
+| Google Places | Local businesses | Off by default (paid); needs the user's key, see `google-maps.md` |
+| Agent Reach | X / LinkedIn public jobs | Off by default |
+
+Manage it on the **Harvester** page: toggle sources, set intervals, "Run now", recent runs. Blocked sources back
+off 6 hours; errors back off exponentially.
+
+Expectations: thousands of local-business leads over weeks, but only tens of real intent posts per day (most job
+board items are staff jobs and are filtered out). Tune `min_intent` and `boost` per source in its config.
+
+Red lines: read-only, public data only. Do not add scrapers for Instagram, Threads, LinkedIn or Upwork, and do not
+work around blocks or log in with the user's accounts; use manual search or the Agent Reach steps instead.
+
 ## Rules that still apply
 
 - The CRM never sends messages. Drafts are copied or opened by the user.

@@ -16,7 +16,7 @@ description: >
   pipeline, proposal, pricing packages, more clients, grow my agency, referrals, Agent Reach, or pastes a Reddit / X / Instagram / Facebook / LinkedIn link to read.
   Read-only: never posts, comments, likes, messages or sends email on the user's behalf.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   based-on: "Agent Reach (MIT) https://github.com/Panniantong/Agent-Reach"
 ---
 
@@ -47,7 +47,7 @@ platforms behind logins, plus four local scripts that need only Python 3.10+ sta
 | `references/offers-and-pricing.md` | In step 0 (once) and step 4: industry packages, 3 tiers, monthly plans, risk reversal, upsell ladder |
 | `references/close-the-deal.md` | Step 6: discovery call, one-page proposal, objection answers, onboarding, testimonials, referrals |
 | `references/inbound-and-partners.md` | Step 7, or when outbound is slow: inbound, partners, past leads, tenders, new-business signals |
-| `references/crm.md` | When the user wants a dashboard: how `leads.csv` flows into the Laravel + Next.js + MySQL CRM and back |
+| `references/crm.md` | When the user wants a dashboard or automatic lead harvesting: how `leads.csv` and the always-on harvester feed the Laravel + Next.js + MySQL CRM |
 | `references/google-maps.md` | Before the first Google Maps run: key setup (user-side), cost consent, terms |
 | `scripts/places_leads.py` | Local-business engine with Google Maps (Places API, user's key): ratings, reviews, phones, websites |
 | `scripts/osm_leads.py` | Local-business engine: businesses by category in a city from OpenStreetMap (free, no key) |
