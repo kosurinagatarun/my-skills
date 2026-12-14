@@ -1,0 +1,89 @@
+@font-face { font-family: "Velbee Neo"; src: url("fonts/VelbeeNeo-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  /* scale */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-2xs: 0.625rem; --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-4xl: 2.986rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 40px; --gap-columns: 24px; --section-gap-s: 64px; --section-gap: 96px; --section-gap-l: 144px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* neutrals, warm */
+  --color-paper: oklch(96.3% 0.006 75);
+  --color-surface: oklch(99.4% 0.003 80);
+  --color-paper-2: oklch(94.4% 0.008 75);
+  --color-paper-3: oklch(90.5% 0.012 70);
+  --color-ink: oklch(20% 0.012 50);
+  --color-ink-2: oklch(34% 0.012 55);
+  --color-muted: oklch(48% 0.012 60);
+  --color-rule: oklch(89.5% 0.008 70);
+  --color-edge: oklch(60% 0.012 65);
+  /* the dark shell: rail, toasts, phone body */
+  --color-night: oklch(20% 0.012 50);
+  --color-night-2: oklch(28% 0.014 50);
+
+  /* brand colour 1: deep burgundy */
+  --color-brand-900: oklch(24% 0.07 15);
+  --color-brand-800: oklch(29% 0.105 15);
+  --color-brand-700: #61121F;
+  --color-brand-500: oklch(52% 0.16 15);
+  --color-brand-200: oklch(88% 0.045 10);
+  --color-brand-100: oklch(95.5% 0.02 10);
+  /* brand colour 2: lime */
+  --color-lime-600: oklch(80% 0.2 128);
+  --color-lime-500: #B0D11C;
+  --color-lime-200: oklch(94% 0.11 122);
+  --color-lime-100: oklch(97% 0.05 120);
+  --color-lime-ink: oklch(28% 0.07 130);
+
+  --color-accent: var(--color-brand-700);
+  --color-accent-deep: var(--color-brand-800);
+  --color-accent-ink: oklch(99% 0.006 80);
+  --color-focus: oklch(42% 0.15 15);
+  --color-on-dark: oklch(96.5% 0.006 80);
+  --color-on-dark-muted: oklch(76% 0.012 70);
+
+  /* status: one soft ground, one text colour and one solid each */
+  --st-blue-bg: oklch(94% 0.03 245); --st-blue-fg: oklch(40% 0.12 250); --st-blue: oklch(56% 0.15 250);
+  --st-teal-bg: oklch(94% 0.035 195); --st-teal-fg: oklch(38% 0.07 200); --st-teal: oklch(58% 0.09 198);
+  --st-amber-bg: oklch(95% 0.07 98); --st-amber-fg: oklch(40% 0.08 90); --st-amber: oklch(80% 0.15 95);
+  --st-violet-bg: oklch(94.5% 0.03 300); --st-violet-fg: oklch(42% 0.13 300); --st-violet: oklch(58% 0.15 300);
+  --st-orange-bg: oklch(94.5% 0.045 60); --st-orange-fg: oklch(43% 0.11 50); --st-orange: oklch(68% 0.16 55);
+  --st-green-bg: oklch(93.5% 0.05 155); --st-green-fg: oklch(36% 0.09 155); --st-green: oklch(56% 0.13 155);
+  --st-red-bg: oklch(94% 0.04 30); --st-red-fg: oklch(46% 0.17 29); --st-red: oklch(58% 0.21 29);
+  --st-grey-bg: oklch(93.5% 0.005 70); --st-grey-fg: oklch(38% 0.01 60); --st-grey: oklch(62% 0.01 65);
+  --color-error: var(--st-red); --color-success: var(--st-green);
+  --color-danger-deep: oklch(50% 0.2 29);
+
+  /* providers and lead sources: close to each provider's own colour, dark enough for a white mark */
+  --src-whatsapp: oklch(55% 0.15 150);
+  --src-instagram: oklch(55% 0.22 0);
+  --src-facebook: oklch(52% 0.19 260);
+  --src-google: oklch(56% 0.18 255);
+  --src-99acres: oklch(45% 0.14 250);
+  --src-magicbricks: oklch(52% 0.21 27);
+  --src-housing: oklch(48% 0.2 295);
+  --src-nobroker: oklch(53% 0.2 12);
+  --src-call: oklch(45% 0.09 220);
+  --src-sms: oklch(50% 0.12 280);
+  --src-web: oklch(45% 0.02 60);
+  --src-walkin: oklch(50% 0.1 65);
+  --src-broker: oklch(46% 0.09 190);
+  --src-other: oklch(45% 0.012 60);
+
+  /* type */
+  --font-display: "Velbee Neo", system-ui, sans-serif;
+  --font-body: "Velbee Neo", system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --tracking-display: 0em; --display-weight: 600;
+
+  /* shape */
+  --radius-card: 20px; --radius-input: 12px; --radius-sm: 8px; --radius-pill: 999px; --rule-hair: 1px;
+  --ctl: 36px; --ctl-lg: 44px; --row: 48px; --shell-h: 68px; --rail-w: 64px;
+  --shadow-card: 0 1px 2px oklch(25% 0.02 50 / 0.06);
+  --shadow-pop: 0 1px 2px oklch(25% 0.02 50 / 0.08), 0 16px 40px -12px oklch(25% 0.03 50 / 0.28);
+  --scrim: oklch(20% 0.02 50 / 0.45);
+  --hatch-grey: oklch(80% 0.01 70);
+}

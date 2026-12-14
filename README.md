@@ -1,6 +1,6 @@
 # My skills
 
-Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (77 skills).
+Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (78 skills).
 
 ## Install
 
@@ -97,6 +97,7 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 | [seo-technical](skills/seo-technical/SKILL.md) | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. |
 | [seo-unlighthouse](skills/seo-unlighthouse/SKILL.md) | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. |
 | [showcase-web-design](skills/showcase-web-design/SKILL.md) | Design and build websites, landing pages and single sections at showcase quality, mobile first, in any industry: 11 art directions, 40 palettes, section recipes, pop-up forms, Tabler icons. |
+| [velbee-design](skills/velbee-design/SKILL.md) | The VelBEE CRM brand and UI kit: tokens, components, the Workspace, Console, Admin, Website and Mobile designs, and the checks that keep them consistent. |
 
 ## Video skills
 

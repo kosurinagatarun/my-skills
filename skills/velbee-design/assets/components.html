@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VelBEE components</title>
+<meta name="claude:search" content="Every VelBEE interface part: buttons, forms, tables, tags, charts, modals, drawers, menus, toasts and states. Deep burgundy and lime on warm paper with a dark side rail. A design system, UI kit and clickable CRM prototype for a real estate sales workspace.">
+<meta name="description" content="Every VelBEE interface part: buttons, forms, tables, tags, charts, modals, drawers, menus, toasts and states.">
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9-9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13h3l3 3h4l3-3h3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 3v9h9"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.7 2.9-1.7 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.6c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.5 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.5-1.8-3 0-3.4a1.7 1.7 0 0 0 1-2.6c-.9-1.6.9-3.3 2.4-2.4c1 .6 2.3.1 2.6-1.1M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12v.01M12 12v.01M19 12v.01"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 4h16v2.2a2 2 0 0 1-.6 1.4L15 12v7l-6 2v-8.5L4.5 7.6A2 2 0 0 1 4 6.3z"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 9l4-4l4 4M7 5v14M21 15l-4 4l-4-4M17 19V5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5M12 4v12"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5M12 4v12"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0-6-6l-6.5 6.5a4.5 4.5 0 0 0 9 9L21 13"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0M21 12c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0M17.7 16.7L13.4 21a2 2 0 0 1-2.8 0l-4.3-4.3a8 8 0 1 1 11.4 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 7v5l3 3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.8L5.8 21l1.2-6.9l-5-4.9l6.9-1L12 2l3.1 6.2l6.9 1l-5 4.9l1.2 6.9z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M7.5 7.5v.01M3 6v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.6-5.6a2 2 0 0 0 0-2.8L12 4.2A2 2 0 0 0 10.6 3.6H6a3 3 0 0 0-3 2.4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3v7h6l-8 11v-7H5z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 16v.01M10.4 3.6L2.3 17.1A1.9 1.9 0 0 0 3.9 20h16.2a1.9 1.9 0 0 0 1.6-2.9L13.6 3.6a1.9 1.9 0 0 0-3.2 0"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 9h.01M11 12h1v4h1"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 20l1.3-3.9a8 7.5 0 1 1 3.4 2.9z"/></symbol><symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M17 7L7 17M8 7h9v9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.7A2.7 2.7 0 0 1 9.7 7h8.6A2.7 2.7 0 0 1 21 9.7v8.6a2.7 2.7 0 0 1-2.7 2.7H9.7A2.7 2.7 0 0 1 7 18.3zM4 16a2 2 0 0 1-1-1.7V5a2 2 0 0 1 2-2h9.3A2 2 0 0 1 16 4"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M18 5H7h3a4 4 0 0 1 0 8H7l6 6M7 9h11"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 17v.01M12 13.5a1.5 1.5 0 0 1 1-1.5a2.6 2.6 0 1 0-3-4"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.6 3.4l4 4a2 2 0 0 1 0 2.9l-2.3 2.3a2 2 0 0 1-2.9 0l-.3-.3l-6.6 6.6a2 2 0 0 1-1.2.6H4.5A1.5 1.5 0 0 1 3 18v-2.7a2 2 0 0 1 .6-1.3l6.7-6.7l-.3-.3a2 2 0 0 1 0-2.9l2.3-2.3a2 2 0 0 1 2.9 0M15 9h.01"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0M16.5 7.5v.01"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z"/></symbol><symbol id="i-google" viewBox="0 0 24 24"><path d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392A5.5 5.5 0 1 0 17.125 14H13v-3z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></symbol><symbol id="i-sms" viewBox="0 0 24 24"><path d="M8 9h8M8 13h6M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><path d="M12 4a1 1 0 1 0 2 0a1 1 0 0 0-2 0M7 21l3-4M16 21l-2-4l-3-3l1-6M6 12l2-3l4-1l3 3l3 1"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v.01M3 13a20 20 0 0 0 18 0"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M7 12l5 5L22 7M2 12l5 5m5-5l5-5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M8 21h8M12 17v4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0M8 11V7a4 4 0 1 1 8 0v4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 16l5-5c.9-.9 2.1-.9 3 0l5 5M14 14l1-1c.9-.9 2.1-.9 3 0l3 3"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2M9 12h12l-3-3M18 15l3-3"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2M9 17v-5M12 17v-1M15 17v-3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 13h6M9 17h6"/></symbol></svg>
+<header class="kit-top"><div class="container"><a class="wordmark" href="./index.html" aria-label="VelBEE kit home"><picture><source media="(max-width: 40rem)" srcset="logo/velbee-mark-colour.svg"><img class="brand-logo" src="logo/velbee-logo-colour.svg" alt="VelBEE"></picture></a><nav class="pillnav" aria-label="Kit pages"><a href="./index.html">Brand</a><a href="./components.html" aria-current="page">Components</a><a href="./screens.html">Screens</a><a href="./prototype.html">Prototype</a></nav></div></header>
+<main class="container kit-main">
+
+  <header class="kit-head">
+    <h1>Components</h1>
+    <p>Every part a VelBEE screen is built from. Build new screens only from these, so the whole product feels like one hand made it.</p>
+  </header>
+
+  <section class="sec" id="buttons" aria-labelledby="h-buttons">
+    <div class="sec-head"><h2 id="h-buttons">Buttons</h2><p>One burgundy button per screen or modal. Everything else is outline or plain.</p></div>
+    <div class="card stack gap-lg">
+      <div class="row row--lg">
+        <button type="button" class="btn btn--primary"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New lead</button>
+        <button type="button" class="btn">Export</button>
+        <button type="button" class="btn btn--ghost">Cancel</button>
+        <button type="button" class="btn btn--lime"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Answer</button>
+        <button type="button" class="btn btn--danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
+        <button type="button" class="btn btn--danger-fill">Delete lead</button>
+      </div>
+      <div class="row row--lg">
+        <button type="button" class="btn btn--primary is-loading">Saving</button>
+        <button type="button" class="btn btn--primary" disabled>Save</button>
+        <button type="button" class="btn" disabled>Export</button>
+        <button type="button" class="btn btn--primary btn--lg">Book a site visit</button>
+        <button type="button" class="btn btn--lg">Call buyer</button>
+      </div>
+      <div class="row row--lg">
+        <button type="button" class="icon-btn" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="icon-btn" aria-label="Notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg></button>
+        <button type="button" class="icon-btn icon-btn--plain" aria-label="More actions"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button>
+        <div class="btn-group" role="group" aria-label="View"><button type="button" class="btn">List</button><button type="button" class="btn">Board</button><button type="button" class="btn">Map</button></div>
+        <div class="chips"><button type="button" class="chip" aria-pressed="true">2 BHK</button><button type="button" class="chip" aria-pressed="false">3 BHK</button><button type="button" class="chip" aria-pressed="false">Villa</button></div>
+      </div>
+    </div>
+    <p class="note">Sizes: 36px on desktop, 44px on phones and for the main action in a modal. Icons sit before the word. A loading button keeps its place and cannot be pressed twice.</p>
+  </section>
+
+  <section class="sec" id="forms" aria-labelledby="h-forms">
+    <div class="sec-head"><h2 id="h-forms">Form fields</h2><p>Label on top, help text below, one clear border. Errors say how to fix it.</p></div>
+    <div class="grid-2">
+      <form class="card form-grid" action="#" onsubmit="return false">
+        <div class="field"><label for="f-name">Buyer name</label><input class="input" id="f-name" name="name" autocomplete="name" value="Priya Sharma"><span class="help"></span></div>
+        <div class="field"><label for="f-phone">Phone</label><input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="98480 12" aria-invalid="true" aria-describedby="f-phone-e"><span class="help help--error" id="f-phone-e">Enter all 10 digits of the phone number.</span></div>
+        <div class="field"><label for="f-proj">Project</label><select class="select" id="f-proj" name="project"><option>Skyline Towers</option><option>Green Meadows</option><option>Lake Vista</option></select><span class="help"></span></div>
+        <div class="field"><label for="f-budget">Budget up to</label><input class="input" id="f-budget" name="budget" inputmode="numeric" placeholder="₹ in lakh"><span class="help">For example 95</span></div>
+        <div class="field"><label for="f-date" id="f-date-l">Visit date</label><div class="dd dd--date" data-month="2026-12"><button type="button" class="dd-btn" id="f-date" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="f-date-l f-date-v"><span id="f-date-v">Sat, 19 Dec</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button><div class="dd-pop" role="dialog" aria-label="Choose a date" hidden>
+            <div class="cal-head"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+            <div class="cal">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              <button type="button" class="out">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button><button type="button" class="today">13</button><button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button">18</button><button type="button" aria-pressed="true">19</button><button type="button">20</button><button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button><button type="button">27</button><button type="button">28</button><button type="button">29</button><button type="button">30</button><button type="button">31</button><button type="button" class="out">1</button><button type="button" class="out">2</button><button type="button" class="out">3</button>
+            </div></div></div><span class="help"></span></div>
+        <div class="field"><label for="f-time">Time</label><select class="select" id="f-time" name="ftime"><option>10:00 am</option><option>11:30 am</option><option selected>3:30 pm</option><option>4:30 pm</option><option>5:30 pm</option></select><span class="help"></span></div>
+        <div class="field wide"><label for="f-note">Note</label><textarea class="textarea" id="f-note" name="note" placeholder="What did the buyer ask for?"></textarea><span class="help"></span></div>
+        <div class="field wide"><label for="f-search">Search</label><div class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="f-search" name="q" type="search" placeholder="Search leads, units, phone numbers"><kbd>Ctrl&nbsp;K</kbd></div></div>
+        <div class="field"><label for="f-dis">Lead ID</label><input class="input" id="f-dis" name="id" value="VB-20418" disabled><span class="help">Set by VelBEE</span></div>
+        <div class="field"><span class="label">Brochure</span><div class="drop"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span><b>Drop a PDF here</b> or choose a file</span><span class="xs">Up to 10&nbsp;MB</span></div></div>
+      </form>
+      <div class="stack gap-md">
+        <div class="card stack">
+          <div class="card-head"><h3>Choices</h3></div>
+          <label class="check"><input type="checkbox" name="c1" checked>Send a WhatsApp confirmation</label>
+          <label class="check"><input type="checkbox" name="c2">Add to my calendar</label>
+          <label class="check"><input type="radio" name="r" checked>Site visit</label>
+          <label class="check"><input type="radio" name="r">Video call</label>
+          <label class="switch"><input type="checkbox" name="s1" role="switch" checked>Auto-reply after office hours</label>
+          <label class="switch"><input type="checkbox" name="s2" role="switch">Round-robin new leads</label>
+        </div>
+        <div class="card stack">
+          <div class="card-head"><h3>Date</h3><div class="row"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
+          <div class="cal">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            <button type="button" class="out">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button>
+            <button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button><button type="button" class="today">13</button>
+            <button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button">18</button><button type="button" aria-pressed="true">19</button><button type="button">20</button>
+            <button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button><button type="button">27</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="nav" aria-labelledby="h-nav">
+    <div class="sec-head"><h2 id="h-nav">Navigation</h2><p>The dark side menu holds the main areas, open with names or closed to icons. A top bar holds search, New lead and notifications. Pills, tabs and switches work inside a page. Motion is shown in the <a href="prototype.html">prototype</a>.</p></div>
+    <div class="nav-specimen"><div class="rail-demo"><nav class="rail rail--side" aria-label="Main menu"><div class="rail-top"><a class="rail-brand" href="#nav" aria-label="VelBEE, go to the dashboard"><img class="brand-mark" src="logo/velbee-mark-on-dark.svg" alt=""><img class="rail-text brand-full" src="logo/velbee-logo-on-dark.svg" alt=""></a></div><a class="rail-ws" href="#nav" data-tip="Sunrise Developers"><span class="avatar">SD</span><span class="rail-text"><b>Sunrise Developers</b><span>Builder workspace</span></span></a><a href="#nav" data-tip="Dashboard"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-home"/></svg><span class="rail-text">Dashboard</span></a><span class="rail-grp"><span class="rail-text">Sell</span></span><a href="#nav" data-tip="Leads"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-users"/></svg><span class="rail-text">Leads</span></a><a href="#nav" data-tip="Pipeline"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-chart"/></svg><span class="rail-text">Pipeline</span></a><a href="#nav" data-tip="Site visits"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span class="rail-text">Site visits</span></a><span class="rail-grp"><span class="rail-text">Talk</span></span><a href="#nav" aria-current="page" data-tip="Inbox"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-inbox"/></svg><span class="rail-text">Inbox</span><span class="count count--lime">12</span></a><a href="#nav" data-tip="Calls"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-phone"/></svg><span class="rail-text">Calls</span></a><span class="rail-grp"><span class="rail-text">Stock</span></span><a href="#nav" data-tip="Inventory"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-building"/></svg><span class="rail-text">Inventory</span></a><a href="#nav" data-tip="Partners"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="rail-text">Partners</span></a><span class="rail-grp"><span class="rail-text">Grow</span></span><a href="#nav" data-tip="Automation"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-bolt"/></svg><span class="rail-text">Automation</span></a><a href="#nav" data-tip="Reports"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-report"/></svg><span class="rail-text">Reports</span></a><div class="end"><a href="#nav" data-tip="All areas"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-grid"/></svg><span class="rail-text">All areas</span></a><a href="#nav" data-tip="Help"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-help"/></svg><span class="rail-text">Help</span></a><a href="#nav" data-tip="Settings"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-settings"/></svg><span class="rail-text">Settings</span></a><a class="rail-me" href="#nav" data-tip="Ravi Kumar"><span class="avatar avatar--lime">RK</span><span class="rail-text"><b>Ravi Kumar</b><span>Workspace admin</span></span></a></div></nav></div><div class="rail-demo is-collapsed"><nav class="rail rail--side" aria-label="Main menu"><div class="rail-top"><a class="rail-brand" href="#nav" aria-label="VelBEE, go to the dashboard"><img class="brand-mark" src="logo/velbee-mark-on-dark.svg" alt=""><img class="rail-text brand-full" src="logo/velbee-logo-on-dark.svg" alt=""></a></div><a class="rail-ws" href="#nav" data-tip="Sunrise Developers"><span class="avatar">SD</span><span class="rail-text"><b>Sunrise Developers</b><span>Builder workspace</span></span></a><a href="#nav" data-tip="Dashboard"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-home"/></svg><span class="rail-text">Dashboard</span></a><span class="rail-grp"><span class="rail-text">Sell</span></span><a href="#nav" data-tip="Leads"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-users"/></svg><span class="rail-text">Leads</span></a><a href="#nav" data-tip="Pipeline"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-chart"/></svg><span class="rail-text">Pipeline</span></a><a href="#nav" data-tip="Site visits"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span class="rail-text">Site visits</span></a><span class="rail-grp"><span class="rail-text">Talk</span></span><a href="#nav" aria-current="page" data-tip="Inbox"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-inbox"/></svg><span class="rail-text">Inbox</span><span class="count count--lime">12</span></a><a href="#nav" data-tip="Calls"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-phone"/></svg><span class="rail-text">Calls</span></a><span class="rail-grp"><span class="rail-text">Stock</span></span><a href="#nav" data-tip="Inventory"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-building"/></svg><span class="rail-text">Inventory</span></a><a href="#nav" data-tip="Partners"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="rail-text">Partners</span></a><span class="rail-grp"><span class="rail-text">Grow</span></span><a href="#nav" data-tip="Automation"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-bolt"/></svg><span class="rail-text">Automation</span></a><a href="#nav" data-tip="Reports"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-report"/></svg><span class="rail-text">Reports</span></a><div class="end"><a href="#nav" data-tip="All areas"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-grid"/></svg><span class="rail-text">All areas</span></a><a href="#nav" data-tip="Help"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-help"/></svg><span class="rail-text">Help</span></a><a href="#nav" data-tip="Settings"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-settings"/></svg><span class="rail-text">Settings</span></a><a class="rail-me" href="#nav" data-tip="Ravi Kumar"><span class="avatar avatar--lime">RK</span><span class="rail-text"><b>Ravi Kumar</b><span>Workspace admin</span></span></a></div></nav></div><div class="card stack gap-lg"><div class="shellbar"><a class="shellbar-search" href="prototype.html#dashboard"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Search leads, units and people</span><kbd>Ctrl K</kbd></a><div class="end"><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>New lead</span></button><button type="button" class="icon-btn" aria-label="Notifications, 3 unread"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="count count--lime">3</span></button></div></div>
+      <nav class="pillnav pillnav--wrap" aria-label="Example menu"><a href="#nav" aria-current="page">Dashboard</a><a href="#nav">Leads</a><a href="#nav">Inbox</a><a href="#nav">Pipeline</a><a href="#nav">Inventory</a><a href="#nav">Reports</a></nav>
+      <div class="tabs" role="tablist" aria-label="Lead"><button type="button" role="tab" aria-selected="true">Overview</button><button type="button" role="tab" aria-selected="false">Conversations</button><button type="button" role="tab" aria-selected="false">Site visits</button><button type="button" role="tab" aria-selected="false">Documents</button><button type="button" role="tab" aria-selected="false">History</button></div>
+      <div class="row row--lg">
+        <div class="seg" role="tablist" aria-label="Period"><button type="button" role="tab" aria-selected="false">Week</button><button type="button" role="tab" aria-selected="true">Month</button><button type="button" role="tab" aria-selected="false">Quarter</button></div>
+        <ol class="crumbs" aria-label="Breadcrumb"><li><a href="#nav">Inventory</a></li><li aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></li><li><a href="#nav">Skyline Towers</a></li><li aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></li><li aria-current="page">Tower A, 804</li></ol>
+        <nav class="pager" aria-label="Pages"><a href="#nav" aria-label="Previous page"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></a><a href="#nav">1</a><a href="#nav" aria-current="page">2</a><a href="#nav">3</a><a href="#nav">4</a><a href="#nav" aria-label="Next page"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></nav>
+      </div>
+      <ol class="steps">
+        <li class="done"><b>Buyer details</b>Done</li>
+        <li class="done"><b>Unit and price</b>Done</li>
+        <li class="now"><b>Token payment</b>In progress</li>
+        <li><b>Agreement</b>Not started</li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="sec" id="tags" aria-labelledby="h-tags">
+    <div class="sec-head"><h2 id="h-tags">Tags, counts and people</h2><p>A tag is a word on a soft colour. The meaning of each colour is on the Brand page.</p></div>
+    <div class="card stack gap-lg">
+      <div class="row"><span class="tag tag--blue">New</span><span class="tag tag--teal">Contacted</span><span class="tag tag--amber">Visit booked</span><span class="tag tag--violet">Visit done</span><span class="tag tag--orange">Negotiation</span><span class="tag tag--green">Booked</span><span class="tag">Lost</span><span class="tag tag--red">Overdue</span><span class="src src--whatsapp"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</span><span class="tag tag--lime"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call waiting</span><span class="tag tag--brand">You</span></div>
+      <div class="row row--lg">
+        <span class="count">7</span><span class="count count--lime">3</span>
+        <span class="avatar">PS</span><span class="avatar avatar--lime">RK</span><span class="avatar avatar--blue">AM</span><span class="avatar avatar--orange">ND</span>
+        <span class="avatar-stack"><span class="avatar">SN</span><span class="avatar avatar--lime">RK</span><span class="avatar avatar--blue">+4</span></span>
+        <div class="person"><span class="avatar avatar--lime">RK</span><div><b>Ravi Kumar</b><span>Sales, Gachibowli team</span></div></div>
+        <span class="tooltip">Copied to clipboard</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="table" aria-labelledby="h-table">
+    <div class="sec-head"><h2 id="h-table">Data table</h2><p>The main way to show many records. Search, filter, select, act, and page.</p></div>
+    <div class="card card--pad0">
+      <div class="toolbar">
+        <div class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="input" type="search" name="tq" aria-label="Search leads" placeholder="Search leads"></div>
+        <button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg>Filter<span class="count">2</span></button>
+        <span class="tag tag--line">Stage: Visit booked</span><span class="tag tag--line">Owner: me</span>
+        <div class="end"><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Export</button><button type="button" class="btn btn--primary"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New lead</button></div>
+      </div>
+      <div class="bulk"><span>2 selected</span><button type="button" class="btn">Assign</button><button type="button" class="btn">Change stage</button><button type="button" class="btn">Send WhatsApp</button><button type="button" class="btn end">Clear</button></div>
+      <div class="table-scroll"><table>
+        <thead><tr>
+          <th class="sel"><label class="check"><input type="checkbox" name="all" aria-label="Select all"></label></th>
+          <th class="pin"><button type="button">Buyer<svg class="ico" aria-hidden="true"><use href="#i-sort"/></svg></button></th><th>Stage</th><th>Project</th><th>Source</th><th class="num"><button type="button">Budget<svg class="ico" aria-hidden="true"><use href="#i-sort"/></svg></button></th><th>Owner</th><th>Next step</th><th><span class="visually-hidden">Actions</span></th>
+        </tr></thead>
+        <tbody>
+          <tr class="is-selected"><td class="sel"><label class="check"><input type="checkbox" name="r1" aria-label="Select Meera Rao" checked></label></td><td class="pin"><div class="person"><span class="avatar">MR</span><div><b>Meera Rao</b><span>98480 55 210</span></div></div></td><td><span class="tag tag--amber">Visit booked</span></td><td>Skyline Towers</td><td><span class="src src--acres"><span class="src-mark" aria-hidden="true">99</span>99acres</span></td><td class="num">₹1.1 Cr</td><td>Ravi</td><td>Visit, Sat 9:30 am</td><td><button type="button" class="icon-btn icon-btn--plain" aria-label="Actions for Meera Rao"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button></td></tr>
+          <tr class="is-selected"><td class="sel"><label class="check"><input type="checkbox" name="r2" aria-label="Select Suresh K" checked></label></td><td class="pin"><div class="person"><span class="avatar avatar--blue">SK</span><div><b>Suresh K.</b><span>90000 41 877</span></div></div></td><td><span class="tag tag--amber">Visit booked</span></td><td>Green Meadows</td><td><span class="src src--instagram"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram</span></td><td class="num">₹72 L</td><td>Sneha</td><td>Visit, Sun 11 am</td><td><button type="button" class="icon-btn icon-btn--plain" aria-label="Actions for Suresh K"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button></td></tr>
+          <tr><td class="sel"><label class="check"><input type="checkbox" name="r3" aria-label="Select Arjun Reddy"></label></td><td class="pin"><div class="person"><span class="avatar avatar--lime">AR</span><div><b>Arjun Reddy</b><span>99590 17 304</span></div></div></td><td><span class="tag tag--violet">Visit done</span></td><td>Green Meadows</td><td><span class="src src--walkin"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-walk"/></svg></span>Walk-in</span></td><td class="num">₹78 L</td><td>Ravi</td><td>Send price sheet</td><td><button type="button" class="icon-btn icon-btn--plain" aria-label="Actions for Arjun Reddy"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button></td></tr>
+          <tr><td class="sel"><label class="check"><input type="checkbox" name="r4" aria-label="Select Anita Desai"></label></td><td class="pin"><div class="person"><span class="avatar avatar--orange">AD</span><div><b>Anita Desai</b><span>98850 63 019</span></div></div></td><td><span class="tag tag--orange">Negotiation</span></td><td>Lake Vista</td><td><span class="src src--broker"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Broker</span></td><td class="num">₹2.3 Cr</td><td>Sneha</td><td>Counter offer <span class="tag tag--red">Overdue</span></td><td><button type="button" class="icon-btn icon-btn--plain" aria-label="Actions for Anita Desai"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button></td></tr>
+          <tr><td class="sel"><label class="check"><input type="checkbox" name="r5" aria-label="Select Vikram Singh"></label></td><td class="pin"><div class="person"><span class="avatar">VS</span><div><b>Vikram Singh</b><span>97010 28 556</span></div></div></td><td><span class="tag tag--green">Booked</span></td><td>Green Meadows</td><td><span class="src src--meta"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></span>Meta ads</span></td><td class="num">₹1.05 Cr</td><td>Ravi</td><td>Agreement draft</td><td><button type="button" class="icon-btn icon-btn--plain" aria-label="Actions for Vikram Singh"><svg class="ico" aria-hidden="true"><use href="#i-dots"/></svg></button></td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-foot"><span>Showing 26 to 50 of 412 leads</span><nav class="pager" aria-label="Table pages"><a href="#table" aria-label="Previous page"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></a><a href="#table">1</a><a href="#table" aria-current="page">2</a><a href="#table">3</a><a href="#table" aria-label="Next page"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></nav></div>
+    </div>
+    <p class="note">Rows are 48px. Numbers align right. On a phone the table scrolls sideways and the buyer column stays first.</p>
+  </section>
+
+  <section class="sec" id="cards" aria-labelledby="h-cards">
+    <div class="sec-head"><h2 id="h-cards">Cards and charts</h2><p>A number card says one thing. A chart argues one point, with lime on the value that matters.</p></div>
+    <div class="grid-4">
+      <div class="card card--brand kpi"><div class="kpi-top"><span>Bookings</span><button type="button" class="icon-btn" aria-label="Open bookings"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></button></div><div class="kpi-val">₹4.6 Cr</div><div class="kpi-foot"><span class="tag tag--lime">7 units</span>this month</div></div>
+      <div class="card kpi"><div class="kpi-top"><span>New leads</span><button type="button" class="icon-btn" aria-label="Open leads"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></button></div><div class="kpi-val">412</div><div class="kpi-foot"><span class="tag tag--green">38 more</span>than last month</div></div>
+      <div class="card kpi"><div class="kpi-top"><span>Site visits</span><button type="button" class="icon-btn" aria-label="Open site visits"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></button></div><div class="kpi-val">96</div><div class="kpi-foot"><span class="tag tag--red">11 fewer</span>than last month</div></div>
+      <div class="card kpi"><div class="kpi-top"><span>Reply time</span><button type="button" class="icon-btn" aria-label="Open reply time"><svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></button></div><div class="kpi-val">4 min</div><div class="kpi-foot"><span class="tag">Same</span>as last month</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><h3>Sales goal</h3><span class="tag tag--line">December</span></div>
+        <div class="gauge">
+          <svg viewBox="0 0 200 112" role="img" aria-label="74 percent of the sales goal reached"><path class="track" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke-width="22" stroke-dasharray="7 5"/><path class="value" d="M20 100A80 80 0 0 1 154.8 41.7" fill="none" stroke-width="22" stroke-dasharray="7 5"/></svg>
+          <div class="gauge-val"><b>74%</b><span class="muted num">₹14.1 Cr of ₹19 Cr</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Bookings by month</h3><span class="tag tag--line">Last 6 months</span></div>
+        <div class="bars" role="img" aria-label="Bookings from July to December, October highest">
+          <div class="bar" style="height:46%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:52%"></div><div class="bar now" style="height:80%"><b>₹3.8 Cr</b></div><div class="bar" style="height:66%"></div><div class="bar" style="height:72%"></div>
+        </div>
+        <div class="bars-x"><span>Jul</span><span>Aug</span><span>Sep</span><span class="now">Oct</span><span>Nov</span><span>Dec</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Unit status</h3><span class="tag tag--line">Skyline Towers</span></div>
+        <div class="cols" role="img" aria-label="92 available, 128 booked, 20 on hold"><div class="c-grey" style="height:72%">92</div><div class="c-brand" style="height:100%">128</div><div class="c-lime" style="height:34%">20</div></div>
+        <div class="key"><span><i class="k-grey"></i>Available</span><span><i class="k-brand"></i>Booked</span><span><i class="k-lime"></i>On hold</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Best time to call</h3><span class="tag tag--line">This week</span></div>
+        <div class="heat" role="img" aria-label="Calls answered by day and time, evenings are best">
+          <span></span><span class="hd">Mon</span><span class="hd">Tue</span><span class="hd">Wed</span><span class="hd">Thu</span><span class="hd">Fri</span><span class="hd">Sat</span><span class="hd">Sun</span>
+          <span>Morning</span><i class="l1"></i><i></i><i class="l2"></i><i class="l1"></i><i></i><i class="l3"></i><i class="l2"></i>
+          <span>Noon</span><i></i><i class="l1"></i><i></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i>
+          <span>Evening</span><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i>
+          <span>Night</span><i class="l1"></i><i></i><i class="l1"></i><i class="l2"></i><i></i><i></i><i></i>
+        </div>
+        <div class="key"><span><i class="k-0"></i>Few answered</span><span><i class="k-2"></i>Some</span><span><i class="k-3"></i>Many</span><span><i class="k-lime"></i>Best slot</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Where leads came from</h3><span class="tag tag--line">December</span></div>
+        <div class="table-scroll"><table class="table--plain">
+          <thead><tr><th>Source</th><th>Share</th><th class="num">Leads</th><th class="num">Booked</th></tr></thead>
+          <tbody>
+            <tr><td><span class="src src--acres"><span class="src-mark" aria-hidden="true">99</span>99acres</span></td><td><span class="meter"><i style="width:34%"></i></span></td><td class="num">140</td><td class="num">3</td></tr>
+            <tr><td><span class="src src--meta"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></span>Meta ads</span></td><td><span class="meter"><i style="width:24%"></i></span></td><td class="num">99</td><td class="num">2</td></tr>
+            <tr><td><span class="src src--magicbricks"><span class="src-mark" aria-hidden="true">MB</span>MagicBricks</span></td><td><span class="meter"><i style="width:18%"></i></span></td><td class="num">74</td><td class="num">1</td></tr>
+            <tr><td><span class="src src--walkin"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-walk"/></svg></span>Walk-in</span></td><td><span class="meter"><i style="width:10%"></i></span></td><td class="num">41</td><td class="num">0</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="overlays" aria-labelledby="h-overlays">
+    <div class="sec-head"><h2 id="h-overlays">Modals, drawers and menus</h2><p>A modal asks one thing. A drawer shows a record without leaving the list. Both close with the cross, Escape, or a click outside.</p></div>
+    <div class="row"><button type="button" class="btn" data-open="demo-modal">Open a working modal</button><button type="button" class="btn" data-toast>Show a working toast</button></div>
+    <div class="grid-2">
+      <div class="stage">
+        <div class="modal" role="group" aria-label="Form modal example">
+          <div class="modal-head"><h3>Book a site visit</h3><button type="button" class="icon-btn icon-btn--plain" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <div class="modal-body">
+            <div class="person"><span class="avatar">PS</span><div><b>Priya Sharma</b><span>3 BHK, Skyline Towers</span></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="m-date" id="m-date-l">Date</label><div class="dd dd--date" data-month="2026-12"><button type="button" class="dd-btn" id="m-date" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="m-date-l m-date-v"><span id="m-date-v">Sat, 19 Dec</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button><div class="dd-pop" role="dialog" aria-label="Choose a date" hidden>
+            <div class="cal-head"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+            <div class="cal">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              <button type="button" class="out">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button><button type="button" class="today">13</button><button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button">18</button><button type="button" aria-pressed="true">19</button><button type="button">20</button><button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button><button type="button">27</button><button type="button">28</button><button type="button">29</button><button type="button">30</button><button type="button">31</button><button type="button" class="out">1</button><button type="button" class="out">2</button><button type="button" class="out">3</button>
+            </div></div></div></div>
+              <div class="field"><label for="m-time">Time</label><select class="select" id="m-time" name="time"><option>3:30 pm</option><option>4:30 pm</option></select></div>
+              <div class="field wide"><label for="m-who">Who will take the visit</label><select class="select" id="m-who" name="who"><option>Ravi Kumar</option><option>Sneha N.</option></select></div>
+            </div>
+            <label class="check"><input type="checkbox" name="mc" checked>Send a WhatsApp confirmation to Priya</label>
+          </div>
+          <div class="modal-foot"><button type="button" class="btn">Cancel</button><button type="button" class="btn btn--primary">Book visit</button></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="modal modal--sm" role="group" aria-label="Confirm modal example">
+          <div class="modal-head"><h3>Delete this lead?</h3><button type="button" class="icon-btn icon-btn--plain" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <div class="modal-body"><p>Anita Desai and her 14 messages will be removed for everyone on your team. You cannot undo this.</p></div>
+          <div class="modal-foot"><button type="button" class="btn">Keep lead</button><button type="button" class="btn btn--danger-fill">Delete lead</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stage stage--drawer">
+        <div class="drawer" role="group" aria-label="Drawer example">
+          <div class="modal-head"><h3>Arjun Reddy</h3><button type="button" class="icon-btn icon-btn--plain" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <div class="modal-body">
+            <div class="row"><span class="tag tag--violet">Visit done</span><span class="tag tag--amber">Warm</span><span class="src src--walkin"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-walk"/></svg></span>Walk-in</span></div>
+            <dl class="facts"><dt>Budget</dt><dd>₹70 L to 80 L</dd><dt>Looking for</dt><dd>2 BHK, Tower A</dd><dt>Owner</dt><dd>Ravi Kumar</dd></dl>
+            <ol class="timeline"><li><time>Today, 11:06 am</time>Visited Green Meadows with Sneha</li><li><time>Yesterday</time>Visit booked on WhatsApp</li><li><time>10 Dec</time>Walked in to the sales office</li></ol>
+          </div>
+          <div class="modal-foot"><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</button><button type="button" class="btn btn--primary">Send price sheet</button></div>
+        </div>
+      </div>
+      <div class="stage stage--light">
+        <div class="row row--lg row--top">
+          <div class="menu" role="group" aria-label="Row menu example">
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>Open lead</button>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>Edit<kbd>E</kbd></button>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Assign to</button>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copy phone</button>
+            <hr>
+            <button type="button" class="danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
+          </div>
+          <div class="popover" role="group" aria-label="Filter popover example">
+            <span class="label">Filter by stage</span>
+            <label class="check"><input type="checkbox" name="p1" checked>Visit booked</label>
+            <label class="check"><input type="checkbox" name="p2">Visit done</label>
+            <label class="check"><input type="checkbox" name="p3">Negotiation</label>
+            <div class="row row--end"><button type="button" class="btn btn--ghost">Clear</button><button type="button" class="btn btn--primary">Apply</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stage">
+        <div class="palette" role="group" aria-label="Quick search example">
+          <div class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="input" name="pq" aria-label="Quick search" value="meera"><kbd>Esc</kbd></div>
+          <div class="menu">
+            <div class="grp">Leads</div>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Meera Rao<kbd>Visit booked</kbd></button>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>Meera and Kiran Rao<kbd>Booked</kbd></button>
+            <div class="grp">Actions</div>
+            <button type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New lead named “meera”</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage stage--light">
+        <div class="stack gap-sm feedback">
+          <div class="toast" role="status"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Visit booked for Sat, 3:30 pm</span><button type="button" class="btn">Undo</button></div>
+          <div class="toast toast--error" role="status"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Message not sent. Check the connection.</span><button type="button" class="btn">Retry</button></div>
+          <div class="alert alert--amber"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div><b>WhatsApp is ready to connect.</b> Finish setup to receive leads.</div></div>
+          <div class="alert alert--red"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><div><b>3 payments are overdue.</b> Open the list to follow up.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="states" aria-labelledby="h-states">
+    <div class="sec-head"><h2 id="h-states">Empty, loading and error</h2><p>Every list and card has all three. Each one says what to do next.</p></div>
+    <div class="grid-3">
+      <div class="card state"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b>No leads yet</b><p>Add your first lead, or connect a portal to bring them in.</p><button type="button" class="btn">Add a lead</button></div>
+      <div class="card card--pad0"><div class="skel" role="status" aria-label="Loading"><i style="width:40%"></i><i style="width:90%"></i><i style="width:75%"></i><i style="width:60%"></i><i style="width:82%"></i><div class="progress" role="progressbar" aria-label="Import progress" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i style="width:62%"></i></div><p class="note">Importing 248 of 400 leads</p></div></div>
+      <div class="card state state--error"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><b>We could not load this</b><p>Check your connection and try again. Your data is safe.</p><button type="button" class="btn">Try again</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sources" aria-labelledby="h-sources">
+    <div class="sec-head"><h2 id="h-sources">Providers and lead sources</h2><p>Every channel and portal has its own mark and colour, so the eye finds it without reading.</p></div>
+    <div class="card stack gap-lg">
+      <div class="row"><span class="src src--whatsapp"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp</span><span class="src src--instagram"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram</span><span class="src src--facebook"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></span>Facebook</span><span class="src src--meta"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></span>Meta ads</span><span class="src src--google"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-google"/></svg></span>Google ads</span><span class="src src--call"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>Call</span><span class="src src--sms"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg></span>SMS</span><span class="src src--web"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>Website</span></div>
+      <div class="row"><span class="src src--acres"><span class="src-mark" aria-hidden="true">99</span>99acres</span><span class="src src--magicbricks"><span class="src-mark" aria-hidden="true">MB</span>MagicBricks</span><span class="src src--housing"><span class="src-mark" aria-hidden="true">H</span>Housing</span><span class="src src--nobroker"><span class="src-mark" aria-hidden="true">NB</span>NoBroker</span><span class="src src--walkin"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-walk"/></svg></span>Walk-in</span><span class="src src--broker"><span class="src-mark" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Broker</span></div>
+      <div class="row row--lg">
+        <div class="row"><span class="src src--only src--whatsapp" role="img" aria-label="WhatsApp"><span class="src-mark"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span></span><span class="src src--only src--instagram" role="img" aria-label="Instagram"><span class="src-mark"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span></span><span class="src src--only src--call" role="img" aria-label="Call"><span class="src-mark"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span></span><span class="src src--only src--acres" role="img" aria-label="99acres"><span class="src-mark">99</span></span><span class="src src--only src--magicbricks" role="img" aria-label="MagicBricks"><span class="src-mark">MB</span></span><span class="src src--only src--housing" role="img" aria-label="Housing"><span class="src-mark">H</span></span></div>
+        <div class="row"><span class="src-mark src-mark--lg src--whatsapp" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="src-mark src-mark--lg src--instagram" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></span><span class="src-mark src-mark--lg src--facebook" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></span><span class="src-mark src-mark--lg src--acres" aria-hidden="true">99</span><span class="src-mark src-mark--lg src--magicbricks" aria-hidden="true">MB</span><span class="src-mark src-mark--lg src--housing" aria-hidden="true">H</span></div>
+      </div>
+      <p class="note">Three sizes: chip with name, mark only for tight tables, large mark for connector cards. The colours are close to each provider’s own. In the product, use each provider’s official logo file where their brand rules ask for it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="forms2" aria-labelledby="h-forms2">
+    <div class="sec-head"><h2 id="h-forms2">More form fields</h2><p>Phone, money, passwords, many choices, time slots and ranges.</p></div>
+    <div class="grid-2">
+      <form class="card form-grid" action="#" onsubmit="return false">
+        <div class="field"><label for="g-phone">Phone</label><div class="input-group"><span class="addon">+91</span><input class="input" id="g-phone" name="gphone" type="tel" inputmode="tel" autocomplete="tel" value="98480 12345"></div><span class="help"></span></div>
+        <div class="field"><label for="g-amt">Booking amount</label><div class="input-group"><span class="addon"><svg class="ico" aria-hidden="true"><use href="#i-rupee"/></svg></span><input class="input" id="g-amt" name="gamt" inputmode="numeric" value="2,00,000"></div><span class="help">Two lakh rupees</span></div>
+        <div class="field"><label for="g-pass">Password</label><div class="input-group"><input class="input" id="g-pass" name="gpass" type="password" autocomplete="off" value="samplepass"><button type="button" class="btn">Show</button></div><span class="help">At least 10 characters</span></div>
+        <div class="field"><label for="g-link">Enquiry form link</label><div class="input-group"><input class="input" id="g-link" name="glink" value="velbee.example/f/skyline" readonly><button type="button" class="btn" data-toast><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><span class="help"></span></div>
+        <div class="field wide"><label for="g-tags">Labels</label><div class="tokens"><button type="button" class="chip chip--x" aria-label="Remove Hot buyers">Hot buyers<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="chip chip--x" aria-label="Remove NRI">NRI<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><input class="input" id="g-tags" name="gtags" placeholder="Add a label"></div><span class="help">Press Enter to add. Click a label to remove it.</span></div>
+        <div class="field wide"><label for="g-budget">Budget up to <b class="num">₹1.2 Cr</b></label><input class="range" id="g-budget" name="gbudget" type="range" min="40" max="300" value="120"><div class="row row--between xs muted"><span>₹40 L</span><span>₹3 Cr</span></div></div>
+        <div class="field"><span class="label" id="g-bhk-l">Bedrooms</span><div class="stepper" role="group" aria-labelledby="g-bhk-l"><button type="button" aria-label="One less"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output>3</output><button type="button" aria-label="One more"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+        <div class="field"><span class="label">Visit type</span><div class="seg" role="tablist" aria-label="Visit type"><button type="button" role="tab" aria-selected="true">Site visit</button><button type="button" role="tab" aria-selected="false">Video call</button></div></div>
+      </form>
+      <div class="stack gap-md">
+        <div class="card stack gap-md">
+          <div class="card-head"><h3>Time slots</h3><span class="tag tag--line">Sat, 19 Dec</span></div>
+          <div class="slots"><button type="button" class="chip" aria-pressed="false">10:00 am</button><button type="button" class="chip" disabled>11:30 am</button><button type="button" class="chip" aria-pressed="false">1:00 pm</button><button type="button" class="chip" aria-pressed="true">3:30 pm</button><button type="button" class="chip" aria-pressed="false">4:30 pm</button><button type="button" class="chip" aria-pressed="false">5:30 pm</button></div>
+          <p class="note">A crossed-out slot is taken.</p>
+        </div>
+        <div class="card stack gap-md">
+          <div class="card-head"><h3>Choose one</h3></div>
+          <label class="check pick"><input type="radio" name="acct" checked><span><b>Builder</b><span>You sell your own projects and towers.</span></span></label>
+          <label class="check pick"><input type="radio" name="acct"><span><b>Broker</b><span>You sell homes for many builders.</span></span></label>
+        </div>
+        <div class="card stack">
+          <div class="card-head"><h3>Search and pick a person</h3></div>
+          <div class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="input" type="search" name="who-q" aria-label="Search team" value="sn"></div>
+          <ul class="dd-list dd-list--inline" role="listbox" aria-label="Team members">
+            <li role="option" aria-selected="true"><div class="person"><span class="avatar avatar--blue">SN</span><div><b>Sneha N.</b><span>Sales, 14 open leads</span></div></div></li>
+            <li role="option" aria-selected="false"><div class="person"><span class="avatar avatar--orange">SJ</span><div><b>Sanjay Rao</b><span>Sales, 22 open leads</span></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="nav2" aria-labelledby="h-nav2">
+    <div class="sec-head"><h2 id="h-nav2">More navigation</h2><p>The wide menu for phones and first-time users, a side list for settings, and filters you can remove.</p></div>
+    <div class="grid-2">
+      <div class="stage">
+        <nav class="side" aria-label="Wide menu example">
+          <a class="wordmark" href="#nav2"><img class="brand-logo" src="logo/velbee-logo-on-dark.svg" alt="VelBEE"></a>
+          <a href="#nav2" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox<span class="count count--lime">12</span></a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Leads</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Pipeline</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg>Inventory</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Site visits</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-report"/></svg>Reports</a>
+          <div class="grp">Workspace</div>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+          <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>Help</a>
+          <div class="end"><div class="person"><span class="avatar avatar--lime">RK</span><div><b>Ravi Kumar</b><span>Sunrise Developers</span></div></div></div>
+        </nav>
+      </div>
+      <div class="stack gap-md">
+        <div class="card stack gap-md">
+          <div class="card-head"><h3>Filters in use</h3><button type="button" class="btn btn--ghost">Clear all</button></div>
+          <div class="row"><button type="button" class="chip chip--x" aria-label="Remove filter Stage is Visit booked">Stage: Visit booked<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="chip chip--x" aria-label="Remove filter Owner is me">Owner: me<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="chip chip--x" aria-label="Remove filter Source is 99acres">Source: 99acres<svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add filter</button></div>
+          <div class="banner"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Your trial ends in 6 days.</span><button type="button" class="btn">See plans</button></div>
+          <div class="banner banner--brand"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span>New leads are waiting. Refresh to see them.</span><button type="button" class="btn">Refresh</button></div>
+        </div>
+        <div class="card stack gap-md">
+          <nav class="subnav" aria-label="Settings sections example">
+            <a href="#nav2" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Team</a>
+            <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>Connectors</a>
+            <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>Roles</a>
+            <a href="#nav2"><svg class="ico" aria-hidden="true"><use href="#i-rupee"/></svg>Billing</a>
+          </nav>
+          <div>
+            <details class="acc" open><summary>Who can see a lead?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>The owner, their manager and admins. Others see it only if it is shared.</p></details>
+            <details class="acc"><summary>What happens to a lost lead?<svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><p>It stays in the list under Lost, and you can reopen it at any time.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="activity" aria-labelledby="h-activity">
+    <div class="sec-head"><h2 id="h-activity">Activity, files and lists</h2><p>What happened, what is attached, and who is ahead.</p></div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><h3>Activity</h3><span class="tag tag--line">Priya Sharma</span></div>
+        <ol class="feed">
+          <li><span class="feed-ico feed-ico--lime"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Call answered by Ravi</b><time>Today, 10:12 am, 4 min 5 sec</time><div class="player"><button type="button" class="icon-btn" aria-label="Play recording"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button><div class="progress" role="progressbar" aria-label="Played" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><i style="width:30%"></i></div><time>1:12 of 4:05</time></div></div></li>
+          <li><span class="feed-ico feed-ico--amber"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Site visit booked</b><time>Today, 10:20 am, for Sat 19 Dec</time></div></li>
+          <li><span class="feed-ico"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></span><div><b>Note by Ravi</b><time>Today, 10:22 am</time><p class="quote">Wants east facing, above the 10th floor. Loan is pre-approved.</p></div></li>
+          <li><span class="feed-ico feed-ico--blue"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div><b>Enquiry from 99acres</b><time>Today, 9:41 am</time></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Files</h3><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Add</button></div>
+        <ul class="rows">
+          <li><span class="tile tile--brand"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><div class="grow"><b>Cost sheet A-1204.pdf</b><span>240 KB, sent on WhatsApp</span></div><button type="button" class="icon-btn icon-btn--plain" aria-label="Download cost sheet"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button></li>
+          <li><span class="tile tile--green"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><div class="grow"><b>Booking form.pdf</b><span>Signed 12 Dec</span></div><span class="tag tag--green">Signed</span></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg></span><div class="grow"><b>PAN card.jpg</b><span>Uploading, 60%</span><div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><i style="width:60%"></i></div></div><button type="button" class="icon-btn icon-btn--plain" aria-label="Cancel upload"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Notifications</h3><button type="button" class="btn btn--ghost">Mark all read</button></div>
+        <ul class="rows">
+          <li class="is-new"><span class="tile tile--amber"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="grow"><b>Follow-up is due</b><span>Arjun Reddy, price sheet promised</span></div><span class="tag tag--brand">New</span></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><div class="grow"><b>Lead assigned to you</b><span>Divya Nair, 1 h ago</span></div></li>
+          <li><span class="tile tile--green"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div class="grow"><b>Import finished</b><span>212 leads added, 3 skipped</span></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Team this month</h3><span class="tag tag--line">Bookings</span></div>
+        <ol class="rows">
+          <li><span class="rank-no">1</span><span class="avatar avatar--lime">RK</span><div class="grow"><b>Ravi Kumar</b><span>₹2.3 Cr</span></div><span class="meter"><i style="width:92%"></i></span></li>
+          <li><span class="rank-no">2</span><span class="avatar avatar--blue">SN</span><div class="grow"><b>Sneha N.</b><span>₹1.4 Cr</span></div><span class="meter"><i style="width:56%"></i></span></li>
+          <li><span class="rank-no">3</span><span class="avatar avatar--orange">SJ</span><div class="grow"><b>Sanjay Rao</b><span>₹88 L</span></div><span class="meter"><i style="width:35%"></i></span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Get started</h3><span class="num muted">2 of 4</span></div>
+        <div class="progress" role="progressbar" aria-label="Setup steps done" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><i style="width:50%"></i></div>
+        <ul class="rows">
+          <li><span class="tile tile--green"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div class="grow"><b class="done-text">Add your project</b></div></li>
+          <li><span class="tile tile--green"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div class="grow"><b class="done-text">Invite your team</b></div></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg></span><div class="grow"><b>Import your leads</b><span>From Excel or CSV</span></div><button type="button" class="btn">Import</button></li>
+          <li><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span><div class="grow"><b>Connect WhatsApp</b><span>Ready to connect</span></div><button type="button" class="btn">Connect</button></li>
+        </ul>
+      </div>
+      <div class="card stack gap-md">
+        <div class="card-head"><h3>Notes</h3></div>
+        <div class="person"><span class="avatar avatar--lime">RK</span><div><b>Ravi Kumar</b><span>Today, 10:22 am</span></div></div>
+        <p>Wants east facing, above the 10th floor. Loan is pre-approved with HDFC.</p>
+        <div class="field"><label for="n-new">Add a note</label><textarea class="textarea" id="n-new" name="nnew" placeholder="Only your team can see notes"></textarea></div>
+        <div class="row row--end"><button type="button" class="btn" data-toast>Save note</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="charts2" aria-labelledby="h-charts2">
+    <div class="sec-head"><h2 id="h-charts2">More charts</h2><p>Funnel, trend line, share and lead score. Still one highlight per chart.</p></div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-head"><h3>Lead funnel</h3><span class="tag tag--line">December</span></div>
+        <div class="funnel" role="img" aria-label="412 new leads, 268 contacted, 96 visits, 31 in negotiation, 7 booked">
+          <div><span>New</span><i style="width:100%"></i><b>412</b></div>
+          <div><span>Contacted</span><i style="width:65%"></i><b>268</b></div>
+          <div><span>Visit done</span><i style="width:23%"></i><b>96</b></div>
+          <div><span>Negotiation</span><i style="width:8%"></i><b>31</b></div>
+          <div class="now"><span>Booked</span><i style="width:3%"></i><b>7</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>New leads by week</h3><span class="tag tag--line">Last 8 weeks</span></div>
+        <svg class="chart-svg" viewBox="0 0 320 140" role="img" aria-label="New leads rose from 62 to 118 a week over 8 weeks">
+          <path class="chart-grid" d="M0 20H320M0 60H320M0 100H320M0 139H320"/>
+          <path class="chart-area" d="M0 110L46 100L91 104L137 84L183 88L229 62L274 50L320 30V139H0z"/>
+          <path class="chart-line chart-line--2" d="M0 118L46 114L91 110L137 104L183 100L229 92L274 86L320 80"/>
+          <path class="chart-line" d="M0 110L46 100L91 104L137 84L183 88L229 62L274 50L320 30"/>
+          <circle class="chart-dot" cx="320" cy="30" r="5"/>
+        </svg>
+        <div class="chart-x"><span>20 Oct</span><span>17 Nov</span><span>8 Dec</span></div>
+        <div class="key"><span><i class="k-1"></i>This year</span><span><i class="k-0"></i>Last year</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Units by status</h3><span class="tag tag--line">Tower A</span></div>
+        <div class="donut" role="img" aria-label="96 units: 52 booked, 28 available, 10 on hold, 6 sold">
+          <svg viewBox="0 0 120 120"><circle class="d-0" cx="60" cy="60" r="50"/><circle class="d-1" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="54 46"/><circle class="d-3" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="29 71" stroke-dashoffset="-54"/><circle class="d-4" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="10 90" stroke-dashoffset="-83"/></svg>
+          <div class="donut-val"><b>96</b><span>units</span></div>
+        </div>
+        <div class="key"><span><i class="k-1"></i>Booked</span><span><i class="k-2"></i>Available</span><span><i class="k-lime"></i>On hold</span><span><i class="k-0"></i>Sold</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Lead score</h3></div>
+        <ul class="rows">
+          <li><span class="score" role="img" aria-label="Score 86, hot"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="on" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="86 14"/></svg>86</span><div class="grow"><b>Priya Sharma</b><span>Replied fast, budget fits, visit booked</span></div><span class="tag tag--red">Hot</span></li>
+          <li><span class="score score--warm" role="img" aria-label="Score 58, warm"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="on" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="58 42"/></svg>58</span><div class="grow"><b>Amit Mehta</b><span>Budget fits, no visit yet</span></div><span class="tag tag--amber">Warm</span></li>
+          <li><span class="score score--cold" role="img" aria-label="Score 21, cold"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle class="on" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="21 79"/></svg>21</span><div class="grow"><b>Kiran Tiwari</b><span>No reply in 12 days</span></div><span class="tag tag--blue">Cold</span></li>
+        </ul>
+        <p class="note t-gap">The score is worked out from replies, budget and visits. It works with AI switched off.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Plan usage</h3><span class="tag tag--line">Growth plan</span></div>
+        <div class="stack gap-md">
+          <div class="usage"><div class="row row--between"><span>Team members</span><span class="num">8 of 10</span></div><div class="progress" role="progressbar" aria-label="Team members used" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><i style="width:80%"></i></div></div>
+          <div class="usage"><div class="row row--between"><span>WhatsApp messages</span><span class="num">3,200 of 5,000</span></div><div class="progress" role="progressbar" aria-label="Messages used" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><i style="width:64%"></i></div></div>
+          <div class="usage"><div class="row row--between"><span>AI call minutes</span><span class="num">120 of 600</span></div><div class="progress" role="progressbar" aria-label="Call minutes used" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"><i style="width:20%"></i></div></div>
+        </div>
+      </div>
+      <div class="card stack gap-md">
+        <div class="card-head"><h3>On a call</h3></div>
+        <div class="callbar"><div class="person"><span class="avatar avatar--lime">PS</span><div><b>Priya Sharma</b><span>Mobile, via VelBEE</span></div></div><time>02:41</time><div class="end"><button type="button" class="icon-btn" aria-label="Mute"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" class="icon-btn" aria-label="Add a note"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button><button type="button" class="icon-btn hang" aria-label="End call"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></button></div></div>
+        <p class="note">The call bar stays at the top of the screen while a call is live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estate" aria-labelledby="h-estate">
+    <div class="sec-head"><h2 id="h-estate">Projects, units and visits</h2><p>The parts only a real estate team needs: the tower grid, the project card, the payment plan and the visit week.</p></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Tower A</h3><div class="row"><span class="tag tag--green">Available</span><span class="tag tag--amber">On hold</span><span class="tag tag--blue">Booked</span><span class="tag">Sold</span></div></div>
+        <div class="x-scroll"><div class="units" role="group" aria-label="Units in Tower A">
+          <div class="floor"><span>Floor 14</span><button type="button" class="unit">1401</button><button type="button" class="unit unit--booked">1402</button><button type="button" class="unit">1403</button><button type="button" class="unit unit--hold">1404</button><button type="button" class="unit unit--booked">1405</button><button type="button" class="unit">1406</button><button type="button" class="unit unit--sold">1407</button><button type="button" class="unit">1408</button></div>
+          <div class="floor"><span>Floor 13</span><button type="button" class="unit unit--booked">1301</button><button type="button" class="unit unit--booked">1302</button><button type="button" class="unit">1303</button><button type="button" class="unit">1304</button><button type="button" class="unit unit--sold">1305</button><button type="button" class="unit unit--hold">1306</button><button type="button" class="unit">1307</button><button type="button" class="unit unit--booked">1308</button></div>
+          <div class="floor"><span>Floor 12</span><button type="button" class="unit">1201</button><button type="button" class="unit unit--sold">1202</button><button type="button" class="unit unit--booked">1203</button><button type="button" class="unit" aria-pressed="true">1204</button><button type="button" class="unit">1205</button><button type="button" class="unit unit--booked">1206</button><button type="button" class="unit unit--booked">1207</button><button type="button" class="unit unit--hold">1208</button></div>
+          <div class="floor"><span>Floor 11</span><button type="button" class="unit unit--sold">1101</button><button type="button" class="unit unit--sold">1102</button><button type="button" class="unit unit--booked">1103</button><button type="button" class="unit">1104</button><button type="button" class="unit unit--booked">1105</button><button type="button" class="unit unit--sold">1106</button><button type="button" class="unit">1107</button><button type="button" class="unit unit--booked">1108</button></div>
+        </div></div>
+        <p class="note t-gap">The chosen unit turns burgundy. Every unit also shows its number, so colour is never the only sign.</p>
+      </div>
+      <div class="card prop">
+        <div class="photo"><span><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg>Project photo</span></div>
+        <div class="row row--between"><h4>Skyline Towers</h4><span class="tag tag--green">28 available</span></div>
+        <p class="muted">Gachibowli, Hyderabad. 2 and 3 BHK, ready by March 2028.</p>
+        <dl class="facts"><dt>Price</dt><dd>₹78 L to 1.6 Cr</dd><dt>Towers</dt><dd>3 towers, 288 units</dd><dt>RERA</dt><dd>Sample number</dd></dl>
+        <div class="row row--end"><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Share brochure</button><button type="button" class="btn btn--primary">See units</button></div>
+      </div>
+      <div class="card card--pad0">
+        <div class="toolbar"><h3 class="t-h2">Payment plan, A-1204</h3><div class="end"><span class="tag tag--amber">1 due</span></div></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Step</th><th>Due</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Booking amount</td><td>12 Dec</td><td class="num">₹2,00,000</td><td><span class="tag tag--green">Paid</span></td></tr>
+            <tr><td>Agreement, 20%</td><td>27 Dec</td><td class="num">₹21,00,000</td><td><span class="tag tag--amber">Due in 14 days</span></td></tr>
+            <tr><td>Slab 5, 30%</td><td>March 2027</td><td class="num">₹31,50,000</td><td><span class="tag">Later</span></td></tr>
+          </tbody>
+          <tfoot><tr><td>Total price</td><td></td><td class="num">₹1,05,00,000</td><td></td></tr></tfoot>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Site visits this week</h3><div class="row"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous week"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">14 to 19 Dec</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next week"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
+        <div class="x-scroll"><div class="week">
+          <span></span><span class="day">Mon 14</span><span class="day">Tue 15</span><span class="day">Wed 16</span><span class="day">Thu 17</span><span class="day">Fri 18</span><span class="day today">Sat 19</span>
+          <span style="grid-column:1;grid-row:2">10 am</span><span style="grid-column:1;grid-row:3">12 pm</span><span style="grid-column:1;grid-row:4">2 pm</span><span style="grid-column:1;grid-row:5">4 pm</span>
+          <button type="button" class="ev ev--green" style="grid-column:2;grid-row:2"><b>Meera Rao</b>Done, liked it</button>
+          <button type="button" class="ev" style="grid-column:4;grid-row:3"><b>Suresh K.</b>Green Meadows</button>
+          <button type="button" class="ev ev--red" style="grid-column:5;grid-row:4"><b>Kiran Tiwari</b>Did not come</button>
+          <button type="button" class="ev" style="grid-column:7;grid-row:2"><b>Meera Rao</b>Skyline B</button>
+          <button type="button" class="ev ev--lime" style="grid-column:7;grid-row:4"><b>Priya Sharma</b>Skyline A, soon</button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="comms" aria-labelledby="h-comms">
+    <div class="sec-head"><h2 id="h-comms">Messages and automation</h2><p>An approved WhatsApp template, and a rule that runs by itself.</p></div>
+    <div class="grid-2">
+      <div class="card stack gap-md">
+        <div class="card-head"><h3>WhatsApp template</h3><span class="tag tag--green">Approved</span></div>
+        <div class="wa"><p>Namaste <span class="var">buyer name</span>. Your visit to <span class="var">project</span> is booked for <span class="var">date and time</span>. Reply here if you need to change it.</p><button type="button" class="btn">Get directions</button><button type="button" class="btn">Change the time</button><span class="by"><svg class="ico" aria-hidden="true"><use href="#i-checks"/></svg>Read, 10:42 am</span></div>
+        <p class="note">Lime words are filled in from the lead. Delivery shows as Sent, Delivered or Read.</p>
+      </div>
+      <div class="card stack gap-md">
+        <div class="card-head"><h3>Automation rule</h3><label class="switch"><input type="checkbox" name="rule-on" role="switch" checked>On</label></div>
+        <div class="flow">
+          <div class="node node--when"><span class="tile tile--brand"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span><div class="grow"><span>When</span><b>A new lead comes from a portal</b></div></div>
+          <div class="node"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div class="grow"><span>Then, at once</span><b>Send the welcome template on WhatsApp</b></div><button type="button" class="icon-btn icon-btn--plain" aria-label="Edit step"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button></div>
+          <div class="node"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><div class="grow"><span>Then</span><b>Give the lead to the next person in turn</b></div><button type="button" class="icon-btn icon-btn--plain" aria-label="Edit step"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button></div>
+          <div class="node"><span class="tile"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="grow"><span>If no reply in 2 hours</span><b>Remind the owner to call</b></div><button type="button" class="icon-btn icon-btn--plain" aria-label="Edit step"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button></div>
+          <button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Add a step</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tables2" aria-labelledby="h-tables2">
+    <div class="sec-head"><h2 id="h-tables2">More tables</h2><p>Roles, connectors and matching columns when you import a file.</p></div>
+    <div class="grid-2">
+      <div class="card card--pad0">
+        <div class="toolbar"><h3 class="t-h2">Roles</h3><div class="end"><button type="button" class="btn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New role</button></div></div>
+        <div class="table-scroll"><table class="matrix">
+          <thead><tr><th>Can do</th><th>Admin</th><th>Manager</th><th>Sales</th></tr></thead>
+          <tbody>
+            <tr><td>See all leads</td><td><label class="check"><input type="checkbox" name="p1a" aria-label="Admin can see all leads" checked></label></td><td><label class="check"><input type="checkbox" name="p1m" aria-label="Manager can see all leads" checked></label></td><td><label class="check"><input type="checkbox" name="p1s" aria-label="Sales can see all leads"></label></td></tr>
+            <tr><td>Export leads</td><td><label class="check"><input type="checkbox" name="p2a" aria-label="Admin can export" checked></label></td><td><label class="check"><input type="checkbox" name="p2m" aria-label="Manager can export"></label></td><td><label class="check"><input type="checkbox" name="p2s" aria-label="Sales can export"></label></td></tr>
+            <tr><td>Hold a unit</td><td><label class="check"><input type="checkbox" name="p3a" aria-label="Admin can hold a unit" checked></label></td><td><label class="check"><input type="checkbox" name="p3m" aria-label="Manager can hold a unit" checked></label></td><td><label class="check"><input type="checkbox" name="p3s" aria-label="Sales can hold a unit" checked></label></td></tr>
+            <tr><td>Change the price list</td><td><label class="check"><input type="checkbox" name="p4a" aria-label="Admin can change prices" checked disabled></label></td><td><label class="check"><input type="checkbox" name="p4m" aria-label="Manager can change prices"></label></td><td><label class="check"><input type="checkbox" name="p4s" aria-label="Sales can change prices"></label></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card card--pad0">
+        <div class="toolbar"><h3 class="t-h2">Import leads, match columns</h3><div class="end"><span class="tag tag--line">Step 2 of 3</span></div></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>In your file</th><th>Example</th><th>VelBEE field</th></tr></thead>
+          <tbody>
+            <tr><td>Customer</td><td class="muted">Priya Sharma</td><td><select class="select" name="map1" aria-label="Field for Customer"><option>Buyer name</option><option>Skip this column</option></select></td></tr>
+            <tr><td>Mobile</td><td class="muted">98480 12345</td><td><select class="select" name="map2" aria-label="Field for Mobile"><option>Phone</option><option>Skip this column</option></select></td></tr>
+            <tr><td>Remarks</td><td class="muted">Wants 3 BHK</td><td><select class="select" name="map3" aria-label="Field for Remarks"><option>Skip this column</option><option>Note</option></select></td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-foot"><span>212 rows found, 3 have no phone number</span><button type="button" class="btn btn--primary">Next</button></div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card conn"><div class="conn-top"><span class="src-mark src-mark--lg src--whatsapp" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span class="tag tag--line">Ready to connect</span></div><h4>WhatsApp Business</h4><p>Send and receive buyer chats in the inbox.</p><button type="button" class="btn">Manage</button></div>
+      <div class="card conn"><div class="conn-top"><span class="src-mark src-mark--lg src--acres" aria-hidden="true">99</span><span class="tag tag--line">Ready to connect</span></div><h4>99acres</h4><p>Bring new portal enquiries in as leads.</p><button type="button" class="btn btn--primary">Connect</button></div>
+      <div class="card conn"><div class="conn-top"><span class="src-mark src-mark--lg src--magicbricks" aria-hidden="true">MB</span><span class="tag tag--amber">Needs attention</span></div><h4>MagicBricks</h4><p>The key has expired. Add a new one to carry on.</p><button type="button" class="btn">Fix it</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="states2" aria-labelledby="h-states2">
+    <div class="sec-head"><h2 id="h-states2">No access, not found, signed out</h2><p>Dead ends still say where to go next.</p></div>
+    <div class="grid-3">
+      <div class="card state"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><b>You cannot open this</b><p>Reports are for managers. Ask your admin if you need them.</p><button type="button" class="btn">Back to dashboard</button></div>
+      <div class="card state"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><b>We could not find that page</b><p>The link may be old, or the lead may have been removed.</p><button type="button" class="btn">Go to leads</button></div>
+      <div class="card state"><svg class="ico" aria-hidden="true"><use href="#i-logout"/></svg><b>You have been signed out</b><p>You were away for a while. Sign in again to carry on.</p><button type="button" class="btn btn--primary">Sign in</button></div>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="modal" id="demo-modal" aria-labelledby="dm-h">
+  <div class="modal-head"><h2 id="dm-h">Add a note</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="modal-body"><div class="field"><label for="dm-note">Note for the team</label><textarea class="textarea" id="dm-note" name="dmnote" placeholder="Write a short note"></textarea></div></div>
+  <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn btn--primary" data-close data-toast>Save note</button></div>
+</dialog>
+<div class="toast-live" aria-live="polite"></div>
+<script src="./kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VelBEE Admin</title>
+<meta name="claude:search" content="Clickable design of the VelBEE platform admin, used by VelBEE staff to manage companies, plans, billing, website and support. Sample data only.">
+<meta name="description" content="Clickable design of the VelBEE platform admin, used by VelBEE staff to manage companies, plans, billing, website and support. Sample data only.">
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body class="proto">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9-9l9 9l-2 0M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13h3l3 3h4l3-3h3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 3v9h9"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-6-6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.7 2.9-1.7 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.6c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.5 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.3-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.5-1.8-3 0-3.4a1.7 1.7 0 0 0 1-2.6c-.9-1.6.9-3.3 2.4-2.4c1 .6 2.3.1 2.6-1.1M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12v.01M12 12v.01M19 12v.01"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 4h16v2.2a2 2 0 0 1-.6 1.4L15 12v7l-6 2v-8.5L4.5 7.6A2 2 0 0 1 4 6.3z"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 9l4-4l4 4M7 5v14M21 15l-4 4l-4-4M17 19V5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5M12 4v12"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5M12 4v12"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3L18 10a3 3 0 0 0-6-6l-6.5 6.5a4.5 4.5 0 0 0 9 9L21 13"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10 14L21 3M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0M21 12c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0M17.7 16.7L13.4 21a2 2 0 0 1-2.8 0l-4.3-4.3a8 8 0 1 1 11.4 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 7v5l3 3"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.8L5.8 21l1.2-6.9l-5-4.9l6.9-1L12 2l3.1 6.2l6.9 1l-5 4.9l1.2 6.9z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M7.5 7.5v.01M3 6v5.2a2 2 0 0 0 .6 1.4l8.3 8.3a2 2 0 0 0 2.8 0l5.6-5.6a2 2 0 0 0 0-2.8L12 4.2A2 2 0 0 0 10.6 3.6H6a3 3 0 0 0-3 2.4"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3v7h6l-8 11v-7H5z"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 16v.01M10.4 3.6L2.3 17.1A1.9 1.9 0 0 0 3.9 20h16.2a1.9 1.9 0 0 0 1.6-2.9L13.6 3.6a1.9 1.9 0 0 0-3.2 0"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 9h.01M11 12h1v4h1"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 20l1.3-3.9a8 7.5 0 1 1 3.4 2.9z"/></symbol><symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M17 7L7 17M8 7h9v9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.7A2.7 2.7 0 0 1 9.7 7h8.6A2.7 2.7 0 0 1 21 9.7v8.6a2.7 2.7 0 0 1-2.7 2.7H9.7A2.7 2.7 0 0 1 7 18.3zM4 16a2 2 0 0 1-1-1.7V5a2 2 0 0 1 2-2h9.3A2 2 0 0 1 16 4"/></symbol><symbol id="i-rupee" viewBox="0 0 24 24"><path d="M18 5H7h3a4 4 0 0 1 0 8H7l6 6M7 9h11"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M12 17v.01M12 13.5a1.5 1.5 0 0 1 1-1.5a2.6 2.6 0 1 0-3-4"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.6 3.4l4 4a2 2 0 0 1 0 2.9l-2.3 2.3a2 2 0 0 1-2.9 0l-.3-.3l-6.6 6.6a2 2 0 0 1-1.2.6H4.5A1.5 1.5 0 0 1 3 18v-2.7a2 2 0 0 1 .6-1.3l6.7-6.7l-.3-.3a2 2 0 0 1 0-2.9l2.3-2.3a2 2 0 0 1 2.9 0M15 9h.01"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0M16.5 7.5v.01"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z"/></symbol><symbol id="i-google" viewBox="0 0 24 24"><path d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392A5.5 5.5 0 1 0 17.125 14H13v-3z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></symbol><symbol id="i-sms" viewBox="0 0 24 24"><path d="M8 9h8M8 13h6M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></symbol><symbol id="i-walk" viewBox="0 0 24 24"><path d="M12 4a1 1 0 1 0 2 0a1 1 0 0 0-2 0M7 21l3-4M16 21l-2-4l-3-3l1-6M6 12l2-3l4-1l3 3l3 1"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v.01M3 13a20 20 0 0 0 18 0"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M7 12l5 5L22 7M2 12l5 5m5-5l5-5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10a7 7 0 0 0 14 0M8 21h8M12 17v4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0M8 11V7a4 4 0 1 1 8 0v4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21A12 12 0 0 1 3.5 6A12 12 0 0 0 12 3"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M15 8h.01M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 16l5-5c.9-.9 2.1-.9 3 0l5 5M14 14l1-1c.9-.9 2.1-.9 3 0l3 3"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2M9 12h12l-3-3M18 15l3-3"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2M9 17v-5M12 17v-1M15 17v-3"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 13h6M9 17h6"/></symbol></svg>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- public and buyer pages: drawn by public.js -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- g-console: the organisation owner console. console.js draws each page. -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- g-admin: the VelBEE platform admin console. admin.js draws each page. -->
+<section class="view" id="v-adm-signin" aria-label="Platform admin, signin" hidden></section>
+<section class="view" id="v-adm-forgot" aria-label="Platform admin, forgot password" hidden></section>
+<section class="view" id="v-adm-reset" aria-label="Platform admin, new password" hidden></section>
+<section class="view" id="v-adm-account" aria-label="Platform admin, my account" hidden></section>
+<section class="view" id="v-adm-overview" aria-label="Platform admin, overview" hidden></section>
+<section class="view" id="v-adm-tenants" aria-label="Platform admin, tenants" hidden></section>
+<section class="view" id="v-adm-tenant" aria-label="Platform admin, tenant" hidden></section>
+<section class="view" id="v-adm-usage" aria-label="Platform admin, usage" hidden></section>
+<section class="view" id="v-adm-users" aria-label="Platform admin, users" hidden></section>
+<section class="view" id="v-adm-support" aria-label="Platform admin, support" hidden></section>
+<section class="view" id="v-adm-viewas" aria-label="Platform admin, viewas" hidden></section>
+<section class="view" id="v-adm-health" aria-label="Platform admin, health" hidden></section>
+<section class="view" id="v-adm-requests" aria-label="Platform admin, requests" hidden></section>
+<section class="view" id="v-adm-approvals" aria-label="Platform admin, approvals" hidden></section>
+<section class="view" id="v-adm-queues" aria-label="Platform admin, queues" hidden></section>
+<section class="view" id="v-adm-plans" aria-label="Platform admin, plans" hidden></section>
+<section class="view" id="v-adm-plan" aria-label="Platform admin, plan" hidden></section>
+<section class="view" id="v-adm-modules" aria-label="Platform admin, modules" hidden></section>
+<section class="view" id="v-adm-billing" aria-label="Platform admin, billing" hidden></section>
+<section class="view" id="v-adm-tax" aria-label="Platform admin, tax" hidden></section>
+<section class="view" id="v-adm-reports" aria-label="Platform admin, reports" hidden></section>
+<section class="view" id="v-adm-website" aria-label="Platform admin, website" hidden></section>
+<section class="view" id="v-adm-page" aria-label="Platform admin, page" hidden></section>
+<section class="view" id="v-adm-media" aria-label="Platform admin, media" hidden></section>
+<section class="view" id="v-adm-shared" aria-label="Platform admin, shared" hidden></section>
+<section class="view" id="v-adm-legal" aria-label="Platform admin, legal" hidden></section>
+<section class="view" id="v-adm-sales" aria-label="Platform admin, sales" hidden></section>
+<section class="view" id="v-adm-saleslead" aria-label="Platform admin, saleslead" hidden></section>
+<section class="view" id="v-adm-demos" aria-label="Platform admin, demos" hidden></section>
+<section class="view" id="v-adm-announce" aria-label="Platform admin, announce" hidden></section>
+<section class="view" id="v-adm-email" aria-label="Platform admin, email" hidden></section>
+<section class="view" id="v-adm-push" aria-label="Platform admin, push" hidden></section>
+<section class="view" id="v-adm-brand" aria-label="Platform admin, brand" hidden></section>
+<section class="view" id="v-adm-settings" aria-label="Platform admin, settings" hidden></section>
+<section class="view" id="v-adm-security" aria-label="Platform admin, security" hidden></section>
+<section class="view" id="v-adm-ops" aria-label="Platform admin, ops" hidden></section>
+<section class="view" id="v-adm-incidents" aria-label="Platform admin, incidents" hidden></section>
+<section class="view" id="v-adm-backups" aria-label="Platform admin, backups" hidden></section>
+<section class="view" id="v-adm-control" aria-label="Platform admin, control" hidden></section>
+<section class="view" id="v-adm-staff" aria-label="Platform admin, staff" hidden></section>
+<section class="view" id="v-adm-audit" aria-label="Platform admin, audit" hidden></section>
+
+
+<div class="app" id="shell">
+  <nav class="rail rail--side" aria-label="Main menu"><div class="rail-top"><a class="rail-brand" href="#dashboard" aria-label="VelBEE, go to the dashboard"><img class="brand-mark" src="logo/velbee-mark-on-dark.svg" alt=""><img class="rail-text brand-full" src="logo/velbee-logo-on-dark.svg" alt=""></a><button type="button" class="rail-toggle" id="rail-toggle" aria-expanded="true" aria-label="Close the menu"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button></div><a class="rail-ws" href="#workspaces" data-tip="Sunrise Developers"><span class="avatar">SD</span><span class="rail-text"><b>Sunrise Developers</b><span>Builder workspace</span></span></a><a href="#dashboard" aria-current="page" data-tip="Dashboard"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-home"/></svg><span class="rail-text">Dashboard</span></a><span class="rail-grp"><span class="rail-text">Sell</span></span><a href="#leads" data-tip="Leads"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-users"/></svg><span class="rail-text">Leads</span></a><a href="#pipeline" data-tip="Pipeline"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-chart"/></svg><span class="rail-text">Pipeline</span></a><a href="#visits" data-tip="Site visits"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span class="rail-text">Site visits</span></a><span class="rail-grp"><span class="rail-text">Talk</span></span><a href="#inbox" data-tip="Inbox"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-inbox"/></svg><span class="rail-text">Inbox</span><span class="count count--lime">12</span></a><a href="#calls" data-tip="Calls"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-phone"/></svg><span class="rail-text">Calls</span></a><span class="rail-grp"><span class="rail-text">Stock</span></span><a href="#inventory" data-tip="Inventory"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-building"/></svg><span class="rail-text">Inventory</span></a><a href="#partners" data-tip="Partners"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="rail-text">Partners</span></a><span class="rail-grp"><span class="rail-text">Grow</span></span><a href="#automations" data-tip="Automation"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-bolt"/></svg><span class="rail-text">Automation</span></a><a href="#reports" data-tip="Reports"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-report"/></svg><span class="rail-text">Reports</span></a><div class="end"><a href="#more" data-tip="All areas"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-grid"/></svg><span class="rail-text">All areas</span></a><a href="#help" data-tip="Help"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-help"/></svg><span class="rail-text">Help</span></a><a href="#setup" data-tip="Settings"><svg class="ico ico--lg" aria-hidden="true"><use href="#i-settings"/></svg><span class="rail-text">Settings</span></a><a class="rail-me" href="#profile" data-tip="Ravi Kumar"><span class="avatar avatar--lime">RK</span><span class="rail-text"><b>Ravi Kumar</b><span>Workspace admin</span></span></a></div></nav>
+  <div class="app-main">
+    <div class="shellbar">
+      <a class="shellbar-mark" href="#dashboard" aria-label="VelBEE, go to the dashboard"><img class="brand-mark" src="logo/velbee-mark-colour.svg" alt=""></a>
+      <button type="button" class="shellbar-search" data-open="a-dlg-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Search leads, units and people</span><kbd>Ctrl K</kbd></button>
+      <div class="end">
+        <select class="select vb-rolepick" id="vb-role" aria-label="Prototype: view the workspace as"><option value="admin">View as: Workspace admin</option><option value="leader">View as: Team leader</option><option value="agent">View as: Agent</option></select>
+        <button type="button" class="btn" data-open="dlg-lead"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>New lead</span></button>
+        <a class="icon-btn" href="#notifications" aria-label="Notifications, 3 unread"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="count count--lime" id="bell-count">3</span></a>
+      </div>
+    </div>
+    <div class="callbar" id="callbar" hidden><div class="person"><span class="avatar avatar--lime">PS</span><div><b>Priya Sharma</b><span>Mobile, via VelBEE</span></div></div><time id="call-time">00:00</time><div class="end"><button type="button" class="icon-btn" aria-label="Mute" data-say="Muted."><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" class="icon-btn" aria-label="Add a note" data-open="dlg-note"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button><button type="button" class="icon-btn hang" id="call-end" aria-label="End call"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></button></div></div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- ============ HOME AREA ============ -->
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- ============ LEADS AREA ============ -->
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- ============ DIALOGS ============ -->
+    <dialog class="modal" id="a-dlg-export" aria-labelledby="a-dx-h">
+      <form action="#" data-done="Export started. The file will be ready in a minute.">
+        <div class="modal-head"><h2 id="a-dx-h">Export leads</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="modal-body">
+          <p class="muted">412 leads match your filters. Choose what goes in the file.</p>
+          <div class="field"><span class="label">Columns</span>
+            <div class="grid-2">
+              <label class="check"><input type="checkbox" name="a-dx-c1" checked>Buyer name</label>
+              <label class="check"><input type="checkbox" name="a-dx-c2" checked>Phone</label>
+              <label class="check"><input type="checkbox" name="a-dx-c3" checked>Email</label>
+              <label class="check"><input type="checkbox" name="a-dx-c4" checked>Stage</label>
+              <label class="check"><input type="checkbox" name="a-dx-c5" checked>Project</label>
+              <label class="check"><input type="checkbox" name="a-dx-c6" checked>Source</label>
+              <label class="check"><input type="checkbox" name="a-dx-c7">Budget</label>
+              <label class="check"><input type="checkbox" name="a-dx-c8">Owner</label>
+              <label class="check"><input type="checkbox" name="a-dx-c9">Last contact</label>
+              <label class="check"><input type="checkbox" name="a-dx-c10">Notes</label>
+            </div>
+          </div>
+          <div class="field"><span class="label">File type</span>
+            <div class="row row--lg"><label class="check"><input type="radio" name="a-dx-fmt" checked>CSV</label><label class="check"><input type="radio" name="a-dx-fmt">Excel</label></div>
+          </div>
+          <p class="note">Exports are written to the audit log with your name and the time.</p>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Export</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="a-dlg-delete" aria-labelledby="a-dd-h">
+      <form action="#" id="del-form">
+        <div class="modal-head"><h2 id="a-dd-h">Delete this lead?</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="modal-body">
+          <p id="del-what">This lead and its history will be removed for everyone on your team.</p>
+          <p class="muted">You can bring the lead back from the recycle bin for 30 days. After that it is gone for good.</p>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn" data-close>Keep lead</button><button type="submit" class="btn btn--danger-fill"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Delete lead</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="a-dlg-search" aria-label="Quick search">
+      <div class="palette" role="group" aria-label="Quick search">
+        <div class="input-wrap"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="a-qs-q" name="a-qs-q" aria-label="Search by name, phone or company" placeholder="Search name, phone or company" autocomplete="off"><kbd>Esc</kbd></div>
+        <div class="menu crm-results" id="qs-results" aria-live="polite"></div>
+      </div>
+    </dialog>
+
+    <!-- ================= PART B: pipeline, site visits, inventory ================= -->
+    <!-- The bodies of these screens are drawn by estate.js from sample data. -->
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- dialogs, part B -->
+    <dialog class="modal" id="b-dlg-task" aria-labelledby="b-dlg-task-h">
+      <form action="#" novalidate><div class="modal-head"><h2 id="b-dlg-task-h">Add task</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="modal-body"><div class="form-grid"><div class="field wide"><label for="b-tk-what">What needs doing</label><input class="input" id="b-tk-what" name="what" autocomplete="off" placeholder="For example, call about the loan papers"><span class="help help--error" id="b-tk-err"></span></div><div class="field"><label for="b-tk-lead">Lead</label><select class="select" id="b-tk-lead" name="lead"><option>No lead</option><option>Priya Sharma</option><option>Arjun Reddy</option><option>Meera Rao</option><option>Rahul Verma</option><option>Neha Kapoor</option><option>Amit Mehta</option><option>Sana Joshi</option><option>Suresh K.</option><option>Kiran Tiwari</option></select></div><div class="field"><label for="b-tk-owner">Owner</label><select class="select" id="b-tk-owner" name="owner"><option>Ravi Kumar</option><option>Sneha N.</option><option>Sanjay Rao</option><option>Priya M.</option></select><span class="help">Only active members can be picked.</span></div><div class="field"><label for="b-tk-day" id="b-tk-day-l">Due day</label><div class="dd dd--date" data-month="2026-12"><button type="button" class="dd-btn" id="b-tk-day" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="b-tk-day-l b-tk-day-v"><span id="b-tk-day-v">Mon, 14 Dec</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button><div class="dd-pop" role="dialog" aria-label="Choose a date" hidden><div class="cal-head"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div><div class="cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><button type="button" class="out">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button><button type="button">13</button><button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button">18</button><button type="button">19</button><button type="button">20</button><button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button><button type="button">27</button><button type="button">28</button><button type="button">29</button><button type="button">30</button><button type="button">31</button></div></div></div></div><div class="field"><label for="b-tk-time">Time</label><select class="select" id="b-tk-time" name="time"><option>10:00 am</option><option>11:00 am</option><option>12:00 pm</option><option>2:00 pm</option><option>4:00 pm</option><option>5:00 pm</option><option>6:00 pm</option></select></div></div><label class="check"><input type="checkbox" name="remind" checked>Remind me 15 minutes before</label></div>
+        <div class="modal-foot"><button type="button" class="btn btn--danger" data-del hidden>Delete task</button><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary" data-ok>Add task</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="b-dlg-resched" aria-labelledby="b-dlg-resched-h">
+      <form action="#" novalidate><div class="modal-head"><h2 id="b-dlg-resched-h">Reschedule visit</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="modal-body"><div class="person" data-who></div><div class="form-grid"><div class="field"><label for="b-rs-day" id="b-rs-day-l">New day</label><div class="dd dd--date" data-month="2026-12"><button type="button" class="dd-btn" id="b-rs-day" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="b-rs-day-l b-rs-day-v"><span id="b-rs-day-v">Sun, 20 Dec</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button><div class="dd-pop" role="dialog" aria-label="Choose a date" hidden><div class="cal-head"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div><div class="cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><button type="button" class="out">30</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button><button type="button">11</button><button type="button">12</button><button type="button">13</button><button type="button">14</button><button type="button">15</button><button type="button">16</button><button type="button">17</button><button type="button">18</button><button type="button">19</button><button type="button">20</button><button type="button">21</button><button type="button">22</button><button type="button">23</button><button type="button">24</button><button type="button">25</button><button type="button">26</button><button type="button">27</button><button type="button">28</button><button type="button">29</button><button type="button">30</button><button type="button">31</button></div></div></div></div><div class="field"><label for="b-rs-who">Who will take the visit</label><select class="select" id="b-rs-who" name="owner"><option>Ravi Kumar</option><option>Sneha N.</option><option>Sanjay Rao</option><option>Priya M.</option></select></div></div><div class="field"><span class="label">Time</span><div class="slots" data-slots></div><span class="help" data-slothelp></span></div><div data-clash></div><div class="field"><label for="b-rs-why">Reason for the change</label><input class="input" id="b-rs-why" name="why" autocomplete="off" placeholder="For example, buyer is travelling that day"><span class="help help--error" id="b-rs-err"></span></div><label class="check"><input type="checkbox" name="wa" checked>Tell the buyer on WhatsApp</label></div>
+        <div class="modal-foot"><button type="button" class="btn" data-close>Keep the old time</button><button type="submit" class="btn btn--primary">Move visit</button></div>
+      </form>
+    </dialog>
+
+    <!-- ===== Writer C: inbox extras and calls ===== -->
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+
+    
+
+
+
+    
+
+
+    <!-- ================= PARTNERS ================= -->
+    
+
+    
+
+    
+
+    
+
+    <!-- ================= AUTOMATION ================= -->
+    
+
+    
+
+    
+
+    
+
+    
+
+    <!-- ================= REPORTS ================= -->
+    
+
+    
+
+    
+
+    
+
+    <!-- ================= MORE: TEAM ================= -->
+    
+
+    
+
+    
+
+    
+
+    <!-- ================= DIALOGS ================= -->
+    <dialog class="modal" id="d-dlg-leave" aria-labelledby="d-lv-h">
+      <form action="#" data-done="Leave request sent to your manager.">
+        <div class="modal-head"><h2 id="d-lv-h">Request leave</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="modal-body"><div class="form-grid">
+          <div class="field"><label for="d-lv-type">Type</label><select class="select" id="d-lv-type" name="d-lv-type"><option>Casual, 6 days left</option><option>Sick, 5 days left</option><option>Earned, 9 days left</option></select></div>
+          <div class="field"><label for="d-lv-half">Length</label><select class="select" id="d-lv-half" name="d-lv-half"><option>Full days</option><option>First half</option><option>Second half</option></select></div>
+          <div class="field"><label for="d-lv-from">From</label><input class="input" id="d-lv-from" name="d-lv-from" placeholder="24 Dec" autocomplete="off"></div>
+          <div class="field"><label for="d-lv-to">To</label><input class="input" id="d-lv-to" name="d-lv-to" placeholder="26 Dec" autocomplete="off"></div>
+          <div class="field wide"><label for="d-lv-why">Reason</label><textarea class="textarea" id="d-lv-why" name="d-lv-why" placeholder="Your manager sees this"></textarea></div>
+        </div></div>
+        <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary">Send request</button></div>
+      </form>
+    </dialog>
+
+    <!-- ============ Writer E: settings and help ============ -->
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+<!-- g-work: partner claims and settings, network, reports, chat settings, HR, tickets, store -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+  </div>
+</div>
+
+<nav class="proto-bar tabbar" aria-label="Main areas">
+  <a href="#dashboard"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a><a href="#inbox"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox</a><a href="#leads"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Leads</a><a href="#inventory"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg>Units</a><a href="#more"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>More</a>
+</nav>
+
+<dialog class="modal modal--wide" id="dlg-lead" aria-labelledby="dl-h">
+  <form id="lead-form" action="#" novalidate>
+    <div class="modal-head"><h2 id="dl-h">New lead</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <div class="card well stack" id="nl-ai" data-ai="fields">
+        <b>Fill it faster with AI</b>
+        <p class="note" id="nl-ai-note">AI fills the form. You check it and press the button. Nothing is saved on its own.</p>
+        <div class="input-group"><input class="input" id="nl-say" name="say" autocomplete="off" aria-label="Type or speak one sentence about the buyer" placeholder="Anil 98765 43210 wants 3 BHK in Kondapur under 1 crore"><button type="button" class="btn" id="nl-mic" aria-label="Speak the sentence"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button><button type="button" class="btn" id="nl-fill">Fill form</button></div>
+        <div class="row"><button type="button" class="btn" id="nl-card"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>Read a business card or screenshot</button><button type="button" class="btn btn--ghost" id="nl-card-sample">Use a sample card</button><input type="file" id="nl-card-file" accept="image/*" hidden></div>
+      </div>
+      <div id="nl-dup"></div>
+      <div class="form-grid">
+        <div class="field"><label for="nl-name">Buyer name</label><input class="input" id="nl-name" name="name" type="text" autocomplete="off"><span class="help" id="nl-name-e"></span></div><div class="field"><label for="nl-phone">Phone</label><div class="input-group"><span class="addon">+91</span><input class="input" id="nl-phone" name="phone" type="tel" autocomplete="off"></div><span class="help" id="nl-phone-e"></span></div><div class="field"><label for="nl-email">Email</label><input class="input" id="nl-email" name="email" type="email" autocomplete="off"><span class="help" id="nl-email-e"></span></div><div class="field"><label for="nl-proj">Project</label><select class="select" id="nl-proj" name="project"><option>Skyline Towers</option><option>Green Meadows</option><option>Lake Vista</option></select></div><div class="field"><label for="nl-src">Source</label><select class="select" id="nl-src" name="source"><option>Walk-in</option><option>Call</option><option>WhatsApp</option><option>99acres</option><option>MagicBricks</option><option>Broker</option><option>Meta ads</option><option>Website</option></select></div><div class="field"><label for="nl-camp">Campaign</label><select class="select" id="nl-camp" name="campaign"><option>None</option><option>December launch</option><option>Year-end offer</option><option>Weekend open house</option></select></div><div class="field"><label for="nl-bmin">Budget from, in ₹ lakh</label><input class="input" id="nl-bmin" name="bmin" type="number" autocomplete="off" placeholder="95"></div><div class="field"><label for="nl-bmax">Budget up to, in ₹ lakh</label><input class="input" id="nl-bmax" name="bmax" type="number" autocomplete="off" placeholder="110"><span class="help" id="nl-b-e"></span></div><div class="field"><label for="nl-bhk">Bedrooms wanted</label><select class="select" id="nl-bhk" name="bhk"><option>Not sure</option><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK or villa</option></select></div><div class="field"><label for="nl-owner">Owner</label><select class="select" id="nl-owner" name="owner"><option>Follow lead rules</option><option>Ravi Kumar</option><option>Sneha N.</option><option>Sanjay Rao</option><option>Priya M.</option></select></div><div class="field"><label for="nl-stage">Stage</label><select class="select" id="nl-stage" name="stage"><option>New</option><option>Contacted</option><option>Visit booked</option><option>Visit done</option><option>Negotiation</option><option>Booked</option></select></div><div class="field"><label for="nl-tags">Tags, separated by commas</label><input class="input" id="nl-tags" name="tags" type="text" autocomplete="off" placeholder="NRI, Loan needed"></div><div class="field wide"><span class="label">Preferred localities</span><div class="row row--lg"><label class="check"><input type="checkbox" name="loc" value="Gachibowli">Gachibowli</label><label class="check"><input type="checkbox" name="loc" value="Kondapur">Kondapur</label><label class="check"><input type="checkbox" name="loc" value="Narsingi">Narsingi</label><label class="check"><input type="checkbox" name="loc" value="Tellapur">Tellapur</label><label class="check"><input type="checkbox" name="loc" value="Miyapur">Miyapur</label></div></div><div class="field"><label for="nl-facing">Facing</label><select class="select" id="nl-facing" name="facing"><option>Not set</option><option>East</option><option>West</option><option>North</option><option>South</option></select><span class="help">Which way the home should face.</span></div><div class="field"><label for="nl-loan">Loan needed (required)</label><select class="select" id="nl-loan" name="loan"><option>Not sure</option><option>Yes</option><option>No</option></select><span class="help">New leads start as Not sure.</span></div><div class="field"><label for="nl-move">Move in by</label><input class="input" id="nl-move" name="movein" type="text" autocomplete="off" placeholder="For example: mid 2028"><span class="help">Leave empty if not said.</span></div><div class="field wide"><label for="nl-note">Note</label><textarea class="textarea" id="nl-note" name="note" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary" id="nl-submit">Add lead</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-visit" aria-labelledby="dv-h">
+  <form id="visit-form" action="#">
+    <div class="modal-head"><h2 id="dv-h">Book a site visit</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <div class="person"><span class="avatar">PS</span><div><b data-lead-name>Priya Sharma</b><span>3 BHK, Skyline Towers</span></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="bv-date" id="bv-date-l">Date</label><div class="dd dd--date" data-month="2026-12"><button type="button" class="dd-btn" id="bv-date" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bv-date-l bv-date-v"><span id="bv-date-v">Sat, 19 Dec</span><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></button><div class="dd-pop" role="dialog" aria-label="Choose a date" hidden><div class="cal-head"><button type="button" class="icon-btn icon-btn--plain" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="label">December 2026</span><button type="button" class="icon-btn icon-btn--plain" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div><div class="cal" id="bv-cal"></div></div></div></div>
+        <div class="field"><label for="bv-who">Who will take the visit</label><select class="select" id="bv-who" name="who"><option>Ravi Kumar</option><option>Sneha N.</option></select></div>
+      </div>
+      <div class="field"><span class="label">Time</span><div class="slots" id="bv-slots"><button type="button" class="chip" aria-pressed="false">10:00 am</button><button type="button" class="chip" disabled>11:30 am</button><button type="button" class="chip" aria-pressed="true">3:30 pm</button><button type="button" class="chip" aria-pressed="false">4:30 pm</button><button type="button" class="chip" aria-pressed="false">5:30 pm</button></div></div>
+      <label class="check"><input type="checkbox" name="wa" checked>Send a WhatsApp confirmation</label>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary btn--lg">Book visit</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-msg" aria-labelledby="dm-h">
+  <form id="msg-form" action="#">
+    <div class="modal-head"><h2 id="dm-h">New message</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label for="dm-to">To</label><select class="select" id="dm-to" name="to"><option>Priya Sharma</option><option>Neha Kapoor</option><option>Rahul Verma</option><option>Amit Mehta</option><option>Sana Joshi</option></select></div>
+        <div class="field"><label for="dm-via">Send by</label><select class="select" id="dm-via" name="via"><option>WhatsApp</option><option>SMS</option></select></div>
+      </div>
+      <div class="field"><label for="dm-text">Message</label><textarea class="textarea" id="dm-text" name="text" rows="4" required></textarea></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary btn--lg">Send message</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlg-note" aria-labelledby="dn-h">
+  <form id="note-form" action="#">
+    <div class="modal-head"><h2 id="dn-h">Add a note</h2><button type="button" class="icon-btn icon-btn--plain" aria-label="Close" data-close><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body"><div class="field"><label for="dn-note">Note for the team</label><textarea class="textarea" id="dn-note" name="note" placeholder="Only your team can see notes"></textarea></div></div>
+    <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn btn--primary">Save note</button></div>
+  </form>
+</dialog>
+
+<div class="toast-live" aria-live="polite"></div>
+<script>window.vbSplit = {"part": "admin", "home": "adm-overview", "links": {"workspace": "https://claude.ai/artifact/MqK8KREofmsFsuqwfLuRbG", "console": "https://claude.ai/artifact/CEfYkENmvMtTAurDiiAksN"}};</script>
+<script>if (!document.getElementById('v-' + location.hash.slice(1))) location.hash = window.vbSplit.home;</script>
+<script src="./kit.js"></script>
+<script src="./core.js"></script>
+<script src="./proto.js"></script>
+<script src="./editors.js"></script>
+<script src="./console.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
