@@ -1,6 +1,6 @@
 # My skills
 
-Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (74 skills).
+Claude Code skills by **kosurinagatarun**, one folder per skill under `skills/` (77 skills).
 
 ## Install
 
@@ -20,6 +20,9 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 
 | Skill | What it does |
 |---|---|
+| [askvi-video](skills/askvi-video/SKILL.md) | AskVi video style v1: bright, type-led motion graphics with real app screens, sound and music, no person on screen. |
+| [askvi-video-v2](skills/askvi-video-v2/SKILL.md) | AskVi video style v2: voice-led explainer with big two-tier captions, floating app screens, royal navy to white. |
+| [askvi-video-v3](skills/askvi-video-v3/SKILL.md) | AskVi video style v3: the owner as presenter. Plan, free cartoon demo, then the real presenter on Higgsfield and a full edit (real app in a 3D iPhone, captions, effects, music). |
 | [banana](skills/banana/SKILL.md) | Plan, generate, edit, compare, and review images with Google Gemini (Nano Banana) image models, with an exact plan and explicit approval before every paid call. |
 | [blog](skills/blog/SKILL.md) | Full-lifecycle blog engine with 31 sub-skills, 12 templates, 100-point scoring, and 5 agents. |
 | [blog-analyze](skills/blog-analyze/SKILL.md) | Score one blog post (or a folder of posts) on a 5-category 100-point scale covering content quality, SEO, E-E-A-T, technical elements, and AI citation readiness |
@@ -94,6 +97,31 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 | [seo-technical](skills/seo-technical/SKILL.md) | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. |
 | [seo-unlighthouse](skills/seo-unlighthouse/SKILL.md) | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. |
 | [showcase-web-design](skills/showcase-web-design/SKILL.md) | Design and build websites, landing pages and single sections at showcase quality, mobile first, in any industry: 11 art directions, 40 palettes, section recipes, pop-up forms, Tabler icons. |
+
+## Video skills
+
+Three AskVi video styles, one skill each. Say **v1**, **v2** or **v3** with the content of the reel.
+
+| Skill | Look | Person on screen | Higgsfield credits |
+|---|---|---|---|
+| `askvi-video` | Bright, big bold words, real app screens | None | 0 |
+| `askvi-video-v2` | Dark royal blue, two-tier captions, voiceover | None (voice only) | about 1-2 for the voice |
+| `askvi-video-v3` | The owner as presenter, real app in a 3D iPhone | Yes | about 55 for 30 s, 100-115 for 1 minute, quoted and approved first |
+
+What they need:
+
+- [HyperFrames](https://www.npmjs.com/package/hyperframes) (`npx hyperframes`) renders the films.
+- `skills/askvi-video/scripts/setup.sh` installs ffmpeg and the Python tools once into
+  `/root/.cache/askvi-video-tools` (or the folder in `ASKVI_VIDEO_TOOLS`).
+- v2 voices, v3 presenter, voice and music use the Higgsfield connector.
+- The skills were built on the AskVi server: paths such as `/root/askvi-private/...` and
+  `/home/askvi/app/src` (the live app, the source of every screen and claim) point there.
+  On another computer, change them to where the app and the marketing folder live.
+
+Rules every reel keeps: real app screens only (never mock-ups), every claim checked against the
+app, no Higgsfield credits spent without the owner's yes to a quoted figure, nothing posted or
+scheduled by Claude, AI-content labels left on. The starter sounds and music are stand-ins:
+download or generate fresh ones for each real video (Epidemic Sound licences are per video).
 
 ## Templates
 

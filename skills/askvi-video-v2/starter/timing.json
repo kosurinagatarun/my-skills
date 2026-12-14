@@ -1,0 +1,22 @@
+{
+  "duration": 26.0,
+  "voice": [
+    {"file": "assets/audio/vo1.mp3", "at": 0.1,  "chunks": [["1a", "When does your trade licence expire?"]]},
+    {"file": "assets/audio/vo2.mp3", "at": 2.55, "chunks": [["2a", "An email?"], ["2b", "A folder?"], ["2c", "A drawer?"]]},
+    {"file": "assets/audio/vo3.mp3", "at": 5.6,  "chunks": [["3a", "Stop looking."], ["3b", "Just ask Vee."]]},
+    {"file": "assets/audio/vo4.mp3", "at": 8.2,  "chunks": [["4a", "Vee answers from your"], ["4b", "saved records."]]},
+    {"file": "assets/audio/vo5.mp3", "at": 11.0, "chunks": [["5a", "Switch on reminders,"], ["5b", "and get an email"], ["5c", "before the date."]]},
+    {"file": "assets/audio/vo6.mp3", "at": 14.7, "chunks": [["6a", "For visas,"], ["6b", "Emirates ID,"], ["6c", "and Corporate Tax too."]]},
+    {"file": "assets/audio/vo7.mp3", "at": 19.6, "chunks": [["7a", "Ask Vee."], ["7b", "It's free,"], ["7c", "at ask vee dot A E."]]}
+  ],
+  "music": {"file": "assets/audio/src/music.mp3", "plan": [[9.25, 16.0, 1.5], [16.0, 24.192, 0.32], [16.0, 27.1, 0.32]], "duck": 0.55},
+  "sfx_dir": "assets/audio/src",
+  "cues": [
+    ["tick", 0.15, 0.7], ["whoosh", 2.4, 0.6], ["pop", 2.6, 0.8], ["whoosh", 3.45, 0.45], ["pop", 3.62, 0.8], ["whoosh", 4.55, 0.45], ["pop", 4.72, 0.8],
+    ["whoosh", 5.4, 0.7], ["tick", 6.05, 1.0], ["whoosh", 6.5, 0.9], ["boom", 6.76, 0.8], ["chime", 6.86, 0.7],
+    ["whoosh", 8.05, 0.5], ["typing", 8.35, 0.8], ["tap", 9.25, 0.8], ["chime", 9.55, 0.6], ["tick", 10.2, 0.8],
+    ["whoosh", 10.8, 0.6], ["tap", 11.55, 1.0], ["chime", 11.62, 0.6], ["whoosh", 12.4, 0.6], ["pop", 13.55, 0.8],
+    ["whoosh", 14.45, 0.9], ["tap", 14.95, 0.9], ["tap", 16.05, 0.9], ["tap", 17.6, 0.9], ["pop", 18.5, 0.7],
+    ["whoosh", 19.35, 0.9], ["boom", 19.62, 0.8], ["chime", 20.05, 0.7], ["pop", 20.95, 0.6], ["tap", 23.55, 1.0], ["chime", 23.65, 0.7]
+  ]
+}

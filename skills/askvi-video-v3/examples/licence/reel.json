@@ -1,0 +1,25 @@
+{
+  "title": "Licence expiry date?",
+  "presenter": "woman",
+  "look": "room",
+  "screens": {
+    "vi": {"type": "chat", "title": "Ask Vi", "company": "Nova Labs FZ-LLC", "question": "When does our trade licence expire?",
+           "answer": "Your records show licence number NL-1042 and licence expiry", "big": "12 Mar 2027.",
+           "note": "From your company records · AI-generated, an advisor confirms anything official", "answer_on": "and"},
+    "reminders": {"type": "switch", "title": "Reminder emails",
+           "text": "Email me reminders about expiry and filing dates for companies I own or have been asked to follow.",
+           "button": "Email me reminders", "after": "Stop reminder emails", "tap_on": "email"}
+  },
+  "beats": [
+    {"layout": "full", "captions": ["Quick *question.*"]},
+    {"layout": "close", "captions": ["When does your *trade licence*", "*expire?*"]},
+    {"layout": "full", "captions": ["If you're searching", "your inbox right now,"],
+     "gfx": [{"type": "chips", "items": [["doc", "Re: Re: licence copy"], ["img", "IMG_4471.jpg"], ["doc", "licence_final(2).pdf"]]}]},
+    {"layout": "close", "captions": ["*stop.*"], "vfx": ["shake"]},
+    {"layout": "panel", "screen": "vi", "captions": ["Keep your records in *Ask Vi,*", "just *ask Vi,*", "and the date *comes up.*"]},
+    {"layout": "panel", "screen": "reminders", "captions": ["Switch on email *reminders too.*"]},
+    {"layout": "stage", "captions": ["It's *free.*"], "vfx": ["flash"],
+     "gfx": [{"type": "fx", "name": "confetti", "opts": {"word": ""}}]}
+  ],
+  "end": {"line": "Ask Vi.", "hero": "It's free.", "button": "Ask Vi now", "url": "askvi.ae"}
+}

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/motion.js"></script>
+<style>
+  @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-400.ttf"); font-weight: 400; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-500.ttf"); font-weight: 500; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-700.ttf"); font-weight: 700; }
+  :root {
+    --blue: #2563EB; --blue-2: #1D4ED8; --blue-3: #1E3A8A; --tint: #EFF4FF; --tint-2: #DBE6FE; --tint-line: #BFDBFE;
+    --amber: #F59E0B; --amber-hi: #FCD34D; --amber-soft: #FEF3C7; --amber-ink: #92400E; --on-amber: #1E293B;
+    --ink: #0F172A; --t2: #545772; --t3: #7C7F99; --line: #E5E7EB; --pos: #2D7656;
+    --head: "Sora", sans-serif; --ui: "DM Sans", sans-serif;
+    --shadow: 0 40px 90px -30px rgba(30, 58, 138, .28), 0 8px 24px -12px rgba(15, 23, 42, .14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F8FAFF; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--head); color: var(--ink); }
+  .scene { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .w { display: inline-block; }
+  .blue { color: var(--blue); }
+  .head { font-weight: 700; letter-spacing: -0.045em; line-height: 1.08; }
+  .card { background: #fff; border: 2px solid var(--line); border-radius: 36px; box-shadow: var(--shadow); font-family: var(--ui); }
+  .ico { width: 76px; height: 76px; border-radius: 22px; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ico svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pill { font-weight: 600; font-size: 30px; padding: 12px 24px; border-radius: 99px; background: #F1F5F9; color: var(--t2); white-space: nowrap; }
+  .pill.due { background: var(--amber-soft); color: var(--amber-ink); }
+  .btn { font-family: var(--ui); font-weight: 700; border-radius: 22px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 0 18px 40px -16px rgba(37, 99, 235, .7); }
+  .btn.ghost { background: #fff; color: var(--blue-2); border: 3px solid var(--tint-line); }
+  .btn.amber { background: linear-gradient(180deg, var(--amber-hi), var(--amber)); color: var(--on-amber); box-shadow: 0 22px 46px -18px rgba(245, 158, 11, .75); }
+  .cursor { position: absolute; left: 0; top: 0; width: 88px; height: 88px; z-index: 40; opacity: 0; filter: drop-shadow(0 10px 14px rgba(15, 23, 42, .3)); }
+  .caret { display: inline-block; width: 5px; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: var(--blue); }
+
+  /* background */
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); }
+  #g1 { width: 1100px; height: 1100px; left: -480px; top: -300px; background: #CFE0FF; }
+  #g2 { width: 900px; height: 900px; right: -520px; top: 620px; background: #DCE8FF; }
+  #ribbon { position: absolute; left: 0; bottom: 0; width: 1320px; }
+
+  /* s1 */
+  #s1-num { position: absolute; left: 0; top: 560px; width: 1080px; height: 520px; line-height: 520px; font-size: 520px; font-weight: 700; letter-spacing: -0.07em; text-align: center; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .tile { position: absolute; width: 180px; height: 196px; border-radius: 42px; background: #fff; box-shadow: var(--shadow); overflow: hidden; font-family: var(--ui); text-align: center; }
+  .tile b { display: block; background: var(--blue); color: #fff; font-size: 32px; padding: 12px 0; letter-spacing: .08em; }
+  .tile span { display: block; font-size: 88px; font-weight: 700; line-height: 126px; }
+
+  /* s2 */
+  .doc { position: absolute; width: 660px; padding: 34px 40px; display: flex; gap: 30px; align-items: center; }
+  .doc .ico { width: 100px; height: 100px; border-radius: 28px; }
+  .doc .ico svg { width: 56px; height: 56px; }
+  .doc b { display: block; font-size: 50px; }
+  .doc small { display: block; font-size: 36px; color: var(--t3); margin-top: 4px; }
+  .doc.gap { border: 4px dashed var(--amber); background: #FFFBEB; box-shadow: none; }
+  .doc.gap .ico { background: var(--amber-soft); color: var(--amber-ink); }
+
+  /* star */
+  #star { position: absolute; left: 390px; top: 360px; width: 300px; height: 300px; z-index: 20; }
+
+  /* s4 + s5 */
+  #ask { position: absolute; left: 60px; top: 460px; width: 960px; height: 660px; }
+  #ask-q { position: absolute; left: 56px; top: 190px; width: 840px; font-size: 80px; font-weight: 500; line-height: 1.25; font-family: var(--ui); }
+  #send { position: absolute; right: 44px; bottom: 44px; width: 170px; height: 170px; border-radius: 50%; background: linear-gradient(180deg, var(--amber-hi), var(--amber)); display: flex; align-items: center; justify-content: center; }
+  .chip { position: absolute; font-family: var(--ui); font-size: 44px; font-weight: 500; background: #fff; border: 2px solid var(--tint-line); color: var(--blue-2); padding: 20px 32px; border-radius: 99px; white-space: nowrap; }
+  #bubble { position: absolute; right: 108px; top: 200px; background: var(--blue); color: #fff; font-family: var(--ui); font-size: 46px; font-weight: 500; padding: 30px 40px; border-radius: 40px 40px 10px 40px; white-space: nowrap; }
+  #answer { position: absolute; left: 60px; top: 350px; width: 960px; height: 910px; padding: 56px; }
+  #a-title { font-family: var(--head); font-size: 66px; }
+  .row { display: flex; align-items: center; gap: 28px; }
+  #a-row { margin-top: 48px; padding: 32px 0; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+  #a-row b { font-size: 44px; white-space: nowrap; }
+  #a-row .pill { font-size: 32px; padding: 12px 20px; }
+  #a-miss-label { margin-top: 48px; font-size: 40px; color: var(--t3); font-weight: 600; }
+  #a-miss { position: relative; margin-top: 16px; display: inline-block; font-family: var(--head); font-size: 80px; font-weight: 700; letter-spacing: -0.04em; color: var(--amber-ink); padding: 14px 26px; }
+  #a-miss i { position: absolute; inset: 0; background: var(--amber-soft); border-radius: 22px; z-index: -1; }
+  #a-miss-wrap { position: relative; z-index: 1; }
+  #a-up { position: absolute; left: 56px; bottom: 56px; width: 484px; height: 134px; font-size: 44px; }
+  #a-adv { position: absolute; right: 56px; bottom: 56px; width: 340px; height: 134px; font-size: 40px; }
+
+  /* s6a upload */
+  #file { position: absolute; left: 60px; top: 600px; width: 960px; height: 450px; padding: 56px; }
+  #file .ico { width: 108px; height: 108px; border-radius: 30px; }
+  #file .ico svg { width: 60px; height: 60px; }
+  #file b { font-size: 58px; display: block; }
+  #file small { font-size: 38px; color: var(--t3); }
+  #bar { position: absolute; left: 56px; right: 56px; top: 226px; height: 36px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+  #bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--blue-3), #60A5FA); border-radius: 99px; }
+  #done { position: absolute; left: 56px; top: 306px; display: flex; align-items: center; gap: 20px; font-size: 52px; font-weight: 700; color: var(--pos); }
+  #done svg { width: 70px; height: 70px; fill: none; stroke: var(--pos); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  #adv-big { position: absolute; left: 150px; top: 1130px; width: 780px; height: 170px; font-size: 58px; border-radius: 99px; }
+
+  /* s6b compliance */
+  #stage { position: absolute; inset: 0; perspective: 2200px; }
+  #panel { position: absolute; left: 40px; top: 510px; width: 1000px; height: 820px; padding: 38px; transform-style: preserve-3d; }
+  #panel h3 { font-family: var(--head); font-size: 54px; letter-spacing: -0.03em; }
+  #panel p { font-size: 34px; color: var(--t3); margin: 4px 0 14px; }
+  #panel .ico { width: 84px; height: 84px; }
+  #panel .pill { font-size: 34px; }
+  .line { display: flex; align-items: center; gap: 24px; padding: 26px 22px; border-radius: 26px; border: 2px solid transparent; border-bottom-color: var(--line); background: #fff; }
+  .line b { display: block; font-size: 42px; }
+  .line small { display: block; font-size: 32px; color: var(--t3); margin-top: 4px; }
+  .line .pill { margin-left: auto; }
+
+  /* end */
+  #logo { position: absolute; left: 190px; top: 470px; width: 700px; height: 226px; overflow: visible; }
+  #logo text { font-family: var(--head); font-weight: 600; font-size: 100px; fill: var(--blue); }
+  #cta { position: absolute; left: 130px; top: 940px; width: 820px; height: 164px; font-size: 52px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.5" data-width="1080" data-height="1920">
+
+  <!-- icons -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3 M12 18.5v.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 100 100"><path d="M50 2C54 32 68 46 98 50C68 54 54 68 50 98C46 68 32 54 2 50C32 46 46 32 50 2Z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 9-6.200 1.200L9.5 19z" fill="#0F172A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="abs" style="inset:0">
+    <div class="glow" id="g1"></div><div class="glow" id="g2"></div><img id="ribbon" src="assets/brand/ribbon.png" alt="">
+  </div>
+
+  <!-- 1 · hook (0.0–3.3). Frame 0 already carries the words. -->
+  <div class="clip scene" id="s1" data-start="0" data-duration="3.35" data-track-index="1">
+    <div id="s1-in" class="scene">
+      <div class="center head" id="s1-a" style="top:300px;font-size:124px">Corporate Tax</div>
+      <div class="center head" id="s1-b" style="top:470px;font-size:76px;color:var(--t2)">is due in</div>
+      <div id="s1-num">30</div>
+      <div class="center head" id="s1-d" style="top:1090px;font-size:150px">days.</div>
+      <div class="tile" id="t1" style="left:38px;top:520px" data-layout-ignore><b>DEC</b><span>10</span></div>
+      <div class="tile" id="t2" style="right:38px;top:1000px" data-layout-ignore><b>JAN</b><span>09</span></div>
+      <div class="tile" id="t3" style="left:48px;top:1150px" data-layout-ignore><b>DEC</b><span>24</span></div>
+    </div>
+  </div>
+
+  <!-- 2 · the problem (3.1–5.4) -->
+  <div class="clip scene" id="s2" data-start="3.1" data-duration="2.3" data-track-index="2">
+    <div class="center head" id="s2-a" style="top:600px;font-size:112px">What is still</div>
+    <div class="center head blue" id="s2-b" style="top:745px;font-size:188px"><span class="w">missing?</span></div>
+    <div class="abs" id="s2-u" style="left:150px;top:970px;width:780px;height:20px;border-radius:20px;background:var(--amber)"></div>
+    <div class="card doc" id="d1" style="left:22px;top:200px"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><b>Trade licence</b><small>On file</small></div></div>
+    <div class="card doc" id="d2" style="right:22px;top:390px"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><b>Tax registration</b><small>On file</small></div></div>
+    <div class="card doc" id="d3" style="left:22px;top:1005px"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><b>VAT records</b><small>On file</small></div></div>
+    <div class="card doc gap" id="d4" style="left:210px;top:1180px"><div class="ico"><svg><use href="#i-q"/></svg></div><div><b>One document</b><small>Not uploaded yet</small></div></div>
+  </div>
+
+  <!-- 3 · Vi (5.2–6.9). The star later becomes the send button. -->
+  <div class="clip scene" id="s3" data-start="5.2" data-duration="1.75" data-track-index="3">
+    <div class="center head" id="s3-a" style="top:760px;font-size:188px"><span class="w blue">Vi</span> does.</div>
+  </div>
+  <div class="clip" id="star-clip" data-start="5.2" data-duration="1.85" data-track-index="9" style="position:absolute;inset:0;z-index:20;pointer-events:none">
+    <svg id="star" viewBox="0 0 100 100" fill="#F59E0B"><use href="#i-star"/></svg>
+  </div>
+
+  <!-- 4 · ask (6.6–9.05) -->
+  <div class="clip scene" id="s4" data-start="6.6" data-duration="2.5" data-track-index="4">
+    <div id="s4-cam" class="scene">
+      <div class="center head" id="s4-h" style="top:260px;font-size:112px">Just <span class="blue">ask.</span></div>
+      <div class="card" id="ask">
+        <div class="abs row" style="left:56px;top:48px">
+          <b style="font-size:42px;font-family:var(--head)">Ask Vi</b>
+          <span class="pill" style="background:var(--tint);color:var(--blue-2)">Nova Labs FZ-LLC</span>
+        </div>
+        <div id="ask-q"></div>
+        <div id="send"><svg viewBox="0 0 100 100" width="96" height="96" fill="#1E293B"><use href="#i-star"/></svg></div>
+      </div>
+      <div class="chip" id="c1" style="left:60px;top:1165px">What is due next?</div>
+      <div class="chip" id="c2" style="left:180px;top:1285px">When does the licence expire?</div>
+    </div>
+    <svg class="cursor" id="cur1" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <!-- 5 · the answer (8.8–12.0) -->
+  <div class="clip scene" id="s5" data-start="8.8" data-duration="3.25" data-track-index="5">
+    <div id="s5-cam" class="scene">
+      <div id="bubble">What do I need to do this month?</div>
+      <div class="card" id="answer">
+        <div id="a-title" class="head">One thing this month.</div>
+        <div id="a-row" class="row">
+          <div class="ico"><svg><use href="#i-cal"/></svg></div>
+          <b>Corporate Tax return</b>
+          <span class="pill due" style="margin-left:auto">In 30 days</span>
+        </div>
+        <div id="a-miss-label">Still missing</div>
+        <div id="a-miss-wrap"><div id="a-miss"><i id="a-hl"></i>Bank statements</div></div>
+        <div class="btn primary" id="a-up">Upload statements</div>
+        <div class="btn ghost" id="a-adv">Ask an advisor</div>
+      </div>
+    </div>
+    <svg class="cursor" id="cur2" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <!-- 6 · upload, then advisor (11.9–15.0) -->
+  <div class="clip scene" id="s6" data-start="11.9" data-duration="3.15" data-track-index="6">
+    <div id="s6-in" class="scene">
+      <div class="center head" id="s6-a" style="top:340px;font-size:120px">Upload <span class="blue">them.</span></div>
+      <div class="center head" id="s6-b" style="top:290px;font-size:88px">Ask an advisor<br>when you are <span class="blue">ready.</span></div>
+      <div class="card" id="file">
+        <div class="row"><div class="ico"><svg><use href="#i-doc"/></svg></div><div><b>Bank statements</b><small>Nova Labs FZ-LLC · PDF</small></div></div>
+        <div id="bar"><i id="bar-fill"></i></div>
+        <div id="done"><svg viewBox="0 0 24 24"><path id="tick" d="M4 12.500l5 5L20 6.500" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>Uploaded</span></div>
+      </div>
+      <div class="btn amber" id="adv-big">Ask an advisor</div>
+    </div>
+    <svg class="cursor" id="cur3" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <!-- 7 · every date (14.85–19.55) -->
+  <div class="clip scene" id="s7" data-start="14.85" data-duration="4.75" data-track-index="7">
+    <div class="center head" id="s7-a" style="top:220px;font-size:112px">See what is<br><span class="blue">next.</span></div>
+    <div class="center head" id="s7-b" style="top:220px;font-size:104px">Every deadline.<br><span class="blue">One place.</span></div>
+    <div id="stage-cam" class="scene"><div id="stage">
+      <div class="card" id="panel">
+        <h3>Compliance</h3><p>Recorded dates, soonest first.</p>
+        <div class="line" id="r1"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><b>Corporate Tax return</b><small>Bank statements uploaded</small></div><span class="pill due">30 days</span></div>
+        <div class="line" id="r2"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><b>VAT return</b><small>28 Jan 2027</small></div><span class="pill">49 days</span></div>
+        <div class="line" id="r3"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><b>Trade licence renewal</b><small>9 Apr 2027</small></div><span class="pill">120 days</span></div>
+        <div class="line" id="r4"><div class="ico"><svg><use href="#i-cal"/></svg></div><div><b>Establishment card</b><small>2 Jun 2027</small></div><span class="pill">174 days</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 8 · end card (19.4–22.5) -->
+  <div class="clip scene" id="s8" data-start="19.4" data-duration="3.1" data-track-index="8">
+    <svg id="logo" viewBox="0 0 283.34 90.75">
+      <g id="lg-ask"><text x="6" y="84.75">A</text><text x="78.8" y="84.75">s</text><text x="129.2" y="84.75">k</text></g>
+      <g transform="translate(183.9 -2.44) scale(3.125)">
+        <path id="lg-v" d="M6.5 9 L16 26.2 L25.5 9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle id="lg-dot" cx="26.6" cy="6" r="3.3" fill="#2563EB"/>
+      </g>
+    </svg>
+    <div class="center head" id="e-line" style="top:770px;font-size:62px;color:var(--t2)">Every deadline in one place.</div>
+    <div class="btn amber" id="cta">Manage my company free</div>
+    <div class="center head" id="e-url" style="top:1170px;font-size:66px">askvi.ae</div>
+    <svg class="cursor" id="cur4" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <!-- sound: voice lines, one music bed under them, effects on visible actions -->
+  <audio id="vo1" src="assets/audio/vo1.mp3" data-start="0.15" data-volume="1"></audio>
+  <audio id="vo2" src="assets/audio/vo2.mp3" data-start="3.15" data-volume="1"></audio>
+  <audio id="vo3" src="assets/audio/vo3.mp3" data-start="9.2" data-volume="1"></audio>
+  <audio id="vo4" src="assets/audio/vo4.mp3" data-start="16.6" data-volume="1"></audio>
+  <audio id="music" src="assets/audio/bed.wav" data-start="0" data-volume="0.2"></audio>
+  <audio id="fx" src="assets/audio/fx.wav" data-start="0" data-volume="0.7"></audio>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const { words, out, land, underline, type, click } = AV;
+
+  /* background never stops */
+  tl.fromTo("#g1", { x: 0, y: 0 }, { x: 260, y: 200, duration: 22.5, ease: "none" }, 0);
+  tl.fromTo("#g2", { x: 0, y: 0 }, { x: -220, y: -300, duration: 22.5, ease: "none" }, 0);
+  tl.fromTo("#ribbon", { x: -120, y: 90 }, { x: 0, y: 0, duration: 22.5, ease: "none" }, 0);
+
+  /* 1 · hook: complete on frame 0, because frame 0 is the thumbnail */
+  tl.fromTo("#s1-num", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+  tl.fromTo("#s1-a", { scale: 1.12 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+  tl.fromTo("#s1-in", { scale: 1 }, { scale: 1.07, duration: 2.95, ease: "none" }, 0);
+  land(tl, "#t1", 0.1, { x: -300, rotation: -30 });
+  land(tl, "#t2", 0.25, { x: 300, rotation: 26 });
+  land(tl, "#t3", 0.4, { x: -260, y: 200, rotation: -20 });
+  tl.fromTo(["#t1", "#t3"], { yPercent: 0 }, { yPercent: -34, duration: 3.2, ease: "none" }, 0);
+  tl.fromTo("#t2", { yPercent: 0 }, { yPercent: 30, duration: 3.2, ease: "none" }, 0);
+  /* the number hits again when the voice says "thirty" */
+  tl.to("#s1-num", { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 2.15);
+  out(tl, ["#s1-a", "#s1-b", "#s1-d", "#t1", "#t2", "#t3"], 2.95, { dur: 0.22 });
+  tl.to("#s1-num", { scale: 7, opacity: 0, filter: "blur(24px)", duration: 0.36, ease: "power3.in", immediateRender: false }, 2.95);
+
+  /* 2 · the problem */
+  land(tl, "#d1", 3.2, { x: -500, rotationY: 50 });
+  land(tl, "#d2", 3.32, { x: 500, rotationY: -50 });
+  land(tl, "#d3", 3.44, { x: -500, rotationY: 50 });
+  words(tl, "#s2-a", 3.25);
+  words(tl, "#s2-b", 4.0, { dur: 0.4 });
+  underline(tl, "#s2-u", 4.25);
+  land(tl, "#d4", 4.35, { y: 220, scale: 0.7 });
+  tl.to("#d4", { scale: 1.09, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 4.75);
+  tl.fromTo("#d1", { yPercent: 0 }, { yPercent: -10, duration: 2, ease: "none" }, 3.2);
+  tl.fromTo("#d3", { yPercent: 0 }, { yPercent: 10, duration: 2, ease: "none" }, 3.2);
+  /* everything is pulled into the centre, where the star appears */
+  [["#d1", 188, 230], ["#d2", -188, 40], ["#d3", 188, -565], ["#d4", 0, -750]].forEach(([id, x, y]) => {
+    tl.to(id, { x, y, scale: 0.05, opacity: 0, duration: 0.3, ease: "power3.in" }, 5.05);
+  });
+  tl.to(["#s2-a", "#s2-b", "#s2-u"], { scale: 0.4, opacity: 0, filter: "blur(18px)", duration: 0.24, ease: "power3.in" }, 5.08);
+
+  /* 3 · Vi */
+  tl.fromTo("#star", { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.6)" }, 5.2);
+  words(tl, "#s3-a", 5.4, { stagger: 0.16 });
+  tl.to("#star", { rotation: 90, duration: 0.78, ease: "power1.inOut" }, 5.75);
+  out(tl, "#s3-a", 6.45);
+  /* star centre (540,510) travels to the send button centre (891,991) and shrinks into it */
+  tl.to("#star", { x: 351, y: 481, scale: 0.31, rotation: 180, duration: 0.42, ease: "power3.inOut" }, 6.55);
+  tl.to("#star", { opacity: 0, duration: 0.06 }, 6.97);
+
+  /* 4 · ask */
+  words(tl, "#s4-h", 6.75);
+  tl.fromTo("#ask", { opacity: 0, scale: 1.16, y: 60, filter: "blur(14px)" }, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 6.65);
+  type(tl, "#ask-q", "What do I need to do this month?", 6.95, 1.2);
+  land(tl, "#c1", 7.2, { x: -260 });
+  land(tl, "#c2", 7.34, { x: 300 });
+  /* start tight on the words being typed, then pull back to the whole box */
+  tl.fromTo("#s4-cam", { scale: 1.06, transformOrigin: "200px 720px" }, { scale: 1, duration: 1.45, ease: "power2.inOut" }, 6.95);
+  click(tl, "#cur1", "#send", 8.65, [1000, 1600], [880, 990]);
+  out(tl, ["#s4-h", "#c1", "#c2"], 8.78);
+  tl.to("#ask", { scale: 0.7, y: -330, x: 120, opacity: 0, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, 8.8);
+  tl.to("#cur1", { opacity: 0, duration: 0.12 }, 8.82);
+
+  /* 5 · the answer */
+  land(tl, "#bubble", 8.9, { y: 500, scale: 1.15 });
+  land(tl, "#answer", 9.0, { y: 260, scale: 0.92 });
+  words(tl, "#a-title", 9.2);
+  land(tl, "#a-row", 9.7, { x: 160, y: 0 });
+  land(tl, "#a-miss-label", 10.2, { y: 30 });
+  land(tl, "#a-miss", 10.36, { y: 60, scale: 1.18 });
+  underline(tl, "#a-hl", 10.55);
+  land(tl, ["#a-up", "#a-adv"], 10.95, { y: 60 });
+  /* punch in on the missing item, then travel down to the button */
+  tl.to("#bubble", { opacity: 0, y: -70, duration: 0.22, ease: "power3.in", immediateRender: false }, 10.25);
+  tl.fromTo("#s5-cam", { scale: 1, transformOrigin: "506px 870px" }, { scale: 1.18, duration: 0.5, ease: "power3.inOut" }, 10.3);
+  tl.to("#s5-cam", { y: -60, duration: 0.55, ease: "power2.inOut" }, 11.05);
+  /* button centre (358,1137) after the 1.18 push and the 60 px lift = (331,1125) */
+  click(tl, "#cur2", "#a-up", 11.75, [900, 1600], [322, 1128]);
+  tl.to("#s5-cam", { scale: 2, opacity: 0, filter: "blur(22px)", duration: 0.2, ease: "power3.in" }, 11.84);
+  tl.to("#cur2", { opacity: 0, duration: 0.1 }, 11.9);
+
+  /* 6 · upload, then advisor */
+  land(tl, "#file", 11.95, { y: 420, rotation: 6 });
+  words(tl, "#s6-a", 12.1);
+  tl.fromTo("#bar-fill", { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 12.25);
+  tl.fromTo("#done", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out" }, 12.9);
+  tl.fromTo("#tick", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 12.92);
+  out(tl, "#s6-a", 13.0);
+  words(tl, "#s6-b", 13.15, { stagger: 0.12 });
+  tl.fromTo("#file", { scale: 1 }, { scale: 0.9, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 13.1);
+  land(tl, "#adv-big", 13.35, { y: 280, scale: 0.8 }, { ease: "back.out(1.5)" });
+  tl.fromTo("#s6-in", { scale: 1, transformOrigin: "540px 1133px" }, { scale: 1.08, duration: 1.5, ease: "power1.inOut" }, 13.2);
+  click(tl, "#cur3", "#adv-big", 14.55, [1100, 1600], [700, 1225]);
+  tl.to("#s6-in", { y: -500, opacity: 0, filter: "blur(20px)", duration: 0.24, ease: "power3.in" }, 14.8);
+  tl.to("#cur3", { opacity: 0, duration: 0.1 }, 14.8);
+
+  /* 7 · every date */
+  tl.fromTo("#panel", { y: 800, rotationX: 38, rotationY: -22, opacity: 0 }, { y: 0, rotationX: 10, rotationY: -12, opacity: 1, duration: 0.75, ease: "expo.out" }, 14.9);
+  words(tl, "#s7-a", 15.05);
+  land(tl, ["#r1", "#r2", "#r3", "#r4"], 15.15, { x: 240, y: 0 }, { stagger: 0.12 });
+  tl.to("#panel", { rotationY: 11, rotationX: 3, duration: 3.5, ease: "none" }, 15.65);
+  /* macro on the first rows, pull back to the list, then a slow push to the end */
+  tl.fromTo("#stage-cam", { scale: 1.1, transformOrigin: "540px 530px" }, { scale: 1, duration: 0.7, ease: "power3.inOut", immediateRender: true }, 15.75);
+  tl.to("#stage-cam", { scale: 1.07, duration: 1.7, ease: "none" }, 17.5);
+  /* one row at a time lifts out of the panel, on the beat */
+  ["#r1", "#r2", "#r3", "#r4"].forEach((id, i) => {
+    const t = 16.55 + i * 0.35;
+    tl.to(id, { z: 120, scale: 1.05, boxShadow: "0 30px 60px -20px rgba(30,58,138,.35)", borderColor: "#BFDBFE", duration: 0.22, ease: "power3.out" }, t);
+    tl.to(id, { z: 0, scale: 1, boxShadow: "0 0px 0px 0px rgba(30,58,138,0)", borderColor: "rgba(0,0,0,0)", duration: 0.25, ease: "power2.inOut" }, t + 0.4);
+  });
+  out(tl, "#s7-a", 17.4);
+  words(tl, "#s7-b", 17.55, { stagger: 0.14 });
+  tl.to("#panel", { y: 40, duration: 0.5, ease: "power2.inOut" }, 17.5);
+  tl.fromTo("#s7-b", { scale: 1 }, { scale: 1.05, duration: 1.7, ease: "none" }, 17.55);
+  tl.to("#panel", { scale: 0.06, y: -320, rotationY: 0, rotationX: 0, opacity: 0, filter: "blur(14px)", duration: 0.36, ease: "power3.in" }, 19.2);
+  out(tl, "#s7-b", 19.3);
+
+  /* 8 · end card */
+  tl.fromTo("#lg-v", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.inOut" }, 19.45);
+  tl.fromTo("#lg-dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 19.82);
+  tl.fromTo("#lg-ask", { opacity: 0, x: 30, filter: "blur(5px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 19.7);
+  words(tl, "#e-line", 19.95, { stagger: 0.05 });
+  land(tl, "#cta", 20.1, { y: 120, scale: 0.8 }, { ease: "back.out(1.5)" });
+  words(tl, "#e-url", 20.35);
+  click(tl, "#cur4", "#cta", 21.1, [1100, 1550], [700, 1030]);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

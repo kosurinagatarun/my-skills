@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/captions.js"></script>
+<script src="assets/motion.js"></script>
+<style>
+  @font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; }
+  @font-face { font-family: "Hero"; src: url("assets/fonts/NotoSerifDisplay-BoldItalic.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-400.ttf"); font-weight: 400; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-500.ttf"); font-weight: 500; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans-700.ttf"); font-weight: 700; }
+  :root {
+    --blue: #2563EB; --blue-2: #1D4ED8; --blue-3: #1E3A8A; --sky: #60A5FA; --tint: #EFF4FF; --tint-line: #BFDBFE;
+    --amber: #F59E0B; --amber-hi: #FCD34D; --amber-soft: #FEF3C7; --amber-ink: #92400E; --on-amber: #1E293B;
+    --ink: #0F172A; --t2: #545772; --t3: #7C7F99; --line: #E5E7EB;
+    --head: "Sora", sans-serif; --ui: "DM Sans", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07102E; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--head); color: #fff; }
+  .scene, .fill { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  .w { display: inline-block; }
+
+  /* grounds: deep royal navy, and a white one swapped in behind a wipe */
+  #bg-dark { background: radial-gradient(1200px 1100px at 50% 36%, #16307C 0%, #0B1A4E 45%, #060E29 100%); }
+  #bg-light { background: #F7F9FF; opacity: 0; }
+  .grid { position: absolute; left: -90px; top: -90px; width: 1260px; height: 2400px; background-size: 90px 90px; }
+  #grid-d { background-image: linear-gradient(rgba(147,180,255,.09) 2px, transparent 2px), linear-gradient(90deg, rgba(147,180,255,.09) 2px, transparent 2px); }
+  #grid-l { background-image: linear-gradient(rgba(37,99,235,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(37,99,235,.07) 2px, transparent 2px); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+  #gd1 { width: 800px; height: 800px; left: -360px; top: 1100px; background: rgba(37,99,235,.55); }
+  #gd2 { width: 620px; height: 620px; right: -330px; top: -120px; background: rgba(245,158,11,.22); }
+  #gl1 { width: 1000px; height: 1000px; left: -480px; top: -320px; background: #CFE0FF; }
+  #gl2 { width: 900px; height: 900px; right: -480px; top: 1150px; background: #D9E7FF; }
+  #ribbon { position: absolute; left: 0; bottom: 0; width: 1320px; }
+
+  /* captions */
+  .cap { position: absolute; left: 0; width: 1080px; text-align: center; transform-origin: 50% 50%; }
+  .sm { display: block; font-family: var(--head); font-weight: 700; font-size: 74px; letter-spacing: -0.035em; line-height: 1.12; }
+  .hero { display: block; font-family: "Hero", serif; font-weight: 700; font-size: 200px; line-height: 1.08; letter-spacing: -0.02em; white-space: nowrap; }
+  .hero .w, .hero.w { padding: 0 .04em; }
+  .on-dark .hero { color: var(--amber); text-shadow: 0 14px 60px rgba(245,158,11,.4); }
+  .on-dark .sm { color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+  .on-light .hero { color: var(--blue); text-shadow: 0 16px 50px rgba(37,99,235,.28); }
+  .on-light .sm { color: var(--ink); }
+
+  /* shared UI */
+  .card { background: #fff; color: var(--ink); border-radius: 40px; font-family: var(--ui); box-shadow: 0 50px 100px -30px rgba(2,8,35,.55), 0 10px 30px -14px rgba(15,23,42,.3); }
+  .light-card { border: 2px solid var(--line); box-shadow: 0 44px 90px -34px rgba(30,58,138,.35), 0 8px 24px -14px rgba(15,23,42,.16); }
+  .glass { position: absolute; display: flex; align-items: center; gap: 18px; padding: 20px 34px; border-radius: 99px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.2); font-family: var(--ui); font-weight: 600; font-size: 36px; white-space: nowrap; }
+  .dot { width: 20px; height: 20px; border-radius: 50%; background: var(--amber); flex: none; }
+  .ico { width: 92px; height: 92px; border-radius: 26px; background: var(--tint); color: var(--blue); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ico svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn { font-family: var(--ui); font-weight: 700; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .btn.amber { background: linear-gradient(180deg, var(--amber-hi), var(--amber)); color: var(--on-amber); box-shadow: 0 24px 50px -18px rgba(245,158,11,.8); }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 0 18px 40px -16px rgba(37,99,235,.7); }
+  .cursor { position: absolute; left: 0; top: 0; width: 96px; height: 96px; z-index: 40; opacity: 0; filter: drop-shadow(0 10px 14px rgba(2,8,35,.4)); }
+  .caret { display: inline-block; width: 5px; height: 1em; margin-left: 6px; vertical-align: -0.15em; background: #fff; }
+  .tog { position: relative; width: 132px; height: 76px; border-radius: 99px; background: #CBD5E1; flex: none; margin-left: auto; overflow: hidden; }
+  .tog i { position: absolute; inset: 0; background: linear-gradient(180deg, var(--amber-hi), var(--amber)); opacity: 0; }
+  .tog b { position: absolute; left: 8px; top: 8px; width: 60px; height: 60px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(2,8,35,.3); }
+
+  /* s1 */
+  #lic { position: absolute; left: 190px; top: 250px; width: 700px; height: 330px; padding: 40px 46px; }
+  #lic h4 { font-size: 46px; font-family: var(--head); }
+  #lic .ln { height: 22px; border-radius: 12px; background: #E8EDF7; margin-top: 22px; }
+  #lic .exp { display: flex; align-items: center; justify-content: space-between; margin-top: 34px; font-size: 38px; color: var(--t3); font-weight: 600; }
+  #lic .q { font-size: 46px; font-weight: 700; color: var(--amber-ink); background: var(--amber-soft); border: 3px dashed var(--amber); border-radius: 18px; padding: 4px 34px; letter-spacing: .3em; }
+
+  /* s2 */
+  .ring { position: absolute; border-radius: 50%; border: 3px solid rgba(147,180,255,.22); }
+  .bead { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); }
+  .place { position: absolute; left: 160px; top: 270px; width: 760px; height: 640px; padding: 40px 44px; }
+  .place h4 { font-family: var(--head); font-size: 48px; margin-bottom: 22px; }
+  .mail { display: flex; gap: 22px; align-items: center; padding: 17px 16px; border-bottom: 2px solid var(--line); }
+  .mail span { width: 62px; height: 62px; border-radius: 50%; background: #E8EDF7; flex: none; }
+  .mail b { display: block; font-size: 34px; }
+  .mail small { display: block; font-size: 28px; color: var(--t3); }
+  .mail.hot { background: var(--amber-soft); border-radius: 18px; }
+  .file { display: flex; gap: 24px; align-items: center; padding: 15px 0; border-bottom: 2px solid var(--line); font-size: 38px; font-weight: 600; }
+  .drawer { position: absolute; left: 70px; right: 70px; bottom: 54px; height: 230px; border-radius: 22px; background: linear-gradient(180deg, #3B6FE8, #1E3A8A); box-shadow: 0 30px 40px -20px rgba(30,58,138,.7); }
+  .drawer i { position: absolute; left: 50%; top: 70px; width: 190px; height: 36px; margin-left: -95px; border-radius: 99px; background: var(--amber-hi); }
+  .sheet { position: absolute; width: 250px; height: 310px; border-radius: 18px; background: #fff; border: 3px solid var(--tint-line); box-shadow: 0 16px 30px -14px rgba(15,23,42,.3); }
+  .sheet::before { content: ""; position: absolute; left: 28px; right: 28px; top: 40px; height: 120px; background: repeating-linear-gradient(#D5DEF0 0 14px, transparent 14px 36px); }
+  #strike { position: absolute; left: 175px; top: 1205px; width: 730px; height: 22px; border-radius: 20px; background: #fff; }
+
+  /* s3 */
+  #star { position: absolute; left: 340px; top: 300px; width: 400px; height: 400px; z-index: 20; }
+  .burst { position: absolute; left: 540px; top: 500px; width: 0; height: 0; }
+  .burst i { position: absolute; left: -12px; top: -300px; width: 24px; height: 90px; border-radius: 20px; background: var(--blue); transform-origin: 12px 300px; }
+  .burst b { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; }
+
+  /* s4 */
+  #chat { position: absolute; left: 50px; top: 190px; width: 980px; height: 770px; overflow: hidden; }
+  #chat-head { display: flex; align-items: center; gap: 22px; padding: 34px 44px; border-bottom: 2px solid var(--line); }
+  #chat-head b { font-family: var(--head); font-size: 44px; }
+  #chat-head span { margin-left: auto; font-size: 32px; font-weight: 600; color: var(--blue-2); background: var(--tint); padding: 12px 24px; border-radius: 99px; }
+  #q { position: absolute; right: 44px; top: 164px; width: 760px; min-height: 160px; padding: 28px 40px; background: #fff; color: var(--ink); border: 3px solid var(--line); box-shadow: 0 6px 18px rgba(16,24,40,.07); border-radius: 56px; font-size: 46px; font-weight: 500; line-height: 1.28; }
+  #q .caret { background: var(--blue); }
+  #ans { position: absolute; left: 44px; top: 372px; width: 890px; }
+  #orb { position: absolute; left: 0; top: 2px; width: 74px; height: 74px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; }
+  #ans .txt { margin-left: 104px; }
+  #ans p { font-size: 44px; line-height: 1.4; color: var(--ink); font-weight: 500; }
+  #date { display: inline-block; position: relative; font-family: var(--head); font-size: 92px; letter-spacing: -0.04em; line-height: 1.25; margin-top: 6px; white-space: nowrap; }
+  #date i { position: absolute; left: -8px; right: -8px; bottom: 14px; height: 34px; border-radius: 10px; background: var(--amber-hi); z-index: -1; transform-origin: 0 50%; }
+  #src { margin: 24px 0 0 104px; font-size: 30px; line-height: 1.4; color: var(--t3); font-weight: 500; }
+
+  /* s5 */
+  #togs { position: absolute; left: 70px; top: 210px; width: 940px; padding: 40px 46px 46px; }
+  #togs .top { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  #togs h4 { font-family: var(--head); font-size: 52px; letter-spacing: -0.02em; }
+  .badge { position: relative; width: 120px; height: 66px; font-size: 34px; font-weight: 700; }
+  .badge span { position: absolute; inset: 0; border-radius: 99px; display: flex; align-items: center; justify-content: center; }
+  #off { background: #EEF1F7; color: var(--t2); }
+  #on { background: #DCFCE7; color: #166534; opacity: 0; }
+  #togs p { margin-top: 24px; font-size: 40px; line-height: 1.38; color: var(--t2); }
+  .acts { position: relative; height: 112px; margin-top: 34px; }
+  .acts .btn { position: absolute; left: 0; top: 0; width: 540px; height: 112px; border-radius: 24px; font-size: 40px; }
+  #stop { background: #fff; color: var(--ink); border: 3px solid var(--line); opacity: 0; }
+  #mail { position: absolute; left: 70px; top: 370px; width: 940px; padding: 40px 46px 44px; border-top: 16px solid var(--blue); }
+  #mail small { display: block; font-size: 32px; color: var(--t3); font-weight: 600; }
+  #mail h4 { font-family: var(--head); font-size: 46px; line-height: 1.28; letter-spacing: -0.03em; margin: 14px 0 22px; }
+  #mail p { font-size: 34px; line-height: 1.42; color: var(--t2); }
+  #mail .line { margin: 16px 0 22px; padding: 22px 28px; border-radius: 18px; background: var(--tint); color: var(--ink); font-weight: 600; font-size: 38px; }
+  #mail .fine { font-size: 28px; color: var(--t3); }
+
+  /* s6 */
+  .watch { position: absolute; left: 80px; width: 920px; height: 190px; padding: 0 40px; display: flex; align-items: center; gap: 28px; font-size: 50px; font-weight: 700; white-space: nowrap; }
+  .watch .ico { width: 100px; height: 100px; }
+  .watch .ico svg { width: 58px; height: 58px; }
+  .watch .tog { width: 132px; height: 76px; background: var(--blue); }
+  .watch .tog b { left: 64px; }
+
+  /* s7 */
+  #logo { position: absolute; left: 240px; top: 250px; width: 600px; height: 194px; overflow: visible; }
+  #logo text { font-family: var(--head); font-weight: 600; font-size: 100px; fill: var(--blue); }
+  #cta { position: absolute; left: 170px; top: 1106px; width: 740px; height: 150px; border-radius: 99px; font-size: 54px; }
+  #url { position: absolute; left: 0; top: 1276px; width: 1080px; text-align: center; font-size: 76px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+
+  #wipe { position: absolute; left: -240px; top: -100px; width: 1800px; height: 2120px; z-index: 60; background: linear-gradient(90deg, #F59E0B 0%, #FCD34D 5%, #60A5FA 18%, #2563EB 50%, #1E3A8A 88%, #60A5FA 100%); transform: translateX(-2150px); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="i-pass" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M12 7a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7 M9 17.5h6"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M8.500 9a2 2 0 1 0 0 4a2 2 0 1 0 0-4 M5.500 16.500c.5-2 5.5-2 6 0 M14 10h4 M14 14h4"/></symbol>
+    <symbol id="i-tax" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 9h6 M9 13h6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 100 100"><path d="M50 2C54 32 68 46 98 50C68 54 54 68 50 98C46 68 32 54 2 50C32 46 46 32 50 2Z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 9-6.200 1.200L9.500 19z" fill="#0F172A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="fill" id="bg-dark" data-layout-ignore>
+    <div class="grid" id="grid-d"></div><div class="glow" id="gd1"></div><div class="glow" id="gd2"></div>
+  </div>
+  <div class="fill" id="bg-light" data-layout-ignore>
+    <div class="grid" id="grid-l"></div><div class="glow" id="gl1"></div><div class="glow" id="gl2"></div><img id="ribbon" src="assets/brand/ribbon.png" alt="">
+  </div>
+
+  <!-- 1 · hook (0–2.55). Complete on frame 0: it is the thumbnail. -->
+  <div class="clip scene" id="s1" data-start="0" data-duration="2.55" data-track-index="1">
+    <div class="fill" id="s1-in">
+      <div class="card" id="lic">
+        <h4>Trade licence</h4>
+        <div class="ln" style="width:92%"></div><div class="ln" style="width:70%"></div>
+        <div class="exp"><span>Expiry date</span><span class="q">???</span></div>
+      </div>
+      <div class="glass" id="p1" style="left:90px;top:176px"><span class="dot"></span>Nova Labs FZ-LLC</div>
+      <div class="cap on-dark" id="hook" style="top:640px">
+        <span class="sm" id="h1">When does your</span>
+        <span class="hero" id="h2" style="font-size:250px;line-height:.98">trade</span>
+        <span class="hero" id="h3" style="font-size:250px;line-height:.98">licence</span>
+        <span class="sm" id="h4" style="font-size:132px;margin-top:6px">expire?</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 · where is it? (2.4–6.75) -->
+  <div class="clip scene" id="s2" data-start="2.4" data-duration="4.35" data-track-index="2">
+    <div class="fill" id="orbit" data-layout-ignore>
+      <div class="ring" style="left:40px;top:90px;width:1000px;height:1000px"></div>
+      <div class="ring" style="left:190px;top:240px;width:700px;height:700px"></div>
+      <div class="bead" style="left:523px;top:73px"></div><div class="bead" style="left:873px;top:573px;background:#F59E0B"></div><div class="bead" style="left:173px;top:573px"></div>
+    </div>
+    <div class="card place" id="pl1">
+      <h4>Inbox</h4>
+      <div class="mail"><span></span><div><b>Fwd: documents</b><small>3 attachments</small></div></div>
+      <div class="mail hot"><span></span><div><b>Re: Re: licence copy</b><small>Which one is the latest?</small></div></div>
+      <div class="mail"><span></span><div><b>Scan from office</b><small>No subject</small></div></div>
+      <div class="mail"><span></span><div><b>Invoice 0142</b><small>1 attachment</small></div></div>
+    </div>
+    <div class="card place" id="pl2">
+      <h4>Scans</h4>
+      <div class="file"><div class="ico"><svg><use href="#i-doc"/></svg></div>licence_final.pdf</div>
+      <div class="file"><div class="ico"><svg><use href="#i-doc"/></svg></div>licence_final(2).pdf</div>
+      <div class="file"><div class="ico"><svg><use href="#i-img"/></svg></div>IMG_4471.jpg</div>
+      <div class="file"><div class="ico"><svg><use href="#i-doc"/></svg></div>new_scan.pdf</div>
+    </div>
+    <div class="card place" id="pl3">
+      <h4>Desk drawer</h4>
+      <div class="sheet" style="left:130px;top:140px;transform:rotate(-10deg)"></div>
+      <div class="sheet" style="left:290px;top:120px;transform:rotate(3deg)"></div>
+      <div class="sheet" style="left:420px;top:150px;transform:rotate(13deg)"></div>
+      <div class="drawer"><i></i></div>
+    </div>
+    <div class="cap on-dark" data-cap="2a" style="top:970px"><span class="sm">An</span><span class="hero" style="font-size:240px">email?</span></div>
+    <div class="cap on-dark" data-cap="2b" style="top:970px"><span class="sm">A</span><span class="hero" style="font-size:240px">folder?</span></div>
+    <div class="cap on-dark" data-cap="2c" style="top:970px"><span class="sm">A</span><span class="hero" style="font-size:222px">drawer?</span></div>
+    <div class="cap on-dark" data-cap="3a" style="top:960px"><span class="sm" style="font-size:110px">Stop</span><span class="hero" style="font-size:214px">looking.</span></div>
+    <div id="strike" data-layout-ignore></div>
+  </div>
+
+  <!-- 3 · ask Vi (6.75–8.45). The star later flies into the chat header. -->
+  <div class="clip scene" id="s3" data-start="6.75" data-duration="1.7" data-track-index="3">
+    <div class="burst" id="burst" data-layout-ignore></div>
+    <div class="cap on-light" data-cap="3b" style="top:860px"><span class="sm" style="font-size:130px">Just</span><span class="hero" style="font-size:290px">ask Vi.</span></div>
+  </div>
+  <div class="clip" id="star-clip" data-start="6.75" data-duration="1.8" data-track-index="10" style="position:absolute;inset:0;z-index:20;pointer-events:none">
+    <svg id="star" viewBox="0 0 100 100" fill="#F59E0B" data-layout-ignore><use href="#i-star"/></svg>
+  </div>
+
+  <!-- 4 · the answer (8.15–10.95) -->
+  <div class="clip scene" id="s4" data-start="8.15" data-duration="2.8" data-track-index="4">
+    <div class="fill" id="s4-cam">
+      <div class="card light-card" id="chat">
+        <div id="chat-head"><svg id="chat-star" viewBox="0 0 100 100" width="62" height="62" fill="#F59E0B"><use href="#i-star"/></svg><b>Ask Vi</b><span>Nova Labs FZ-LLC</span></div>
+        <div id="q"></div>
+        <div id="ans">
+          <div id="orb"><svg viewBox="0 0 100 100" width="34" height="34" fill="#1E293B"><use href="#i-star"/></svg></div>
+          <div class="txt">
+            <p>Your records show licence number NL-1042 and licence expiry</p>
+            <div id="date"><i></i>12 Mar 2027.</div>
+          </div>
+          <div id="src">From your company records · AI-generated, an advisor confirms anything official</div>
+        </div>
+      </div>
+    </div>
+    <div class="cap on-light" data-cap="4a" style="top:1010px"><span class="sm">Vi answers from your</span></div>
+    <div class="cap on-light" data-cap="4b" style="top:1115px"><span class="hero" style="font-size:132px">saved records.</span></div>
+  </div>
+
+  <!-- 5 · reminders (10.9–14.7) -->
+  <div class="clip scene" id="s5" data-start="10.9" data-duration="3.8" data-track-index="5">
+    <div class="fill" id="s5-cam">
+      <div class="card light-card" id="togs">
+        <div class="top"><h4>Reminder emails</h4><div class="badge"><span id="off">Off</span><span id="on">On</span></div></div>
+        <p>Email me reminders about expiry and filing dates for companies I own or have been asked to follow.</p>
+        <div class="acts"><div class="btn primary" id="go">Email me reminders</div><div class="btn" id="stop">Stop reminder emails</div></div>
+      </div>
+      <div class="card light-card" id="mail">
+        <small>Email from AskVi</small>
+        <h4>AskVi reminder: 1 date needs your attention</h4>
+        <p>This date is on your AskVi records:</p>
+        <p class="line">Nova Labs FZ-LLC: licence expiry on 12 March 2027 (due in 90 days).</p>
+        <p class="fine">AskVi does not renew, file or pay anything because of this email.</p>
+      </div>
+    </div>
+    <div class="cap on-light" data-cap="5a" style="top:1020px"><span class="sm">Switch on</span><span class="hero" style="font-size:172px">reminders,</span></div>
+    <div class="cap on-light" data-cap="5b" style="top:1020px"><span class="sm">and get an</span><span class="hero" style="font-size:230px">email</span></div>
+    <div class="cap on-light" data-cap="5c" style="top:1020px"><span class="sm">before the</span><span class="hero" style="font-size:240px">date.</span></div>
+    <svg class="cursor" id="cur2" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <!-- 6 · the other dates (14.7–19.6) -->
+  <div class="clip scene" id="s6" data-start="14.7" data-duration="4.9" data-track-index="6">
+    <div class="fill" id="s6-cam">
+      <div class="card watch" id="w1" style="top:240px"><div class="ico"><svg><use href="#i-pass"/></svg></div>Visa expiry<div class="tog"><b></b></div></div>
+      <div class="card watch" id="w2" style="top:470px"><div class="ico"><svg><use href="#i-id"/></svg></div>Emirates ID expiry<div class="tog"><b></b></div></div>
+      <div class="card watch" id="w3" style="top:700px"><div class="ico"><svg><use href="#i-tax"/></svg></div>Corporate tax filing<div class="tog"><b></b></div></div>
+    </div>
+    <div class="cap on-dark" data-cap="6a" style="top:990px"><span class="sm">For</span><span class="hero" style="font-size:250px">visas,</span></div>
+    <div class="cap on-dark" data-cap="6b" style="top:1060px"><span class="hero" style="font-size:150px">Emirates ID,</span></div>
+    <div class="cap on-dark" data-cap="6c" style="top:990px"><span class="sm">and</span><span class="hero" style="font-size:128px">Corporate Tax</span><span class="sm">too.</span></div>
+  </div>
+
+  <!-- 7 · end card (19.6–26) -->
+  <div class="clip scene" id="s7" data-start="19.6" data-duration="6.4" data-track-index="7">
+    <div class="fill" id="s7-cam">
+      <svg id="logo" viewBox="0 0 283.34 90.75">
+        <g id="lg-ask"><text x="6" y="84.750">A</text><text x="78.800" y="84.750">s</text><text x="129.200" y="84.750">k</text></g>
+        <g transform="translate(183.9 -2.44) scale(3.125)">
+          <path id="lg-v" d="M6.5 9 L16 26.2 L25.5 9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="lg-dot" cx="26.6" cy="6" r="3.3" fill="#2563EB"/>
+        </g>
+      </svg>
+      <div class="cap on-light" data-cap="7a" style="top:510px"><span class="sm" style="font-size:108px">Ask Vi.</span></div>
+      <div class="cap on-light" data-cap="7b" style="top:665px"><span class="sm" style="font-size:84px">It's</span><span class="hero" style="font-size:250px">free.</span></div>
+      <div class="btn amber" id="cta">Ask Vi now</div>
+      <div id="url">askvi.ae</div>
+    </div>
+    <svg class="cursor" id="cur3" viewBox="0 0 24 24"><use href="#i-cursor"/></svg>
+  </div>
+
+  <div id="wipe" data-layout-ignore></div>
+
+  <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="26" data-volume="1"></audio>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const { land, out, underline, type, click, cap, wipe } = AV;
+  const C = window.CAP;
+  /* the grounds never stop */
+  tl.fromTo("#grid-d", { y: 0, x: 0 }, { y: -270, x: -90, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#grid-l", { y: 0, x: 0 }, { y: -270, x: -90, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#gd1", { x: 0, y: 0 }, { x: 420, y: -380, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#gd2", { x: 0, y: 0 }, { x: -380, y: 420, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#gl1", { x: 0, y: 0 }, { x: 320, y: 260, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#gl2", { x: 0, y: 0 }, { x: -300, y: -340, duration: 26, ease: "none" }, 0);
+  tl.fromTo("#ribbon", { x: -160, y: 90 }, { x: 0, y: 0, duration: 26, ease: "none" }, 0);
+  tl.set("#bg-light", { opacity: 1 }, 6.75);
+  tl.set("#bg-light", { opacity: 0 }, 14.7);
+  tl.set("#bg-light", { opacity: 1 }, 19.6);
+  wipe(tl, "#wipe", 6.5);
+  wipe(tl, "#wipe", 14.45);
+  wipe(tl, "#wipe", 19.35);
+
+  /* 1 · hook: everything is there on frame 0, and each word hits as it is said */
+  tl.fromTo("#lic", { y: 40, rotationX: 26, rotationY: -24, rotation: -5, transformPerspective: 1600 }, { y: 0, rotationX: 8, rotationY: -10, rotation: -3, transformPerspective: 1600, duration: 0.8, ease: "expo.out" }, 0);
+  tl.to("#lic", { rotationY: 12, y: -26, duration: 1.6, ease: "none" }, 0.8);
+  tl.fromTo("#p1", { x: -60 }, { x: 0, duration: 0.6, ease: "expo.out" }, 0);
+  tl.fromTo("#s1-in", { scale: 1, transformOrigin: "540px 900px" }, { scale: 1.06, duration: 2.4, ease: "none" }, 0);
+  [["#h1", 0.0], ["#h2", 0.28], ["#h3", 0.5], ["#h4", 0.72]].forEach(([id, f]) => {
+    tl.to(id, { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, C["1a"].s + f * C["1a"].d);
+  });
+  tl.fromTo("#lic .q", { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.75);
+  tl.to("#s1-in", { x: -1100, filter: "blur(24px)", duration: 0.2, ease: "power3.in", immediateRender: false }, 2.34);
+
+  /* 2 · three places it might be */
+  tl.fromTo("#orbit", { rotation: 0, transformOrigin: "540px 590px", opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.45);
+  tl.to("#orbit", { rotation: 110, duration: 3.9, ease: "none" }, 2.5);
+  land(tl, "#pl1", C["2a"].s - 0.16, { x: 800, rotationY: -40, y: 0 });
+  tl.fromTo("#pl1 .hot", { x: 0 }, { x: 22, duration: 0.12, yoyo: true, repeat: 3, ease: "power1.inOut" }, C["2a"].s + 0.35);
+  tl.to("#pl1", { x: -250, y: -60, scale: 0.62, rotation: -9, opacity: 0.55, duration: 0.35, ease: "power3.inOut" }, C["2b"].s - 0.2);
+  land(tl, "#pl2", C["2b"].s - 0.14, { x: 800, rotationY: -40, y: 0 });
+  tl.to("#pl2", { x: 250, y: -90, scale: 0.62, rotation: 9, opacity: 0.55, duration: 0.35, ease: "power3.inOut" }, C["2c"].s - 0.2);
+  land(tl, "#pl3", C["2c"].s - 0.14, { y: 500, scale: 0.8 });
+  tl.fromTo("#pl3 .sheet", { y: 90 }, { y: 0, duration: 0.45, stagger: 0.07, ease: "back.out(2)" }, C["2c"].s);
+  cap(tl, "2a", { out: C["2b"].s - 0.2 });
+  cap(tl, "2b", { out: C["2c"].s - 0.2 });
+  cap(tl, "2c", { out: C["3a"].s - 0.2 });
+  /* all three are pulled into the middle and gone */
+  tl.to(["#pl1", "#pl2", "#pl3"], { x: 0, y: -40, scale: 0.04, rotation: 40, opacity: 0, duration: 0.42, ease: "power3.in", immediateRender: false }, C["3a"].s - 0.05);
+  tl.to("#orbit", { scale: 0.1, opacity: 0, duration: 0.5, ease: "power3.in", immediateRender: false }, C["3a"].s);
+  cap(tl, "3a");
+  underline(tl, "#strike", C["3a"].s + C["3a"].d * 0.62);
+  tl.fromTo("#strike", { rotation: -4 }, { rotation: -4, duration: 0.01 }, 0);
+
+  /* 3 · ask Vi */
+  const burst = document.querySelector("#burst");
+  for (let i = 0; i < 10; i++) { const r = document.createElement("i"); r.style.transform = "rotate(" + i * 36 + "deg)"; burst.appendChild(r); }
+  tl.fromTo("#burst i", { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.18, ease: "power3.out" }, 6.84);
+  tl.to("#burst i", { opacity: 0, y: -60, duration: 0.32, ease: "power2.in" }, 7.04);
+  tl.fromTo("#star", { scale: 0, rotation: -180 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.7)" }, 6.76);
+  tl.to("#star", { rotation: 90, scale: 1.1, duration: 0.78, ease: "power1.inOut" }, 7.31);
+  cap(tl, "3b", { out: 8.1 });
+  /* star centre (540,500) flies to the chat header icon (125,262) */
+  tl.to("#star", { x: -415, y: -238, scale: 0.155, rotation: 180, duration: 0.4, ease: "power3.inOut" }, 8.1);
+  tl.to("#star", { opacity: 0, duration: 0.05 }, 8.5);
+
+  /* 4 · the answer */
+  tl.fromTo("#chat-star", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 8.5);
+  tl.fromTo("#chat", { opacity: 0, y: 260, scale: 0.9, rotationX: 24, transformPerspective: 1800 }, { opacity: 1, y: 0, scale: 1, rotationX: 0, transformPerspective: 1800, duration: 0.5, ease: "expo.out" }, 8.2);
+  type(tl, "#q", "When does our trade licence expire?", 8.35, 0.8);
+  tl.set("#q .caret", { display: "none" }, 9.3);
+  land(tl, "#ans", 9.3, { x: -200, y: 40 });
+  land(tl, "#date", 9.55, { y: 40, scale: 1.2 });
+  land(tl, "#src", 9.9, { y: 40 });
+  tl.fromTo("#date i", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, 10.15);
+  tl.fromTo("#s4-cam", { scale: 1, transformOrigin: "480px 760px" }, { scale: 1.075, duration: 2.6, ease: "none" }, 8.3);
+  cap(tl, "4a");
+  cap(tl, "4b");
+  tl.to("#s4-cam", { x: -1100, filter: "blur(22px)", duration: 0.24, ease: "power3.in", immediateRender: false }, 10.72);
+  out(tl, ['[data-cap="4a"]', '[data-cap="4b"]'], 10.74);
+
+  /* 5 · reminders */
+  tl.fromTo("#togs", { x: 900, rotationY: -35, transformPerspective: 1800, opacity: 0 }, { x: 0, rotationY: 0, transformPerspective: 1800, opacity: 1, duration: 0.5, ease: "expo.out" }, 10.95);
+  /* "Email me reminders" centre is about (386,590) */
+  click(tl, "#cur2", "#go", 11.55, [1100, 1500], [372, 584]);
+  tl.to(["#go", "#off"], { opacity: 0, duration: 0.12 }, 11.66);
+  tl.to(["#stop", "#on"], { opacity: 1, duration: 0.12 }, 11.66);
+  tl.to("#cur2", { opacity: 0, duration: 0.15 }, 12.0);
+  cap(tl, "5a", { out: C["5b"].s - 0.16 });
+  tl.to("#togs", { scale: 0.8, y: -90, opacity: 0.45, filter: "blur(5px)", duration: 0.4, ease: "power3.inOut" }, C["5b"].s - 0.14);
+  tl.fromTo("#mail", { opacity: 0, x: -700, y: 320, rotation: -16 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.55, ease: "back.out(1.2)" }, C["5b"].s - 0.1);
+  cap(tl, "5b", { out: C["5c"].s - 0.12 });
+  tl.to("#mail", { scale: 1.06, y: -34, duration: 0.35, ease: "power3.inOut" }, C["5c"].s + 0.15);
+  cap(tl, "5c");
+  tl.fromTo("#s5-cam", { scale: 1, transformOrigin: "540px 640px" }, { scale: 1.085, duration: 3.6, ease: "none" }, 11.0);
+
+  /* 6 · the other dates */
+  [["#w1", C["6a"].s + 0.15], ["#w2", C["6b"].s + 0.05], ["#w3", C["6c"].s + 0.2]].forEach(([row, at], i) => {
+    land(tl, row, 14.74 + i * 0.1, { x: i % 2 ? -700 : 700, y: 0, rotation: i % 2 ? -8 : 8 });
+    tl.to(row, { scale: 1.04, boxShadow: "0 0 90px 6px rgba(245,158,11,.55)", duration: 0.2, ease: "power3.out" }, at);
+    tl.to(row, { scale: 1, boxShadow: "0 30px 60px -30px rgba(2,8,35,.6)", duration: 0.4, ease: "power2.inOut" }, at + 0.55);
+  });
+  tl.fromTo("#s6-cam", { scale: 1, transformOrigin: "540px 560px" }, { scale: 1.07, duration: 4.8, ease: "none" }, 14.75);
+  cap(tl, "6a", { out: C["6b"].s - 0.16 });
+  cap(tl, "6b", { out: C["6c"].s - 0.16 });
+  cap(tl, "6c");
+
+  /* 7 · end card */
+  tl.fromTo("#lg-v", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.inOut" }, 19.65);
+  tl.fromTo("#lg-dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 20.02);
+  tl.fromTo("#lg-ask", { opacity: 0, x: 30, filter: "blur(5px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 19.9);
+  cap(tl, "7a", { out: undefined });
+  cap(tl, "7b");
+  land(tl, "#cta", C["7c"].s - 0.2, { y: 140, scale: 0.8 }, { ease: "back.out(1.6)" });
+  land(tl, "#url", C["7c"].s + 0.5, { y: 50 });
+  click(tl, "#cur3", "#cta", 23.55, [1100, 1600], [700, 1170]);
+  tl.to("#cur3", { x: 760, y: 1250, duration: 1.6, ease: "power1.inOut" }, 23.9);
+  tl.fromTo("#s7-cam", { scale: 1, transformOrigin: "540px 820px" }, { scale: 1.06, duration: 6.3, ease: "none" }, 19.65);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

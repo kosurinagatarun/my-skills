@@ -1,0 +1,17 @@
+{
+  "title": "Renewing your licence?",
+  "presenter": "man",
+  "look": "studio",
+  "screens": {
+    "checks": {"type": "list", "title": "Before you renew", "rows": ["Expiry date", "Trade name", "Business activities"]}
+  },
+  "beats": [
+    {"layout": "stage", "captions": ["Renewing your *licence?*"], "gfx": [{"type": "fx", "name": "marker", "opts": {"word": "Renew?"}}]},
+    {"layout": "stage", "captions": ["Check *three things.*"], "gfx": [{"type": "step", "n": "3", "text": "things to check"}]},
+    {"layout": "stage", "captions": ["One. The *expiry date.*"], "gfx": [{"type": "step", "n": "1", "text": "Expiry date"}]},
+    {"layout": "stage", "screen": "checks", "captions": ["Two. Your *trade name.*", "Three. Your *activities.*"]},
+    {"layout": "close", "captions": ["Check them *before* you apply."]},
+    {"layout": "stage", "captions": ["Save *this.*"], "gfx": [{"type": "badge", "text": "Keep for", "word": "renewal day"}]}
+  ],
+  "end": {"line": "Ask Vi.", "hero": "It's free.", "button": "Ask Vi now", "url": "askvi.ae"}
+}
