@@ -18,48 +18,34 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 
 ## Skills
 
+[Design and websites](#design-and-websites-4) · [Video and images](#video-and-images-4) · [SEO](#seo-36) · [Blog](#blog-32) · [Sales and research](#sales-and-research-2)
+
+The folders stay side by side under `skills/`, because Claude Code looks one level deep and some skills read files from each other.
+
+### Design and websites (4)
+
+| Skill | What it does |
+|---|---|
+| [hallmark](skills/hallmark/SKILL.md) | Design skill for websites and new pages that look designed, not generated. |
+| [healthcare-platform-design](skills/healthcare-platform-design/SKILL.md) | Design and build ultra-modern, distinctive, mobile-responsive healthcare websites and platforms - hospital and clinic sites, doctor/appointment booking, telemed |
+| [showcase-web-design](skills/showcase-web-design/SKILL.md) | Design and build websites, landing pages and single sections at showcase quality, mobile first, in any industry: 11 art directions, 40 palettes, section recipes, pop-up forms, Tabler icons. |
+| [velbee-design](skills/velbee-design/SKILL.md) | The VelBEE CRM brand and UI kit: tokens, components, the Workspace, Console, Admin, Website and Mobile designs, and the checks that keep them consistent. |
+
+### Video and images (4)
+
 | Skill | What it does |
 |---|---|
 | [askvi-video](skills/askvi-video/SKILL.md) | AskVi video style v1: bright, type-led motion graphics with real app screens, sound and music, no person on screen. |
 | [askvi-video-v2](skills/askvi-video-v2/SKILL.md) | AskVi video style v2: voice-led explainer with big two-tier captions, floating app screens, royal navy to white. |
 | [askvi-video-v3](skills/askvi-video-v3/SKILL.md) | AskVi video style v3: the owner as presenter. Plan, free cartoon demo, then the real presenter on Higgsfield and a full edit (real app in a 3D iPhone, captions, effects, music). |
 | [banana](skills/banana/SKILL.md) | Plan, generate, edit, compare, and review images with Google Gemini (Nano Banana) image models, with an exact plan and explicit approval before every paid call. |
-| [blog](skills/blog/SKILL.md) | Full-lifecycle blog engine with 31 sub-skills, 12 templates, 100-point scoring, and 5 agents. |
-| [blog-analyze](skills/blog-analyze/SKILL.md) | Score one blog post (or a folder of posts) on a 5-category 100-point scale covering content quality, SEO, E-E-A-T, technical elements, and AI citation readiness |
-| [blog-audio](skills/blog-audio/SKILL.md) | Paid Gemini TTS audio for a finished blog post: summary, full read-aloud, or two-speaker dialogue, with an MP3 and an HTML5 embed. |
-| [blog-audit](skills/blog-audit/SKILL.md) | Full-site blog health assessment scanning all blog files for quality scores, orphan pages, topic cannibalization, stale content, and AI citation readiness. |
-| [blog-brand](skills/blog-brand/SKILL.md) | Establish durable brand and voice context for cross-skill consumption. |
-| [blog-brief](skills/blog-brief/SKILL.md) | Create a content brief for ONE planned post: target and secondary keywords, search intent, template choice, competitor gaps from the live SERP, sourced statisti |
-| [blog-calendar](skills/blog-calendar/SKILL.md) | Build a dated monthly or quarterly editorial calendar: which posts to publish or review when, content mix, templates, distribution timing, and a material-change |
-| [blog-cannibalization](skills/blog-cannibalization/SKILL.md) | Detect keyword cannibalization across blog posts by extracting primary keywords from titles and headings, clustering semantically similar targets, and flagging  |
-| [blog-chart](skills/blog-chart/SKILL.md) | Internal capability, not user-invocable: the orchestrator calls it while running blog-write or blog-rewrite to turn research data into dark-mode compatible inli |
-| [blog-cluster](skills/blog-cluster/SKILL.md) | Semantic topic cluster planning and automated execution engine for claude-blog. |
-| [blog-decay](skills/blog-decay/SKILL.md) | Compare two Google Search Console page exports (current vs previous period) to flag pages whose clicks or impressions fell by a chosen threshold, with a triage  |
-| [blog-discourse](skills/blog-discourse/SKILL.md) | Research what people are actually saying about a topic in the last 30 days across Reddit, X / Twitter, YouTube, Hacker News, dev.to, Medium, and other public di |
-| [blog-factcheck](skills/blog-factcheck/SKILL.md) | Verify statistics and claims in blog posts by fetching cited source URLs and checking if the claimed data actually appears on the page. |
-| [blog-flow](skills/blog-flow/SKILL.md) | FLOW framework integration for bloggers. |
-| [blog-geo](skills/blog-geo/SKILL.md) | Audit one blog post file for AI-citation readiness (self-contained, sourced passages, entity clarity, structure, crawler access) and score it with an internal 0 |
-| [blog-google](skills/blog-google/SKILL.md) | Credentialed Google API calls for a blog: PageSpeed Insights, CrUX history, Search Console performance and URL Inspection, GA4 organic traffic, Cloud NLP entiti |
-| [blog-image](skills/blog-image/SKILL.md) | Paid Gemini image generation for blog heroes, inline illustrations, and OG cards (direct API by default, optional MCP for edits). |
-| [blog-locale-audit](skills/blog-locale-audit/SKILL.md) | Read-only audit of a folder of existing multilingual blog posts: translation coverage, parity, hreflang and canonical consistency, meta-tag parity, and stale tr |
-| [blog-localize](skills/blog-localize/SKILL.md) | Deep cultural adaptation of an already translated blog post for one target market: local examples, CTAs, legal references, statistic sources, and formality (Sie |
-| [blog-multilingual](skills/blog-multilingual/SKILL.md) | One-command multilingual blog creation. |
-| [blog-notebooklm](skills/blog-notebooklm/SKILL.md) | Query a user's Gemini Notebook (formerly NotebookLM) for source-grounded answers through a logged-in browser session on their Google account. |
-| [blog-outline](skills/blog-outline/SKILL.md) | SERP-informed outline generation with H2/H3 heading hierarchy, competitive content gap analysis, section-by-section word count targets, chart and image placemen |
-| [blog-persona](skills/blog-persona/SKILL.md) | Create and manage writing personas with NNGroup 4-dimension tone framework (Funny-Serious, Formal-Casual, Respectful-Irreverent, Enthusiastic-Matter-of-fact). |
-| [blog-repurpose](skills/blog-repurpose/SKILL.md) | Turn an existing blog post into draft text for other channels: X threads, LinkedIn posts, Threads/Bluesky, short-video scripts, YouTube scripts, Reddit posts, n |
-| [blog-rewrite](skills/blog-rewrite/SKILL.md) | Rewrite and optimize existing blog posts for Google SEO (E-E-A-T, helpful content) and AI citation visibility as one SEO discipline. |
-| [blog-schema](skills/blog-schema/SKILL.md) | Generate JSON-LD for ONE blog post (BlogPosting with Person, Organization, BreadcrumbList, ImageObject, VideoObject; FAQPage only as optional entity markup) in  |
-| [blog-seo-check](skills/blog-seo-check/SKILL.md) | Post-writing SEO validation with pass/fail checklist covering title tag clarity and uniqueness, meta description quality, heading hierarchy, internal/external l |
-| [blog-strategy](skills/blog-strategy/SKILL.md) | Build a blog-level strategy for a niche or business: audience segments, 3-5 content pillars with hub-and-spoke clusters, competitive gaps, measurement plan, and |
-| [blog-style](skills/blog-style/SKILL.md) | Measure writing-style statistics (sentence length, vocabulary, transitions, phrasing) from 5 to 10 posts you or your client wrote, and produce a voice profile f |
-| [blog-taxonomy](skills/blog-taxonomy/SKILL.md) | Suggest tags and categories for a blog post from its content, audit a site's tag and category health, and, only after the user approves a shown plan, sync tags  |
-| [blog-translate](skills/blog-translate/SKILL.md) | Translate existing blog posts into one or more target languages with SEO-optimized localization. |
-| [blog-write](skills/blog-write/SKILL.md) | Write a new blog article from scratch for Google rankings and AI citations, then take it through the delivery gates. |
-| [hallmark](skills/hallmark/SKILL.md) | Design skill for websites and new pages that look designed, not generated. |
-| [healthcare-platform-design](skills/healthcare-platform-design/SKILL.md) | Design and build ultra-modern, distinctive, mobile-responsive healthcare websites and platforms - hospital and clinic sites, doctor/appointment booking, telemed |
-| [lead-reach](skills/lead-reach/SKILL.md) | Bring in web-design clients end to end: 8 lead sources (intent posts via Agent Reach, Google Maps and OpenStreetMap local businesses, hiring, inbound, partners, past leads, tenders, new businesses), website audit and printable free-check report, industry packages, proposals, objection answers, daily sales list and funnel maths. Based on Agent Reach (MIT). |
-| [reverse-engineer-anything](skills/reverse-engineer-anything/SKILL.md) | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web  |
+
+### SEO (36)
+
+`seo` is the main one; the others build on it.
+
+| Skill | What it does |
+|---|---|
 | [seo](skills/seo/SKILL.md) | Comprehensive SEO analysis for any website or business type. |
 | [seo-agentic](skills/seo-agentic/SKILL.md) | Audit and fix agent readiness: the Lighthouse Agentic Browsing fraction, accessibility tree for agents, robots.txt and Content-Signal for AI agents, WAF treatme |
 | [seo-ahrefs](skills/seo-ahrefs/SKILL.md) | Ahrefs API analyst (extension). |
@@ -96,8 +82,52 @@ The `seo` skill installs its Python tools on first use (`requirements.txt`); the
 | [seo-sxo](skills/seo-sxo/SKILL.md) | Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. |
 | [seo-technical](skills/seo-technical/SKILL.md) | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, structured data, and IndexNow. |
 | [seo-unlighthouse](skills/seo-unlighthouse/SKILL.md) | Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. |
-| [showcase-web-design](skills/showcase-web-design/SKILL.md) | Design and build websites, landing pages and single sections at showcase quality, mobile first, in any industry: 11 art directions, 40 palettes, section recipes, pop-up forms, Tabler icons. |
-| [velbee-design](skills/velbee-design/SKILL.md) | The VelBEE CRM brand and UI kit: tokens, components, the Workspace, Console, Admin, Website and Mobile designs, and the checks that keep them consistent. |
+
+### Blog (32)
+
+`blog` is the main one; the others build on it.
+
+| Skill | What it does |
+|---|---|
+| [blog](skills/blog/SKILL.md) | Full-lifecycle blog engine with 31 sub-skills, 12 templates, 100-point scoring, and 5 agents. |
+| [blog-analyze](skills/blog-analyze/SKILL.md) | Score one blog post (or a folder of posts) on a 5-category 100-point scale covering content quality, SEO, E-E-A-T, technical elements, and AI citation readiness |
+| [blog-audio](skills/blog-audio/SKILL.md) | Paid Gemini TTS audio for a finished blog post: summary, full read-aloud, or two-speaker dialogue, with an MP3 and an HTML5 embed. |
+| [blog-audit](skills/blog-audit/SKILL.md) | Full-site blog health assessment scanning all blog files for quality scores, orphan pages, topic cannibalization, stale content, and AI citation readiness. |
+| [blog-brand](skills/blog-brand/SKILL.md) | Establish durable brand and voice context for cross-skill consumption. |
+| [blog-brief](skills/blog-brief/SKILL.md) | Create a content brief for ONE planned post: target and secondary keywords, search intent, template choice, competitor gaps from the live SERP, sourced statisti |
+| [blog-calendar](skills/blog-calendar/SKILL.md) | Build a dated monthly or quarterly editorial calendar: which posts to publish or review when, content mix, templates, distribution timing, and a material-change |
+| [blog-cannibalization](skills/blog-cannibalization/SKILL.md) | Detect keyword cannibalization across blog posts by extracting primary keywords from titles and headings, clustering semantically similar targets, and flagging  |
+| [blog-chart](skills/blog-chart/SKILL.md) | Internal capability, not user-invocable: the orchestrator calls it while running blog-write or blog-rewrite to turn research data into dark-mode compatible inli |
+| [blog-cluster](skills/blog-cluster/SKILL.md) | Semantic topic cluster planning and automated execution engine for claude-blog. |
+| [blog-decay](skills/blog-decay/SKILL.md) | Compare two Google Search Console page exports (current vs previous period) to flag pages whose clicks or impressions fell by a chosen threshold, with a triage  |
+| [blog-discourse](skills/blog-discourse/SKILL.md) | Research what people are actually saying about a topic in the last 30 days across Reddit, X / Twitter, YouTube, Hacker News, dev.to, Medium, and other public di |
+| [blog-factcheck](skills/blog-factcheck/SKILL.md) | Verify statistics and claims in blog posts by fetching cited source URLs and checking if the claimed data actually appears on the page. |
+| [blog-flow](skills/blog-flow/SKILL.md) | FLOW framework integration for bloggers. |
+| [blog-geo](skills/blog-geo/SKILL.md) | Audit one blog post file for AI-citation readiness (self-contained, sourced passages, entity clarity, structure, crawler access) and score it with an internal 0 |
+| [blog-google](skills/blog-google/SKILL.md) | Credentialed Google API calls for a blog: PageSpeed Insights, CrUX history, Search Console performance and URL Inspection, GA4 organic traffic, Cloud NLP entiti |
+| [blog-image](skills/blog-image/SKILL.md) | Paid Gemini image generation for blog heroes, inline illustrations, and OG cards (direct API by default, optional MCP for edits). |
+| [blog-locale-audit](skills/blog-locale-audit/SKILL.md) | Read-only audit of a folder of existing multilingual blog posts: translation coverage, parity, hreflang and canonical consistency, meta-tag parity, and stale tr |
+| [blog-localize](skills/blog-localize/SKILL.md) | Deep cultural adaptation of an already translated blog post for one target market: local examples, CTAs, legal references, statistic sources, and formality (Sie |
+| [blog-multilingual](skills/blog-multilingual/SKILL.md) | One-command multilingual blog creation. |
+| [blog-notebooklm](skills/blog-notebooklm/SKILL.md) | Query a user's Gemini Notebook (formerly NotebookLM) for source-grounded answers through a logged-in browser session on their Google account. |
+| [blog-outline](skills/blog-outline/SKILL.md) | SERP-informed outline generation with H2/H3 heading hierarchy, competitive content gap analysis, section-by-section word count targets, chart and image placemen |
+| [blog-persona](skills/blog-persona/SKILL.md) | Create and manage writing personas with NNGroup 4-dimension tone framework (Funny-Serious, Formal-Casual, Respectful-Irreverent, Enthusiastic-Matter-of-fact). |
+| [blog-repurpose](skills/blog-repurpose/SKILL.md) | Turn an existing blog post into draft text for other channels: X threads, LinkedIn posts, Threads/Bluesky, short-video scripts, YouTube scripts, Reddit posts, n |
+| [blog-rewrite](skills/blog-rewrite/SKILL.md) | Rewrite and optimize existing blog posts for Google SEO (E-E-A-T, helpful content) and AI citation visibility as one SEO discipline. |
+| [blog-schema](skills/blog-schema/SKILL.md) | Generate JSON-LD for ONE blog post (BlogPosting with Person, Organization, BreadcrumbList, ImageObject, VideoObject; FAQPage only as optional entity markup) in  |
+| [blog-seo-check](skills/blog-seo-check/SKILL.md) | Post-writing SEO validation with pass/fail checklist covering title tag clarity and uniqueness, meta description quality, heading hierarchy, internal/external l |
+| [blog-strategy](skills/blog-strategy/SKILL.md) | Build a blog-level strategy for a niche or business: audience segments, 3-5 content pillars with hub-and-spoke clusters, competitive gaps, measurement plan, and |
+| [blog-style](skills/blog-style/SKILL.md) | Measure writing-style statistics (sentence length, vocabulary, transitions, phrasing) from 5 to 10 posts you or your client wrote, and produce a voice profile f |
+| [blog-taxonomy](skills/blog-taxonomy/SKILL.md) | Suggest tags and categories for a blog post from its content, audit a site's tag and category health, and, only after the user approves a shown plan, sync tags  |
+| [blog-translate](skills/blog-translate/SKILL.md) | Translate existing blog posts into one or more target languages with SEO-optimized localization. |
+| [blog-write](skills/blog-write/SKILL.md) | Write a new blog article from scratch for Google rankings and AI citations, then take it through the delivery gates. |
+
+### Sales and research (2)
+
+| Skill | What it does |
+|---|---|
+| [lead-reach](skills/lead-reach/SKILL.md) | Bring in web-design clients end to end: 8 lead sources (intent posts via Agent Reach, Google Maps and OpenStreetMap local businesses, hiring, inbound, partners, past leads, tenders, new businesses), website audit and printable free-check report, industry packages, proposals, objection answers, daily sales list and funnel maths. Based on Agent Reach (MIT). |
+| [reverse-engineer-anything](skills/reverse-engineer-anything/SKILL.md) | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web  |
 
 ## Video skills
 
