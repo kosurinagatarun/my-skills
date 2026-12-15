@@ -7,9 +7,9 @@ description: The approved VelBEE brand and UI kit (deep burgundy and lime, the V
 
 VelBEE is a sales CRM for Indian real estate builders and brokers. The founder approved this kit on 2026-12-13 after rejecting seven earlier looks, mostly for looking AI-made, and approved the full clickable prototype with its side menu and motion the same day. Treat it as fixed: build from it, do not redesign it. If the founder asks for a change to the look, change the kit first, then the screens.
 
-## The five designs
+## The designs (all listed in `references/designs.md`)
 
-One brand, five surfaces. Pick the surface first, then copy its layout. They are published as separate links and are never mixed.
+One brand, six designs: Workspace, Console, Admin, Website, Mobile app and Emails. Pick the surface first, then copy its layout. They are published as separate links and are never mixed.
 
 | Surface | Who uses it | Look at | Shell | Notes |
 | --- | --- | --- | --- | --- |
@@ -78,6 +78,8 @@ The workspace covers: account and sign-in, dashboards, leads and contacts, pipel
 | `assets/console.js`, `assets/admin.js`, `assets/public.js` | Organisation owner console, VelBEE platform admin, sign-in, buyer and partner pages. |
 | `references/components.md` | Class names and markup for each component. Read before building. |
 | `references/tokens.md` | Hex value of every colour token, for Flutter and other tools. |
+| `references/designs.md` | Catalogue of every design: live links, files, how to open a page, all page and screen names. Read first when copying an existing page. |
+| `references/screens-plan.md` | The full design plan by area: what every workspace page has. |
 | `references/email.md` | Email layout, hero colours, type, email-safe rules and words. Read before any email. |
 | `assets/email/` | Email build script, images and four sample templates (welcome, invoice, payment failed, daily digest). |
 | `references/stack.md` | How to use the kit in Next.js with Tailwind and in Flutter. |
