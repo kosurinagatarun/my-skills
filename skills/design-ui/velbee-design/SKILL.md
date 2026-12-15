@@ -33,6 +33,10 @@ Staff app for Android and iPhone, to be built in Flutter later (design only now)
 - Dark mode is a token override on the phone frame (`m.css`); burgundy and lime stay the same.
 - Phone-only screens: fingerprint unlock, QR check-in, speak an update, scan a card, offline queue, forced update, account deletion.
 
+## Emails
+
+Emails use the **website** look (white page, soft pink, yellow, blue or green hero block, photos, product cards, burgundy footer card), not the app shell. Read `references/email.md` and copy a template from `assets/email/templates/`. The 34 approved emails and their subjects are in the VelBEE docs, `docs/modules/02-design-system/emails/`.
+
 ## Logo
 
 The logo is the bee V beside the name VelBEE (burgundy `#61121F` Vel, lime `#B0D11C` BEE). The tagline lockup, Grow. Innovate. Lead., is for large uses only (`velbee-logo-tagline-*` in the pack). Use the files in `assets/logo/`, never redraw or type it: `velbee-logo-colour.svg` on light, `velbee-logo-on-dark.svg` on burgundy or night, `velbee-logo-burgundy.svg` on lime, the `velbee-mark-*` files where only the bee fits. Classes: `.brand-logo`, `.brand-mark`. Copy `assets/logo/` with the kit. All other formats are in `D:/cimu-2026/velbee/velbee-logo/`.
@@ -47,7 +51,8 @@ The logo is the bee V beside the name VelBEE (burgundy `#61121F` Vel, lime `#B0D
 | "Make this animated" | The kit's calm motion (see Motion), never anything louder |
 | "Prepare a client demo" | The clickable prototype tuned for the story: sample data, flows from enquiry to booking |
 | "Build it in Next.js" | The same screens as React components on the tokens (`references/stack.md`) |
-| "Colours or email for Flutter, PDF, email" | Token values and layout rules for other tools |
+| "Colours for Flutter or PDF" | Token values and layout rules for other tools |
+| "Make an email" | A table-based HTML email in the website look, with subject, preview text, hero colour for its group, placeholders for images and links (`references/email.md`) |
 | "Review this screen" | A check against this file: what is off-brand, unprofessional or missing |
 
 The workspace covers: account and sign-in, dashboards, leads and contacts, pipeline and tasks, site visits, inventory and bookings, price lists and documents, inbox and WhatsApp tools, calls and AI voice agents, partners, automation, reports, team tools and settings.
@@ -73,6 +78,8 @@ The workspace covers: account and sign-in, dashboards, leads and contacts, pipel
 | `assets/console.js`, `assets/admin.js`, `assets/public.js` | Organisation owner console, VelBEE platform admin, sign-in, buyer and partner pages. |
 | `references/components.md` | Class names and markup for each component. Read before building. |
 | `references/tokens.md` | Hex value of every colour token, for Flutter and other tools. |
+| `references/email.md` | Email layout, hero colours, type, email-safe rules and words. Read before any email. |
+| `assets/email/` | Email build script, images and four sample templates (welcome, invoice, payment failed, daily digest). |
 | `references/stack.md` | How to use the kit in Next.js with Tailwind and in Flutter. |
 
 Open the three HTML files in a browser to see the kit. They need tokens.css, kit.css, base.css and kit.js beside them.
